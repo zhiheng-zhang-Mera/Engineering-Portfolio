@@ -30,7 +30,7 @@ The screenshot was captured from the live application window during this review.
 
 Human responsibility: system structure, UI/interaction changes, feature definition and final selection among options. AI-agent responsibility as specified by the project owner: implementation, automated tests, enumeration of feasible choices, self-acceptance, and anonymous role-swapped acceptance. Actual design/selection decisions remain human-owned.
 
-No time logs or activity-level effort data were available. A percentage derived by equally counting these non-equivalent responsibility labels would misrepresent effort, so this register leaves a numeric human/agent share unclaimed.
+No time logs or activity-level effort data were available, so no effort percentage can be calculated. The owner-provided role list has four human-owned domains (system structure, UI, features, interaction) and five agent execution domains (implementation, tests, feasible-option enumeration, self-acceptance, anonymous role-swapped acceptance). Equal-weighting those nine responsibility labels yields human 44.4% and agent 55.6% by *responsibility-domain count only*. It does not measure hours, code volume, design authorship, or outcome share; final selection of options is human-owned.
 
 ## Source-level limits
 

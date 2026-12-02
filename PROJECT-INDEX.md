@@ -34,6 +34,8 @@ Candidate cases are not claims of completed or validated functionality.
 
 ## Public repositories for candidate cases
 
+Candidate repository triage is tracked in [candidate review register](CANDIDATE-REVIEWS.md). Revisions are pinned there; document-only repositories are distinguished from executable source. This is an inventory and scoped review, not a claim that every candidate has been built or run.
+
 - [Digital-City](https://github.com/zhiheng-zhang-Mera/Digital-City)
 - [Celestial-Smart-Glass](https://github.com/zhiheng-zhang-Mera/Celestial-Smart-Glass)
 - [privacy-lens-research-artifact](https://github.com/zhiheng-zhang-Mera/privacy-lens-research-artifact)
