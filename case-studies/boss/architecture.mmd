@@ -1,11 +1,30 @@
 flowchart LR
-  User[Human operator] --> UI[React and TypeScript renderer]
-  UI --> Bridge[Typed allowlisted IPC bridge]
-  Bridge --> Main[Electron main process]
-  Main --> Commander[Task state machine and scheduler]
-  Main --> State[(Local durable state and evidence)]
-  Main --> Gate[Execution and approval gates]
-  Main --> Adapters[Runtime adapters]
-  Adapters --> Web[Isolated provider WebContentsViews]
-  Adapters --> Codex[Optional Codex CLI or app server]
-  Adapters --> API[Optional model APIs]
+  H[人工操作者] --> R[React / TypeScript 界面]
+  R --> P[preload：类型化白名单 bridge]
+  P --> I[主进程：分域 IPC handler]
+  I --> C[MainCommander / WorkBook 流程]
+  C --> S[任务状态机 + Scheduler]
+  C --> L[TaskLedger 检查点]
+  S --> RR[RuntimeRegistry + RoleRouter]
+  RR --> W[网页 Provider adapter]
+  RR --> X[Codex CLI adapter]
+  RR --> A[API adapter]
+  RR --> N[本机工具 runtime]
+  W --> V[Provider WebContentsView]
+  V -->|独立持久 partition| Q[(本机网页会话)]
+  W --> ART[Raw artifact：外部不可信输出]
+  X --> ART
+  A --> ART
+  N --> ART
+  ART --> REV[Review / 验证契约 / 证据包]
+  REV --> FIN[TaskFinalizer：检查完成条件]
+  FIN --> ST[(StateStore + TaskLedger + history)]
+  ST --> R
+  S --> REC[恢复队列 / 有界重试]
+  REC --> S
+  S -->|权限、证据或外部操作不确定| HUMAN[等待人工处理 / reconciliation]
+  HUMAN --> C
+  G[ExecutionGate / capability authorizer] -. 部分接入；主流程默认未注入 authorizer .-> C
+  ENV[第三方站点、API、Codex CLI] --> W
+  ENV --> X
+  ENV --> A
