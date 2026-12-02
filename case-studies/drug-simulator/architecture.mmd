@@ -1,4 +1,12 @@
 flowchart LR
-References[Local drug references] --> Workspace[Research workspace]
-Workspace --> Hypotheses[Mechanism hypotheses]
-Hypotheses --> Report[JSON evidence report]
+  Catalog[Local drug and anatomy data] --> Shell[app.py · Tk desktop shell]
+  Shell --> Anatomy[Anatomy and physiology workspace]
+  Shell --> RegUI[regimen_ui.py · regimen editor]
+  RegUI --> Exposure[exposure.py · synthetic IV bolus kernel]
+  RegUI --> Simulation[simulation.py · input, coverage, bounds]
+  Catalog --> Simulation
+  Simulation --> Report[report_model.py · provenance and evidence]
+  Report --> JSON[Offline JSON evidence report]
+  Shell -. optional native anatomy view .-> WebView[PySide6 / WebView renderer]
+  Simulation -. missing or mismatched evidence .-> Hold[Gap or HOLD_FOR_REVIEW]
+  Hold --> Report
