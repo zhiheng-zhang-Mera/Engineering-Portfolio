@@ -27,3 +27,14 @@ See [review questions](technical-qa.md) and [evidence register](evidence.md).
 ## Disclosure
 No original implementation files, proprietary mechanisms or raw internal traces are included.
 
+
+## Repository facts
+
+Source: https://github.com/zhiheng-zhang-Mera/Codex-Boss/tree/8df428eaa437a409368401e95194e40266b83080
+Reviewed revision: `8df428eaa437a409368401e95194e40266b83080`. Architecture details, test counts, and contribution percentages require source and run evidence review before publication.
+
+## Architecture diagram
+
+See [architecture.mmd](architecture.mmd). This diagram summarizes public high-level boundaries and omits deployment secrets and internal configuration.
+
+**Reviewed package version:** 1.0.0, pnpm 11.19.0. Package scripts separate type checking, unit, slow, postbuild, platform qualification and real host scale suites.

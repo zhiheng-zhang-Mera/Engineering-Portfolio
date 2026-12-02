@@ -27,3 +27,14 @@ See [review questions](technical-qa.md) and [evidence register](evidence.md).
 ## Disclosure
 No original implementation files, proprietary mechanisms or raw internal traces are included.
 
+
+## Repository facts
+
+Source: https://github.com/zhiheng-zhang-Mera/Celestial-Throne/tree/5f167c200778fd83dcf39cede80d98fa2079abb1
+Reviewed revision: `5f167c200778fd83dcf39cede80d98fa2079abb1`. Architecture details, test counts, and contribution percentages require source and run evidence review before publication.
+
+## Architecture diagram
+
+See [architecture.mmd](architecture.mmd). This diagram summarizes public high-level boundaries and omits deployment secrets and internal configuration.
+
+**Reviewed toolchain:** .NET SDK 10.0.401, target framework `net10.0`, runtime `win-x64`. The repository README gives a self-contained build command and labels the project a development candidate.

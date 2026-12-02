@@ -27,3 +27,12 @@ See [review questions](technical-qa.md) and [evidence register](evidence.md).
 ## Disclosure
 No original implementation files, proprietary mechanisms or raw internal traces are included.
 
+
+## Repository facts
+
+Source: https://github.com/zhiheng-zhang-Mera/DS-Hns/tree/d3ac693e2113a56bbb7ce36b9edc8e62bc54b48f
+Reviewed revision: `d3ac693e2113a56bbb7ce36b9edc8e62bc54b48f`. Architecture details, test counts, and contribution percentages require source and run evidence review before publication.
+
+## Architecture diagram
+
+See [architecture.mmd](architecture.mmd). This diagram summarizes public high-level boundaries and omits deployment secrets and internal configuration.

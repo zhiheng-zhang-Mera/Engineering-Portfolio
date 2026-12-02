@@ -27,3 +27,14 @@ See [review questions](technical-qa.md) and [evidence register](evidence.md).
 ## Disclosure
 No original implementation files, proprietary mechanisms or raw internal traces are included.
 
+
+## Repository facts
+
+Source: https://github.com/zhiheng-zhang-Mera/Celestial-Research-Intelligence-CRI/tree/7ceeeb6c0862d3285839a0a17e4dad6d4081875f
+Reviewed revision: `7ceeeb6c0862d3285839a0a17e4dad6d4081875f`. Architecture details, test counts, and contribution percentages require source and run evidence review before publication.
+
+## Architecture diagram
+
+See [architecture.mmd](architecture.mmd). This diagram summarizes public high-level boundaries and omits deployment secrets and internal configuration.
+
+**Reviewed toolchain:** .NET SDK 10.0.401, target framework `net10.0`. The repository README documents the local host entry point and describes privacy gateway consent checks and approved candidate scheduling.

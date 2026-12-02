@@ -1,0 +1,6 @@
+flowchart LR
+Browser[Web client] --> Gateway[Development gateway]
+Android[Android Compose client] --> Gateway
+Gateway --> DB[(SQLite tasks events nodes)]
+Gateway <-->|authenticated WebSocket| Node[Reference node agent]
+Node --> Adapter[Bounded filesystem adapter]

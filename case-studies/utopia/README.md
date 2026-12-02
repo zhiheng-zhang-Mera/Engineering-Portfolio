@@ -27,3 +27,13 @@ See [review questions](technical-qa.md) and [evidence register](evidence.md).
 ## Disclosure
 No original implementation files, proprietary mechanisms or raw internal traces are included.
 
+
+## Repository facts
+
+Source: https://github.com/zhiheng-zhang-Mera/utopia/tree/2ce57e0134565b4080a427ff33008bc38a1af8f0
+Reviewed revision: `2ce57e0134565b4080a427ff33008bc38a1af8f0`. Version 0.2.0, Node.js 24 or later. The public architecture document describes a versioned HTTP snapshot API, authenticated WebSocket events, SQLite persistence, a capability-advertising reference agent, Android Compose and browser clients, and a bounded filesystem adapter. See the architecture diagram and evidence register for scope and revision-bound claims.
+
+## Architecture diagram
+
+See [architecture.mmd](architecture.mmd). This diagram summarizes public high-level boundaries and omits deployment secrets and internal configuration.
+
