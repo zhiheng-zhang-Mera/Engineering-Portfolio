@@ -1,37 +1,22 @@
-# Evidence register — Celestial Drug Simulator
+# Celestial Drug Simulator 证据登记
 
-## Source and version
+## 固定源码与版本
 
-- Public repository: [celestial-drug-simulator](https://github.com/zhiheng-zhang-Mera/celestial-drug-simulator)
-- Reviewed revision: [`a2d2be8151cc962228bb6e3d86ad1bcabe511e76`](https://github.com/zhiheng-zhang-Mera/celestial-drug-simulator/tree/a2d2be8151cc962228bb6e3d86ad1bcabe511e76)
-- Runtime: Python 3.14.3 on Windows; source tree is Python desktop app with optional PySide6 view. No release/package version was asserted. `simulation.py` reports schema `1.1` and `simulator_version: 0.3`.
+- [公开仓库固定提交](https://github.com/zhiheng-zhang-Mera/celestial-drug-simulator/tree/a2d2be8151cc962228bb6e3d86ad1bcabe511e76)
+- Windows / Python 3.14.3。
+- 报告 schema `1.1`、`simulator_version 0.3`；无独立发行包版本。
 
-## Test and runtime record
+## 实际验证
 
-| Check | Command/action | Result |
-|---|---|---|
-| Existing Python suite | `python -m unittest discover -s tests -v` | PASS — 109 tests, 0.385 s |
-| GUI startup | `python -m src.app` | PASS — window initialized and anatomy/evidence workspace rendered |
-| Screenshot | Window-only capture using `PrintWindow` | [screenshot-runtime.png](screenshot-runtime.png), 1456×939 |
+- `python -m unittest discover -s tests -v`：**109 项通过，0 失败，0.385 秒**。
+- `python -m src.app`：桌面窗口启动并渲染解剖/证据工作区。
+- [窗口截图](screenshot-runtime.png)：空项目选择、无患者专属资料；只证明当前 UI 可见状态。
+- `tests/web_anatomy.test.mjs` 未运行，不能宣称 WebView Node 测试通过。
 
-The repository also contains `tests/web_anatomy.test.mjs`; this run did not execute the Node suite. No claim is made about that suite, packaged installer, clinical validation, or supported deployment matrix.
+## 证据边界
 
-## Architecture and design observations
+通过软件测试不代表公式具有临床效度。没有运行科学/临床验证、真实药物组合、安装包矩阵或用户研究。模型验证字段中较高等级仍为 `NOT_RUN`；配对资料不足时为 `HOLD_FOR_REVIEW`。
 
-The desktop shell composes the application workspace; regimen editing and report generation are separate modules. `exposure.py` implements a synthetic one-compartment IV-bolus kernel with explicit regimen inputs. `simulation.py` validates input entries, limits regimen size and sample grid, checks pairwise evidence coverage, and reports unsupported routes or evidence gaps. `report_model.py` carries source provenance, structural checks, applicability, uncertainty, and review state into local JSON output. A missing or mismatched source does not become an interaction prediction. Optional anatomy rendering is isolated behind the WebView/native-view path; core Tk screens can operate without PySide6.
+## 贡献
 
-See [architecture diagram](architecture.mmd) and [source at reviewed revision](https://github.com/zhiheng-zhang-Mera/celestial-drug-simulator/tree/a2d2be8151cc962228bb6e3d86ad1bcabe511e76/src).
-
-## Screenshot disclosure
-
-The screenshot was captured from the live application window during this review. It shows the local anatomy workspace with no drug selected and no patient-specific information. The image demonstrates UI startup/rendering only; it does not validate any model or scientific claim.
-
-## Contribution accounting
-
-Human responsibility: system structure, UI/interaction changes, feature definition and final selection among options. AI-agent responsibility as specified by the project owner: implementation, automated tests, enumeration of feasible choices, self-acceptance, and anonymous role-swapped acceptance. Actual design/selection decisions remain human-owned.
-
-No time logs or activity-level effort data were available, so no effort percentage can be calculated. The owner-provided role list has four human-owned domains (system structure, UI, features, interaction) and five agent execution domains (implementation, tests, feasible-option enumeration, self-acceptance, anonymous role-swapped acceptance). Equal-weighting those nine responsibility labels yields human 44.4% and agent 55.6% by *responsibility-domain count only*. It does not measure hours, code volume, design authorship, or outcome share; final selection of options is human-owned.
-
-## Source-level limits
-
-This evidence confirms code-level behavior for the executed tests and the observed GUI render. It does not establish pharmacological correctness, direct interaction effects, external service availability, or medical suitability. Model-validation fields in source explicitly keep higher validation levels marked `NOT_RUN` and combinations at `HOLD_FOR_REVIEW`.
+人工负责产品方向、系统/交互设计、功能选择和最终决策；agent 范围是编码、可行选择枚举、自动化测试。无工时或逐项归属记录，不发布贡献比例。完整说明见[贡献记录](contribution.md)。

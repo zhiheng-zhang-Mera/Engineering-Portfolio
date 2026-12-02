@@ -1,0 +1,14 @@
+flowchart TD
+  User[使用者] --> UI[Tk 桌面工作区]
+  UI --> Anatomy[解剖 / 生理区域浏览]
+  UI --> Editor[方案编辑器]
+  Catalog[本地目录与来源资料] --> Validate[输入与方案校验]
+  Editor --> Validate
+  Validate --> Kernel[合成单室静脉推注核]
+  Validate --> Coverage[配对证据覆盖检查]
+  Kernel --> Report[报告模型]
+  Coverage -->|缺失 / 不适用| Hold[缺口 / HOLD_FOR_REVIEW]
+  Hold --> Report
+  Catalog --> Report
+  Report --> JSON[本地 JSON 证据报告]
+  UI -. 可选渲染 .-> Web[PySide6 / WebView]

@@ -2,32 +2,28 @@
 
 **领域：** 科学软件、证据追溯与桌面交互
 
+**审阅提交：** [`a2d2be8151cc962228bb6e3d86ad1bcabe511e76`](https://github.com/zhiheng-zhang-Mera/celestial-drug-simulator/tree/a2d2be8151cc962228bb6e3d86ad1bcabe511e76)
+
 ## 项目边界
 
-这是离线研究工具，把本地药物资料、解剖区域参考、方案编辑和证据报告放在一个 Tk 桌面界面中。它不是临床决策支持系统；代码明确将缺证据、上下文不匹配和未经验证的组合预测保持为缺口或人工复核状态。
+这是离线研究工具，将本地药物资料、解剖区域参考、方案编辑和证据报告放在 Tk 桌面界面中。项目不是临床决策支持系统。合成的一室静脉推注暴露核与相互作用证据检查分离；缺少证据、上下文不匹配或未经验证的组合不会被曲线计算替代，而是保留缺口或人工复核状态。
 
-## 架构审查
+## 架构与设计
 
-- `src/app.py` 组合主窗口与工作区页面；`src/regimen_ui.py` 负责多药方案交互。
-- `src/exposure.py` 将合成的单室静脉推注浓度核与 `Regimen` 数据模型隔离；`src/simulation.py` 校验方案、枚举成对资料覆盖并生成有界的离线报告。
-- `src/report_model.py` 汇总本地来源、结构校验、适用性和不确定性；没有可适用的直接证据时不产生预测值。
-- 解剖/生理资料及 `src/web_anatomy.py` 提供区域导航数据；可选嵌入式 Web 视图负责展示解剖资源。桌面 UI 仍可在未安装可选 PySide6 时运行。
-- 当前合成核与证据模式分开。报告代码标注 schema `1.1`、simulator `0.3`；这些是报告模型标识，不是发行版标签。审查固定在 [源仓库提交 `a2d2be8`](https://github.com/zhiheng-zhang-Mera/celestial-drug-simulator/tree/a2d2be8151cc962228bb6e3d86ad1bcabe511e76)。
+- `src/app.py` 组合桌面工作区；`src/regimen_ui.py` 提供方案编辑。
+- `src/exposure.py` 提供不可变 `Regimen` 和合成 IV bolus 数值核；`src/simulation.py` 校验参数、路线、数量与采样网格并检查配对证据。
+- `src/report_model.py` 将本地来源、schema、适用性、证据等级、不确定性和复核状态写入 JSON 报告。
+- 解剖资料和 `src/web_anatomy.py` 提供区域浏览；PySide6/WebView 是可选渲染依赖，核心 Tk 桌面可独立启动。
+
+详见[系统设计](system-design.md)、[关键决策](design-decisions.md)、[架构图](architecture.mmd)和[系统流程图](system-flow.mmd)。
 
 ## 可复核验证
 
-- Windows 本地运行：Python 3.14.3；`python -m src.app` 启动桌面窗口并完成解剖视图渲染。窗口截图：[运行截图](screenshot-runtime.png)。
-- 在该提交运行 `python -m unittest discover -s tests -v`：**109 tests，全部通过**（0.385 秒）。仓库还含一个 Node 测试文件；上述 Python 命令只覆盖 unittest 套件，不代表 Node/WebView 测试已运行。
-- 无单独应用包管理器发行版本；可核验版本为 Git SHA、报告 schema 与 simulator 标识。未声称临床、性能或真实药物组合模型验证。
+- Windows / Python 3.14.3：`python -m unittest discover -s tests -v`，**109 项通过，0 失败，约 0.385 秒**。
+- `python -m src.app` 启动并渲染工作区；见[真实运行截图](screenshot-runtime.png)。
+- 报告模型标识为 schema `1.1`、simulator `0.3`；它们不是发行版标签。没有单独发布包版本。
+- Node 测试 `tests/web_anatomy.test.mjs` 本次未运行；测试和启动均不证明药理或临床准确性。
 
-## 贡献与分工
+## 贡献与限制
 
-此作品的系统结构、交互设计、UI 调整和功能定义归人工；AI agent 的授权范围是按人工选择的方案编码、自动化测试、枚举可行选择、自验收与匿名换位验收。报告中的技术审查、证据整理和文档编写属于本次组合审阅，不能当作原项目开发工时。
-
-原始资料未提供按工时或提交数计量的人工/agent明细，因此不能推出工时百分比。按[项目所有者描述的 9 个责任域等权计数](../../CANDIDATE-REVIEWS.md#contribution-accounting)，4 项由人工定义/决策、5 项由 agent 执行，责任域口径为 **人工 44.4% / agent 55.6%**。这只表示职责覆盖数，不代表投入工时、代码行或开发成果占比；人类仍做最终方案选择。
-
-详见[证据登记](evidence.md)、[架构图](architecture.mmd)与[技术审查问题](technical-qa.md)。
-
-## 安全边界
-
-项目 README 明确说明它是研究工具，不应作为医疗建议。这里记录的单元测试和 UI 启动不能证明药理准确性、临床适用性或患者安全。
+系统方向、交互与功能定义、最终取舍由人工负责；AI agent 仅用于编码、枚举可行选择、自动化测试。无可核验工时或逐任务归属数据，故不估算贡献百分比。详见[贡献记录](contribution.md)、[测试记录](testing-and-reliability.md)、[安全与限制](security-and-limitations.md)、[证据登记](evidence.md)和[技术问答](technical-qa.md)。

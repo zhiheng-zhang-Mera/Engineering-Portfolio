@@ -1,15 +1,51 @@
-# Technical review questions
+# 技术问答：Celestial Throne
 
-These are assessment prompts, not claims of implemented features. Answers should cite verified evidence.
+以下分析限定于固定提交 `5f167c200778fd83dcf39cede80d98fa2079abb1`。
 
-## How are shared services separated from domain modules?
+## 1. 桌面与 Runtime 如何分工？
 
-Answer structure: problem, alternatives, decision, evidence, limitations.
+Desktop 负责交互和呈现，Runtime 是唯一持久任务/设备执行权威；Presentation 提供 VM 和客户端契约，Platform 放置本地运行与系统服务。该边界允许窗口关闭后后台状态继续，但 Runtime 成为本机运行状态的关键进程。
 
-## How are cross-module failures contained?
+## 2. 跨进程连接如何确认目标正确？
 
-Answer structure: problem, alternatives, decision, evidence, limitations.
+双方使用具名管道并核验产品、协议、安装、设备、工作区、源码 SHA 及产物哈希。握手拒绝不匹配的目标，减少错误实例之间串线；升级需要兼容协议并处理版本不一致。
 
-## How are interface changes governed?
+## 3. 单实例和状态目录如何保护？
 
-Answer structure: problem, alternatives, decision, evidence, limitations.
+Runtime 使用 host 级 named mutex 和每状态目录文件锁，Desktop 也有单实例保护。不同 state scope 可在隔离验证中独立运行；这不是分布式锁，也不能协调不同机器上的副本。
+
+## 4. 并行传输会不会同时推进同一任务？
+
+多个入口经 Runtime 串行调度门，统一推进任务生命周期。实现以简化一致性换取并行吞吐；本次未进行负载测试。
+
+## 5. 任务如何持久化？
+
+本地引擎把输入、状态、attempt 与回复保存为按工作区隔离的 JSON，运行审计写 JSONL。入口校验大小、ID 和能力约束。此次测试通过不代表磁盘损坏或断电恢复已验证。
+
+## 6. 状态文件无效时会怎样？
+
+对损坏或不兼容状态显式报错/拒绝，不自动删除，也不构造虚假的任务成功。这牺牲自动“修复”便利，保留数据并要求受控恢复。
+
+## 7. 子项目是动态插件吗？
+
+不是。`Subprojects.Definitions` 是静态定义清单；每个子项目作为独立 OS 进程被检查并启动，显式 argv、`UseShellExecute=false`，并返回缺失/失败/退出信息。该设计隔离产品故障，但扩展需要显式定义与集成。
+
+## 8. 供应商 worker 如何隔离？
+
+供应商工作在子 worker 进程执行，Runtime 保持任务与回执权威。进程边界可以减少同进程故障耦合，但本次未证明它具有操作系统安全沙箱属性，也没有实测供应商操作。
+
+## 9. 包更新如何避免旧状态不兼容？
+
+PackageStore 在升级或降级前读取候选 manifest，并核对状态/功能兼容性；不匹配候选会被拒绝。此次没有执行真实升级、迁移或回滚流程。
+
+## 10. Peer 设备与远程监听什么时候出现？
+
+身份、授权、安全传输与配对历史由相关 Platform 服务管理；发现依赖安全存储。本次全新状态没有 peer 配置，所以没有启动远程 listener，也没有宣称设备连接通过。
+
+## 11. Mobile Console 的网络保护是什么？
+
+它提供只读状态和启动命令，监听回环地址，写入 POST 要求令牌并检查 Host。本次 `/api/status` 实测 `loopbackOnly=true`；未测试 LAN、token 生命周期或远程调用。
+
+## 12. 本次运行支持哪些成果结论？
+
+固定 SHA 的测试为 537 通过、7 跳过、0 失败，Desktop Release 构建 0 警告/错误；隔离运行的 Runtime 在线且版本 SHA 匹配。不能据此宣称远程设备、子产品、性能、安全渗透或全部 544 测试均通过。

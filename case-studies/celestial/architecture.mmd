@@ -1,4 +1,21 @@
 flowchart LR
-Desktop[Avalonia desktop] --> Host[.NET host]
-Host --> Workspace[Workspace and tasks]
-Host --> Modules[Installed modules and device services]
+  User[用户] --> Desktop[Celestial.Desktop
+Avalonia 壳 / 托盘]
+  Desktop -->|Named Pipes
+协议与身份校验| Presentation[Celestial.Presentation
+VM / Contracts 客户端]
+  Presentation --> Platform[Celestial.Platform
+身份 / 本地引擎 / 包 / Peer / Console]
+  Platform --> Runtime[Celestial.Runtime
+唯一持久任务与设备执行权威]
+  Runtime --> Store[任务 / 尝试 / 回复状态]
+  Runtime --> Audit[JSONL 审计]
+  Runtime --> Worker[隔离子进程 Worker]
+  Worker --> Provider[供应商或外部执行端]
+  Desktop --> Subprojects[静态子项目定义表]
+  Subprojects --> Child[独立产品 OS 进程
+显式参数 / 退出结果]
+  Platform --> Package[包升级候选检查
+manifest / 状态兼容性]
+  Runtime --> Console[Mobile Console
+127.0.0.1 / token POST]

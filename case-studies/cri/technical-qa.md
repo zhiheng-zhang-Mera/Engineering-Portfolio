@@ -1,15 +1,51 @@
-# Technical review questions
+# 技术问答：Celestial Research Intelligence
 
-These are assessment prompts, not claims of implemented features. Answers should cite verified evidence.
+以下回答针对固定源码提交 `7ceeeb6c0862d3285839a0a17e4dad6d4081875f`，区分实现观察和未验证假设。
 
-## Why separate orchestration from execution?
+## 1. 主机与客户端如何划分权威？
 
-Answer structure: problem, alternatives, decision, evidence, limitations.
+Host 保存会话、消息、运行、事件、幂等和产物状态；桌面/手机等客户端通过 API 与事件游标同步。这样多个端不各自形成冲突真相源。代价是 Host 离线时新状态不能被提交；本次验证了单机健康 API，未测离线冲突或真机同步。
 
-## How would runaway tasks be detected and interrupted?
+## 2. 研究运行与底层任务尝试为何分层？
 
-Answer structure: problem, alternatives, decision, evidence, limitations.
+`ResearchRun` 表示研究工作生命周期；`TaskId`、`AttemptId` 和 receipt 描述具体调度与执行尝试。分层能区分“研究仍在进行”和“某次供应商调用失败/结果不明”。这是源码模型观察；本次未执行跨服务恢复演练。
 
-## How would local/cloud routing and plugin isolation be evaluated?
+## 3. 隐私级别如何确定？
 
-Answer structure: problem, alternatives, decision, evidence, limitations.
+策略解析有效数据类别，未知输入默认为 D2；D3 阻断，`LOCAL_ONLY` 与 `D0_ONLY` 可限制流转。保守默认避免未知内容被默认公开，但分类和规则完备性仍需数据集测试。
+
+## 4. 脱敏如何防止残留信息外发？
+
+敏感字段检测/脱敏之后还有残留命中检查；未通过时不会交给供应商候选。源码还区分原始问题、本地拆解与外发子任务。本次没有进行红队或真实敏感样本漏检率评估。
+
+## 5. 决策模型能否越过权限策略？
+
+不能。供应商资格服务先按排除规则、能力、预算、数据等级和健康筛出候选，决策器仅从合格集合中选择。模型负责候选内选择，不负责授予数据权限。
+
+## 6. 为什么将外部调用放入独立 worker？
+
+供应商 API/网页操作置于独立 worker 会话，Host 保持本地编排和工作区权威。进程隔离减少故障耦合并利于审计，但不等于操作系统沙箱或抵御所有恶意返回值。
+
+## 7. 外部服务超时后如何避免重复副作用？
+
+派发前先记录外部审计，任务有 attempt 级回执；若不能判明对方是否已接受请求，可记录 `OUTCOME_UNKNOWN`，不自动盲目重提。这样优先避免重复动作，但恢复需显式解决不确定性。
+
+## 8. 状态如何持久化和防止半写入？
+
+工作区 JSON 经临时文件写入并原子替换；有持久事件序号、客户端游标和幂等记录。产物校验路径包含、字节长度与 SHA-256。当前证据不覆盖电源故障或磁盘损坏恢复。
+
+## 9. 跨设备同步如何处理事件？
+
+客户端从持久序号事件流继续读取并上报设备游标；SSE 用于增量通知。Host 仍是状态权威。此机制在源码中可见，本次没有 Android 真机运行记录。
+
+## 10. 默认网络暴露面是什么？
+
+默认绑定 loopback，LAN 需要显式 `--lan`。本次只在 `127.0.0.1` 验证 HTTP 200；没有开启 LAN 或测试远程攻击面。
+
+## 11. 当前固定版本是否完成完整研究？
+
+没有。本次 Host/UI 启动成功但健康状态为 `degraded`，本机 Ollama 与 `qwen3:8b` 不可用；未提交研究请求，也未访问外部服务。因此不能声称该版本的模型闭环在本次运行通过。
+
+## 12. 哪些能力仍缺少实测证据？
+
+Android 真机、真实外部供应商、负载/性能、断电恢复、隐私红队和生产部署均未在本次验证。测试套件 165 项全过只说明该源码测试覆盖通过，不能替代上述集成与安全评估。

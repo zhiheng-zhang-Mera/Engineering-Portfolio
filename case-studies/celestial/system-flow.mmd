@@ -1,0 +1,16 @@
+sequenceDiagram
+  participant U as 用户
+  participant D as Desktop
+  participant R as Runtime
+  participant S as 持久状态
+  participant W as Worker / 子产品
+  U->>D: 创建本地任务
+  D->>R: 具名管道请求（校验协议、设备、工作区、SHA）
+  R->>S: 校验并写入任务与审计
+  R->>R: 串行调度、建立 Attempt
+  R->>W: 启动隔离执行进程
+  W-->>R: 回复 / 失败 / 退出信息
+  R->>S: 保存结果、尝试回执与 JSONL 审计
+  R-->>D: 返回权威任务状态
+  D-->>U: 展示运行状态
+  Note over D,R: 桌面关闭窗口只隐藏；Runtime 继续托管后台状态

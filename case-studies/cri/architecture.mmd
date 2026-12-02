@@ -1,5 +1,17 @@
 flowchart LR
-Question[Research question] --> Local[Local model decomposition]
-Local --> Gateway[Privacy and consent gateway]
-Gateway --> Scheduler[Approved candidate selection]
-Scheduler --> Results[Results and session history]
+  Client[浏览器 / 授权客户端] -->|HTTP + SSE| Host[Celestial.CRI.Host 本机权威服务]
+  Host --> Workspace[ResearchWorkspaceService
+会话 / 运行 / 事件 / 产物]
+  Host --> Orch[ResearchOrchestrator]
+  Orch --> Local[本地模型
+原问题 / 拆解 / 重构]
+  Orch --> Gate[确定性隐私与资格门]
+  Gate -->|脱敏子任务| Eligible[合格供应商集合]
+  Eligible --> Choice[受限决策器
+只在合格集合内选择]
+  Choice --> Worker[独立 Provider Worker]
+  Worker --> External[外部 API / Web]
+  Worker --> Audit[外部审计与 Attempt 回执]
+  Audit --> Host
+  Workspace --> Atomic[JSON 临时文件 + 原子替换]
+  Workspace --> Artifact[产物路径 / 长度 / SHA-256 校验]
