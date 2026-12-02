@@ -1,3 +1,8 @@
 flowchart LR
-Desktop[Electron shell] --> WebUI[Official DeepSeek Web UI]
-Desktop --> Scheduler[Optional Mega-derived extensions]
+  Electron[Alien-derived Electron shell] -->|launches| DSH[Official DSH web UI]
+  Electron -->|post-load optional mount| Ext[Extension manager]
+  Ext --> Mega[Mega feature extension]
+  Ext --> Builtins[Health Scheduler and Restart Supervisor]
+  Health[Health Scheduler: observe and request] --> Supervisor[Restart Supervisor: validate and execute]
+  Supervisor --> Runtime[Harness runtime lifecycle]
+  Runtime --> Continuity[Checkpoint and resume]
