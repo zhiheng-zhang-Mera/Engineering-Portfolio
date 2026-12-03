@@ -1,8 +1,8 @@
 # 技术问答：Celestial Throne
 # Technical Q&A: Celestial Throne
 
-以下分析限定于验证 payload 固定提交 `f297825536cb097379a1a74d2751e9dfc66dc21a`。其后代码 HEAD `d11e7cb…` 仅增加一处设备历史页帮助浮标，未纳入本轮全量测试。
-The analysis below is limited to the verified payload at pinned revision `f297825536cb097379a1a74d2751e9dfc66dc21a`. The later code HEAD `d11e7cb…` adds one device-history help bubble and was not included in this round's full suite.
+源码级架构分析以验证 payload 固定提交 `f297825536cb097379a1a74d2751e9dfc66dc21a` 为基准；当前代码 HEAD `77306834c6f2b7f0d20febf4b6e57d1753341289` 另于 2026-12-03 完成两次全量测试复跑，见[复跑记录](verification-rerun-2026-12-03.md)。
+Source-level architecture analysis is based on verified payload revision `f297825536cb097379a1a74d2751e9dfc66dc21a`; current code HEAD `77306834c6f2b7f0d20febf4b6e57d1753341289` received two full-suite reruns on 2026-12-03, recorded in the [rerun note](verification-rerun-2026-12-03.md).
 
 ## 1. 桌面与 Runtime 如何分工？
 ## 1. How are Desktop and Runtime responsibilities divided?
@@ -79,8 +79,8 @@ The Android WebView reaches the host's loopback console through USB `adb reverse
 ## 13. 本次运行支持哪些成果结论？
 ## 13. Which outcome claims are supported by this run?
 
-Debug 构建日志为 0 警告/错误。全量测试 544 项中 535 通过、2 失败、7 跳过；聚焦新功能的原始日志为 18/18，证据 README 另报 24/24，但原始日志缺命令/筛选条件，无法确认二者范围是否相同。本机实启五个子产品、CRI HTTP 200、移动 Console ONLINE，Android API 31 实机经 `adb reverse` 显示界面。没有远程设备/LAN、性能、安全渗透或 Release 构建结论，也不能宣称 544 项全部通过。
-The Debug build log has 0 warnings/errors. The full suite had 535 passes, 2 failures, and 7 skips out of 544; the focused new-feature raw log shows 18/18 and the evidence README separately reports 24/24, but the raw log lacks its command/filter, so their scopes cannot be compared. Five subproducts were actually launched locally, CRI returned HTTP 200, the mobile Console was ONLINE, and an Android API 31 physical device displayed it through `adb reverse`. No conclusion is claimed for remote devices/LAN, performance, security penetration, or a Release build, and the suite is not described as all-pass.
+Debug 构建日志为 0 警告/错误。发布 payload 的历史全量测试为 544 项中 535 通过、2 失败、7 跳过；2026-12-03 当前代码 HEAD 两次全量复跑均为 537 通过、7 跳过、0 失败。旧失败未做代码修复，故复跑不证明竞态已消除。聚焦新功能原始日志为 18/18，证据 README 另报 24/24，但原始日志缺命令/筛选条件，无法确认二者范围是否相同。本机实启五个子产品、CRI HTTP 200、移动 Console ONLINE，Android API 31 实机经 `adb reverse` 显示界面。没有远程设备/LAN、性能、安全渗透或 Release 构建结论，发布 payload 的旧运行并非全通过；当前源码两次复跑中，所有未跳过的测试均通过。
+The Debug build log has 0 warnings/errors. The historical full-suite run for the published payload had 535 passes, 2 failures, and 7 skips out of 544; two full reruns on current code HEAD on 2026-12-03 each had 537 passes, 7 skips, and 0 failures. No code fix was made for the old failures, so the reruns do not prove the races eliminated. The focused new-feature raw log shows 18/18 and the evidence README separately reports 24/24, but the raw log lacks its command/filter, so their scopes cannot be compared. Five subproducts were actually launched locally, CRI returned HTTP 200, the mobile Console was ONLINE, and an Android API 31 physical device displayed it through `adb reverse`. No conclusion is claimed for remote devices/LAN, performance, security penetration, or a Release build. The published-payload run was not all-pass; all non-skipped tests passed in the two current-source reruns.
 
 ## 14. HelpCatalog 有何可核验范围？
 ## 14. What is verifiable about HelpCatalog?

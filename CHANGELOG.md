@@ -1,6 +1,14 @@
 # 修订历史
 # Changelog
 
+## v2.1 — Throne 当前源码全量复跑证据
+## v2.1 — Throne current-source full-suite rerun evidence
+
+- 在当前源码 HEAD `77306834c6f2b7f0d20febf4b6e57d1753341289` 正确设置 Node 测试变量后，两次全量测试均为 537 通过、7 跳过、0 失败；保留旧 payload 失败记录并明确竞态没有代码修复。
+- With the Node test-host variable set at current source HEAD `77306834c6f2b7f0d20febf4b6e57d1753341289`, two full-suite runs each had 537 passes, 7 skips, and 0 failures; the old payload failure record remains, and the races are explicitly not claimed as code-fixed.
+- 免面试 offer 的模拟意愿更新至 52%；培养路径意愿保持 100%，并保留真实沟通、身份与工作资格等边界。
+- Simulated interview-free offer willingness rises to 52%; training-path willingness remains 100%, with live communication, identity, and work-eligibility limits retained.
+
 ## v2.0 — 通用培养路径与新评估门槛
 ## v2.0 — General development path and revised review threshold
 

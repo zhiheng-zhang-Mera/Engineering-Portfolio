@@ -493,3 +493,31 @@ In response to the previous review's concern that repositories cannot prove real
 
 **迭代结论：** Q4B 达到新规则的 100% 培养路径意愿门槛，结束本轮目标；Q4A 约 35%，仍未达到免面试直接录用的 50% 门槛。两条结论区分清楚，不把培养意愿表述成免面试胜任或统计录用概率。
 **Iteration decision:** Q4B meets the new 100% training-path willingness threshold. Q4A remains about 35%, below the 50% threshold for an immediate interview-free hire. The two conclusions remain distinct; training willingness is not represented as interview-free readiness or a statistical hiring probability.
+
+## 第 21 轮：Throne 当前源码全量复跑与免面试判断
+## Iteration 21: Throne current-source reruns and interview-free decision
+
+### 本轮改进
+### Changes this round
+
+复查 Throne 源仓库当前 HEAD `77306834c6f2b7f0d20febf4b6e57d1753341289`。在 Windows x64、.NET SDK 10.0.401、Node.js 24.14.0 并设置 `CELESTIAL_TEST_NODE` 后，全量 544 项连续两次均为 537 通过、7 跳过、0 失败；前轮记载的两个失败测试聚焦复跑为 2/2 通过。一次遗漏该环境变量的运行使 7 项 HnsConnector 用例因缺少 Node 配置失败，已单独说明。旧 payload 记录的清理/超时竞态没有代码修复，复跑不代表竞态已根除；见[复跑记录](case-studies/celestial/verification-rerun-2026-12-03.md)。
+Reviewed Throne source HEAD `77306834c6f2b7f0d20febf4b6e57d1753341289`. On Windows x64 with .NET SDK 10.0.401, Node.js 24.14.0, and `CELESTIAL_TEST_NODE` set, two consecutive full runs each had 537 passed, 7 skipped, and 0 failed of 544; the two previously failing focused tests passed 2/2. A run without the environment variable caused seven HnsConnector cases to fail because the Node test host was not configured; this is recorded separately. No source fix addressed the cleanup/timeout races from the old payload record, so the reruns do not show that the races are eliminated. See the [rerun record](case-studies/celestial/verification-rerun-2026-12-03.md).
+
+### 第 21 轮复核
+### Iteration 21 review
+
+| 核心问题 | 本轮判断 |
+|---|---|
+| 1. 3 分钟扫视后愿意继续看吗？ | **是，约 98%。** 首页把验证结果关联到当前源码复跑摘要，读者可以区分旧 payload 和最新代码测试。 |
+| 1. Would I continue after a three-minute scan? | **Yes, about 98%.** The home page now links verification results to current-source reruns and distinguishes the old payload from latest-code tests. |
+| 2. 5–7 分钟后档案是否足够吸引？ | **是，约 94%（愿意进入 offer 沟通）。** 两次全量测试复跑与此前桌面、Android 运行证据增加了可复核工程信心；私有仓库和未验证的跨平台/协作表现仍是限制。 |
+| 2. Is the portfolio compelling after 5–7 minutes? | **Yes, about 94% (would discuss an offer).** Two full-suite reruns and prior desktop/Android runtime evidence increase confidence in the engineering record; the private repository and unverified cross-platform/collaboration performance remain limits. |
+| 3. FAQ 能否回答我会问的问题？ | **是，约 99%。** FAQ 现区分旧 payload 失败记录、当前源码两次全通过和仍保留的竞态边界，并分别说明两种 offer 意愿。 |
+| 3. Can the FAQ answer my questions? | **Yes, about 99%.** The FAQ now distinguishes the old payload failures, two passing current-source runs, and the remaining race boundary, and separately explains both offer paths. |
+| 4A. 是否愿意跳过面试直接发 offer？ | **是，约 52% 的主观意愿。** 候选人的账号级归属/交付自述、跨领域项目材料、可核验的运行证据，以及 Throne 最新源码两次全量复跑均无失败，足以让我略微越过直接 offer 门槛。身份和工作资格仍按常规流程核验；实时沟通、其他平台和跳过场景未被证明，所以评分只略高于 50%，并非无风险判断。 |
+| 4A. Would I make an offer without an interview? | **Yes, about 52% subjective willingness.** The candidate's account-level ownership/delivery statement, cross-domain project record, runtime evidence, and two full-suite runs on Throne's latest source with no failures are enough for me to narrowly clear the direct-offer threshold. Identity and work eligibility still receive routine checks; live communication, other platforms, and skipped scenarios remain unverified, so the score only slightly exceeds 50% and is not a no-risk judgment. |
+| 4B. 是否愿意在无需预先岗位专精的前提下，按培养路径发 offer？ | **是，100% 主观意愿，保持不变。** 本轮的新验证只增加对工程交付的信心，不改变已确认愿意通过导师支持补足专项经验的判断。 |
+| 4B. Would I make a training-oriented offer without prior specialization? | **Yes, 100% subjective willingness, unchanged.** The new verification increases confidence in engineering delivery without changing the existing willingness to build domain-specific experience through mentorship. |
+
+**迭代结论：** 免面试 offer 意愿达到 50% 以上，培养路径 offer 意愿仍为 100%。全量测试结果只对当前测试配置和平台成立；作品集未声称源代码竞态已修复，也未将测试通过等同跨平台可靠性或候选人协作能力。
+**Iteration decision:** Interview-free offer willingness is now above 50%, while training-path offer willingness remains 100%. The full-suite results apply only to the current test configuration and platform; the portfolio does not claim the source races are fixed or equate passing tests with cross-platform reliability or collaboration ability.

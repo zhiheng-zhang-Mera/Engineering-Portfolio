@@ -8,10 +8,10 @@ Celestial Throne Evidence Register
 - 本轮测试 payload 源码 SHA：[`f297825536cb097379a1a74d2751e9dfc66dc21a`](https://github.com/zhiheng-zhang-Mera/Celestial-Throne/tree/f297825536cb097379a1a74d2751e9dfc66dc21a)，日期 2026-11-13。
 - Source repository [Celestial-Throne](https://github.com/zhiheng-zhang-Mera/Celestial-Throne) is private as of 2026-12-03; unauthorized readers cannot inspect or independently reproduce it. The portfolio publishes redacted summaries, not raw logs.
 - Source SHA for the tested payload: [`f297825536cb097379a1a74d2751e9dfc66dc21a`](https://github.com/zhiheng-zhang-Mera/Celestial-Throne/tree/f297825536cb097379a1a74d2751e9dfc66dc21a), dated 2026-11-13.
-- 最终代码 HEAD：[`d11e7cb2e12bc5c1c242c2d0e6618a1905b03212`](https://github.com/zhiheng-zhang-Mera/Celestial-Throne/commit/d11e7cb2e12bc5c1c242c2d0e6618a1905b03212)，只增加一个设备历史页标题帮助浮标；全量测试在 payload SHA 上，不将结果迁移至此 HEAD。
-- Final code HEAD: [`d11e7cb2e12bc5c1c242c2d0e6618a1905b03212`](https://github.com/zhiheng-zhang-Mera/Celestial-Throne/commit/d11e7cb2e12bc5c1c242c2d0e6618a1905b03212), which adds one device-history heading help bubble. The full suite ran on the payload SHA; results are not transferred to this HEAD.
-- 后续文档/证据 HEAD：[`77306834c6f2b7f0d20febf4b6e57d1753341289`](https://github.com/zhiheng-zhang-Mera/Celestial-Throne/commit/77306834c6f2b7f0d20febf4b6e57d1753341289)。项目方证据目录 `_evidence/round2/` 位于此版本。
-- Later documentation/evidence HEAD: [`77306834c6f2b7f0d20febf4b6e57d1753341289`](https://github.com/zhiheng-zhang-Mera/Celestial-Throne/commit/77306834c6f2b7f0d20febf4b7f0d20febf4b6e57d1753341289). The project evidence directory `_evidence/round2/` is present at this revision.
+- 设备历史页帮助浮标代码提交：[`d11e7cb2e12bc5c1c242c2d0e6618a1905b03212`](https://github.com/zhiheng-zhang-Mera/Celestial-Throne/commit/d11e7cb2e12bc5c1c242c2d0e6618a1905b03212)。
+- Device-history help-bubble code commit: [`d11e7cb2e12bc5c1c242c2d0e6618a1905b03212`](https://github.com/zhiheng-zhang-Mera/Celestial-Throne/commit/d11e7cb2e12bc5c1c242c2d0e6618a1905b03212).
+- 后续文档/证据 HEAD：[`77306834c6f2b7f0d20febf4b6e57d1753341289`](https://github.com/zhiheng-zhang-Mera/Celestial-Throne/commit/77306834c6f2b7f0d20febf4b6e57d1753341289)。此版本源码于 2026-12-03 完整复跑两次；命令和摘要见[复跑记录](verification-rerun-2026-12-03.md)，原始日志留在私有仓库 `_evidence/round2/`。
+- Later documentation/evidence HEAD: [`77306834c6f2b7f0d20febf4b6e57d1753341289`](https://github.com/zhiheng-zhang-Mera/Celestial-Throne/commit/77306834c6f2b7f0d20febf4b7f0d20febf4b6e57d1753341289). The source was rerun twice in full on 2026-12-03; see the [rerun record](verification-rerun-2026-12-03.md) for commands and summary. The raw log remains in private repository `_evidence/round2/`.
 - 运行环境：Windows x64、.NET SDK 10.0.401、`net10.0`；Android 真机 API 31；APK `0.1.0-local`，min SDK 26 / target SDK 36。
 - Runtime environment: Windows x64, .NET SDK 10.0.401, `net10.0`; physical Android device API 31; APK `0.1.0-local`, min SDK 26 / target SDK 36.
 
@@ -24,6 +24,8 @@ Celestial Throne Evidence Register
 | Debug test-project build | `_evidence/round2/dotnet-build.log` | 0 warnings, 0 errors. |
 | 全量 .NET 测试，带 `-p:CelestialSourceSha=f297825536cb097379a1a74d2751e9dfc66dc21a` | `_evidence/round2/dotnet-test-full-final.log` | 544 项：535 通过、2 失败、7 跳过；7m20s；退出码 1。 |
 | Full .NET suite with `-p:CelestialSourceSha=f297825536cb097379a1a74d2751e9dfc66dc21a` | `_evidence/round2/dotnet-test-full-final.log` | 544 total: 535 passed, 2 failed, 7 skipped; 7m20s; exit code 1. |
+| 当前源码全量复跑（两次，2026-12-03） | [复跑记录](verification-rerun-2026-12-03.md)；第二次原始日志在私有源仓库 `_evidence/round2/dotnet-test-full-rerun-2026-12-03.log` | 每次 544 项：537 通过、7 跳过、0 失败；约 3 分 25 秒；退出码 0。 |
+| Current-source full-suite reruns (two, 2026-12-03) | [Rerun record](verification-rerun-2026-12-03.md); run-two raw log in the private source repo at `_evidence/round2/dotnet-test-full-rerun-2026-12-03.log` | Each run: 544 total, 537 passed, 7 skipped, 0 failed; about 3m25s; exit code 0. |
 | 新增功能定向测试（HelpCatalog / Subproject / MobileConsole / Presentation） | `_evidence/round2/dotnet-test-new-features.log` | 原始日志为 18/18 通过，2 秒。证据 README 另报 24/24；日志没有命令/筛选条件，无法确认是否覆盖同一范围。本登记采用原始日志，并保留范围/计数差异。 |
 | Focused tests for HelpCatalog / Subproject / MobileConsole / Presentation | `_evidence/round2/dotnet-test-new-features.log` | Raw log shows 18/18 passed in 2 seconds. The evidence README separately reports 24/24; without the command/filter, it is unclear whether they cover the same scope. This register follows the raw log and records the scope/count discrepancy. |
 | 自包含 payload 发布 | `_evidence/round2/payload-publish.log` | 657 个文件；携带源码 SHA `f297825…`；人工执行与仓库发布脚本同一 dotnet publish 命令；没有运行会被全量测试失败阻断的 `Build.ps1`。 |

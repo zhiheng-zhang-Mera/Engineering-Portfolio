@@ -4,8 +4,8 @@ Testing and Reliability Record
 ## 被测版本与环境
 ## Tested revision and environment
 
-全量测试与发布 payload 绑定源码 SHA `f297825536cb097379a1a74d2751e9dfc66dc21a`；Windows x64、.NET SDK 10.0.401、目标 `net10.0`。2026-11-13 后的代码 HEAD `d11e7cb…` 有一个未纳入此全量结果的设备历史页帮助浮标，见[证据登记](evidence.md)。
-The full suite and published payload are bound to source SHA `f297825536cb097379a1a74d2751e9dfc66dc21a`; Windows x64, .NET SDK 10.0.401, target `net10.0`. The later code HEAD `d11e7cb…` adds one device-history help bubble that is not covered by this full-suite result; see the [evidence register](evidence.md).
+发布 payload 与历史全量测试绑定源码 SHA `f297825536cb097379a1a74d2751e9dfc66dc21a`；Windows x64、.NET SDK 10.0.401、目标 `net10.0`。2026-12-03 又在代码 HEAD `77306834c6f2b7f0d20febf4b6e57d1753341289` 连续两次复跑；命令、结果及旧失败边界见[复跑记录](verification-rerun-2026-12-03.md)。
+The published payload and historical full-suite run are bound to source SHA `f297825536cb097379a1a74d2751e9dfc66dc21a`; Windows x64, .NET SDK `10.0.401`, target `net10.0`. Two full-suite reruns were performed at code HEAD `77306834c6f2b7f0d20febf4b6e57d1753341289` on 2026-12-03; see the [rerun record](verification-rerun-2026-12-03.md).
 
 ## 自动化检查
 ## Automated checks
@@ -16,11 +16,13 @@ The full suite and published payload are bound to source SHA `f297825536cb097379
 | Build | `dotnet build tests/Celestial.Tests/Celestial.Tests.csproj`; `_evidence/round2/dotnet-build.log` | Debug build succeeded with 0 warnings and 0 errors. |
 | 全量自动测试 | `dotnet test ... -p:CelestialSourceSha=<payload SHA>`；`dotnet-test-full-final.log` | 544 项：535 通过、2 失败、7 跳过；7m20s，exit 1。 |
 | Full automated suite | `dotnet test ... -p:CelestialSourceSha=<payload SHA>`; `dotnet-test-full-final.log` | 544 total: 535 passed, 2 failed, 7 skipped; 7m20s, exit 1. |
+| 当前源码全量复跑（两次，2026-12-03） | [复跑记录](verification-rerun-2026-12-03.md)；原始日志已存入私有源仓库。 | 每次 544 项：537 通过、7 跳过、0 失败；约 3 分 25 秒。 |
+| Current-source full-suite reruns (two, 2026-12-03) | See [rerun record](verification-rerun-2026-12-03.md); the raw log is stored in the private source repo. | Each run: 537 passed, 7 skipped, 0 failed of 544; ~3m25s. |
 | 新功能聚焦测试 | `dotnet-test-new-features.log` | 原始输出 18/18 通过。证据 README 另报 24/24；原始日志没有命令/筛选条件，故暂时无法确认两次计数的测试范围是否一致。后续应保存命令、筛选条件与测试清单。 |
 | Focused new-feature tests | `dotnet-test-new-features.log` | Raw output shows 18/18 passed. The evidence README separately reports 24/24; without the command/filter in the raw log, it is not possible to tell whether both counts cover the same tests. Preserve the command, filter, and test list in future runs. |
 
-两项失败没有在本轮被修复。其一是测试 fixture 清理时目录仍被进程占用；其二是子进程测试固定 3 秒 timeout 与本机嵌套 PowerShell 启动耗时冲突。它们当前是测试可靠性/环境敏感失败，仍需在可重复环境修复或确认，不应简单归为“环境问题”后忽略。
-Neither failure was fixed in this round. One is a process retaining a directory during test-fixture cleanup; the other is a conflict between a fixed 3-second subprocess-test timeout and local nested PowerShell startup latency. These remain test-reliability/environment-sensitive failures to fix or reproduce in a controlled environment, not issues to dismiss as “environment-only.”
+旧记录中的两项失败没有源代码修复：一个是清理时目录仍被进程占用，一个是 3 秒子进程超时与 PowerShell 启动时间冲突。2026-12-03 在正确设置 Node 运行变量后完整测试两次均通过，两个旧失败用例也分别通过；这证明当前环境两次复跑成功，不证明竞态已从代码中消除。
+The two failures in the old record have no source-code fix: one involved a process retaining a directory during cleanup, and one involved a 3-second subprocess timeout versus PowerShell startup latency. On 2026-12-03, two full runs passed with the required Node test-host variable set, and both old failing cases also passed individually. This establishes two successful runs in the current environment, not elimination of the races in code.
 
 7 项 Skip 包含 Linux 原生能力、真实组播和需物理设备的 Peer 场景。跳过项不证明这些平台/场景可用。
 The seven skips include Linux-native capabilities, real multicast, and peer scenarios requiring physical devices. A skipped test does not establish platform/scenario support.
