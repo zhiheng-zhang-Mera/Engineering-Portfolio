@@ -1,16 +1,16 @@
 sequenceDiagram
-  participant U as 用户
-  participant D as Desktop
-  participant R as Runtime
-  participant S as 持久状态
-  participant W as Worker / 子产品
-  U->>D: 创建本地任务
-  D->>R: 具名管道请求（校验协议、设备、工作区、SHA）
-  R->>S: 校验并写入任务与审计
-  R->>R: 串行调度、建立 Attempt
-  R->>W: 启动隔离执行进程
-  W-->>R: 回复 / 失败 / 退出信息
-  R->>S: 保存结果、尝试回执与 JSONL 审计
-  R-->>D: 返回权威任务状态
-  D-->>U: 展示运行状态
-  Note over D,R: 桌面关闭窗口只隐藏；Runtime 继续托管后台状态
+  participant U as 用户 / User
+  participant D as Desktop 桌面端 / Desktop client
+  participant R as Runtime 运行时
+  participant S as 持久状态 / Durable state
+  participant W as Worker / 子产品 / Worker / subproduct
+  U->>D: 创建本地任务 / Create local task
+  D->>R: 具名管道请求（校验协议、设备、工作区、SHA） / Named-pipe request (validate protocol, device, workspace, SHA)
+  R->>S: 校验并写入任务与审计 / Validate and persist task and audit
+  R->>R: 串行调度、建立 Attempt / Serialize scheduling and create attempt
+  R->>W: 启动隔离执行进程 / Start isolated execution process
+  W-->>R: 回复 / 失败 / 退出信息 / Reply / failure / exit information
+  R->>S: 保存结果、尝试回执与 JSONL 审计 / Persist result, attempt receipt, and JSONL audit
+  R-->>D: 返回权威任务状态 / Return authoritative task state
+  D-->>U: 展示运行状态 / Display runtime status
+  Note over D,R: 桌面关闭窗口只隐藏；Runtime 继续托管后台状态 / Closing the desktop window only hides it; Runtime continues managing background state

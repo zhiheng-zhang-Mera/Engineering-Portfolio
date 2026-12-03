@@ -1,12 +1,12 @@
 flowchart LR
-  Catalog[Local drug and anatomy data] --> Shell[app.py · Tk desktop shell]
-  Shell --> Anatomy[Anatomy and physiology workspace]
-  Shell --> RegUI[regimen_ui.py · regimen editor]
-  RegUI --> Exposure[exposure.py · synthetic IV bolus kernel]
-  RegUI --> Simulation[simulation.py · input, coverage, bounds]
+  Catalog[本地药物与解剖资料<br/>Local drug and anatomy data] --> Shell[app.py · Tk 桌面壳<br/>app.py · Tk desktop shell]
+  Shell --> Anatomy[解剖与生理工作区<br/>Anatomy and physiology workspace]
+  Shell --> RegUI[regimen_ui.py · 方案编辑器<br/>regimen_ui.py · regimen editor]
+  RegUI --> Exposure[exposure.py · 合成 IV bolus 核<br/>exposure.py · synthetic IV-bolus kernel]
+  RegUI --> Simulation[simulation.py · 输入/覆盖/边界<br/>simulation.py · input / coverage / bounds]
   Catalog --> Simulation
-  Simulation --> Report[report_model.py · provenance and evidence]
-  Report --> JSON[Offline JSON evidence report]
-  Shell -. optional native anatomy view .-> WebView[PySide6 / WebView renderer]
-  Simulation -. missing or mismatched evidence .-> Hold[Gap or HOLD_FOR_REVIEW]
+  Simulation --> Report[report_model.py · 溯源与证据<br/>report_model.py · provenance and evidence]
+  Report --> JSON[离线 JSON 证据报告<br/>Offline JSON evidence report]
+  Shell -. 可选原生解剖视图 .-> WebView[PySide6 / WebView 渲染器<br/>PySide6 / WebView renderer]
+  Simulation -. 证据缺失或不匹配 .-> Hold[证据缺口或 HOLD_FOR_REVIEW<br/>Evidence gap or HOLD_FOR_REVIEW]
   Hold --> Report

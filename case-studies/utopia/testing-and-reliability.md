@@ -1,24 +1,39 @@
 # 测试与可靠性
+# Testing and reliability
 
 ## 本次固定源码复验
+## Rerun at the pinned source revision
 
-- 源码：`2ce57e0134565b4080a427ff33008bc38a1af8f0`，package 版本 `0.2.0`。
-- 环境：Windows，Node.js `v24.14.0`，npm `11.9.0`；依 `package-lock.json` 执行 `npm ci`。
+- 源码：`2ce57e0134565b4080a427ff33008bc38a1af8f0`；package `0.2.0`。
+- Source: `2ce57e0134565b4080a427ff33008bc38a1af8f0`; package `0.2.0`.
+- 环境：Windows，Node.js `v24.14.0`，npm `11.9.0`；按 `package-lock.json` 执行 `npm ci`。
+- Environment: Windows, Node.js `v24.14.0`, npm `11.9.0`; ran `npm ci` using `package-lock.json`.
 - 命令：仓库原有 `npm test`（`node --test tests/*.test.mjs`）。
+- Command: existing repository `npm test` (`node --test tests/*.test.mjs`).
 - 结果：2,057 项：**2,042 通过、3 失败、12 跳过**，退出码 1。
-- 失败项：`capability-adapters.test.mjs` 和 `city-roads.test.mjs` 的文档读取拒绝 `CORRUPT_INPUT`；`cex790-current-inventory.test.mjs` 因工具无法解析子目录 `city/package.json` 依赖 `yaml` 失败。第三项不是重新分类为通过；记录为固定版本的真实测试失败。测试日志仅留在本地 checkout 中，未公开内部路径/完整运行日志。
-- 初次执行前 checkout 缺少 `ws`/`playwright`，因此曾出现模块缺失失败。之后 `npm ci` 完成，最终上述统计来自依赖安装后的完整测试。
+- Result: 2,057 tests: **2,042 passed, 3 failed, 12 skipped**; exit code 1.
+- 失败项：`capability-adapters.test.mjs` 和 `city-roads.test.mjs` 的文档读取拒绝 `CORRUPT_INPUT`；`cex790-current-inventory.test.mjs` 因工具无法解析子目录 `city/package.json` 的 `yaml` 依赖失败。记录为真实失败，没有重新标为通过。运行日志留在本地 checkout，未公开私有路径或完整日志。
+- Failures: document reads in `capability-adapters.test.mjs` and `city-roads.test.mjs` rejected `CORRUPT_INPUT`; `cex790-current-inventory.test.mjs` failed because the tool could not resolve the `yaml` dependency from `city/package.json`. These remain real failures, not reclassified as passes. Logs remain in the local checkout; private paths and full logs are not published.
+- 初次执行前 checkout 缺少 `ws`/`playwright`，曾出现模块缺失失败。之后 `npm ci` 完成；上述统计来自依赖安装后的完整测试。
+- Before the first run, the checkout lacked `ws`/`playwright`, causing module-missing failures. `npm ci` was later completed; the counts above are from the full suite after dependency installation.
 
 ## Gateway 烟测
+## Gateway smoke test
 
-用独立临时目录和端口 `14310` 启动固定源码 Gateway，关闭其自动管理附属服务。`GET http://127.0.0.1:14310/api/v0/health` 返回 **HTTP 200** 和 JSON，但 `status` 是 **`degraded`**，故只记为 API 能响应，不记为组件全健康。服务随后已停止，临时 City 数据已清理。
+在独立临时目录、端口 `14310` 启动固定源码 Gateway，并关闭自动管理的附属服务。`GET http://127.0.0.1:14310/api/v0/health` 返回 **HTTP 200** 和 JSON，但 `status` 为 **`degraded`**，因此只记为 API 有响应，不记为全部组件健康。服务随后停止，临时 City 数据已清理。
+The pinned Gateway was started on port `14310` with an isolated temporary directory and automatic auxiliary-service management disabled. `GET http://127.0.0.1:14310/api/v0/health` returned **HTTP 200** and JSON, but `status` was **`degraded`**; this is recorded as an API response, not as health of all components. The service was stopped and temporary City data was removed.
 
-浏览器截图尝试未成功：Playwright 包已安装，但 Chromium executable 未安装。没有真实浏览器画面可供发布；不以架构图或设计 mockup 代替。
+浏览器截图尝试失败：Playwright 包存在，但 Chromium executable 未安装。没有真实浏览器画面可发布；不以架构图或设计 mockup 代替。
+The browser-screenshot attempt failed: Playwright was installed, but the Chromium executable was not. No real browser capture is available; architecture diagrams or design mockups are not substituted.
 
 ## 仓库内既有验收
+## Existing repository acceptance
 
-固定源码随附 `evidence/en/ACCEPTANCE_V0_2_FINAL.md`：声明 V0.2 在一台 Windows 主机和一台实体 Android 设备的**有限工程验收**；列出 Android/节点任务一致性、Gateway 重启、配对和恢复等受限观察，并明确研究主张为 PILOT。报告引用集成源版本 `937e1dc`，而打包源码 SHA `25f1ec0`；不等于此处复测 HEAD，也不可推及通用硬件、任意网络或生产负载。报告还称清单含 158 个文件哈希；这不是本次独立重验这些设备材料的结论。
+固定源码附带 `evidence/en/ACCEPTANCE_V0_2_FINAL.md`：声明 V0.2 在一台 Windows 主机和一台实体 Android 设备上通过**有限工程验收**，研究主张等级为 PILOT。报告引用集成源码 `937e1dc`，打包源码 SHA 为 `25f1ec0`，并非本次复测 HEAD，也不能推及通用硬件、任意网络或生产负载。报告称 manifest 含 158 个文件哈希；这不是本次独立重验这些设备材料的结论。
+The pinned source includes `evidence/en/ACCEPTANCE_V0_2_FINAL.md`, which reports **limited engineering acceptance** on one Windows host and one physical Android device; the research-claim level is PILOT. The report references integration source `937e1dc` and packaged-source SHA `25f1ec0`; neither is the HEAD rerun here, and neither generalizes to arbitrary hardware, networks, or production loads. The report states that the manifest contains hashes for 158 files; this review did not independently revalidate those device materials.
 
 ## CI 与跳过
+## CI and skipped tests
 
-源码仓库所连的 V0.2 CI 记录成功于 `944f47dd6c7e18b3388b6d769dbbb6dddbe74f00`，不是此处固定复核提交。12 个 skipped 按测试框架报告原样记载；不推断其通过。见[证据登记](evidence.md)。
+源仓库 V0.2 CI 在 `944f47dd6c7e18b3388b6d769dbbb6dddbe74f00` 成功，不是本次固定复核提交。12 个 skipped 按测试框架原样记录，不推断通过。详见[证据登记](evidence.md)。
+Source-repository V0.2 CI passed at `944f47dd6c7e18b3388b6d769dbbb6dddbe74f00`, not the revision rerun here. The 12 skipped tests are reported as the test framework reported them and are not counted as passes. See the [evidence register](evidence.md).

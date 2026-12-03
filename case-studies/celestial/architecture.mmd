@@ -1,21 +1,13 @@
 flowchart LR
-  User[用户] --> Desktop[Celestial.Desktop
-Avalonia 壳 / 托盘]
-  Desktop -->|Named Pipes
-协议与身份校验| Presentation[Celestial.Presentation
-VM / Contracts 客户端]
-  Presentation --> Platform[Celestial.Platform
-身份 / 本地引擎 / 包 / Peer / Console]
-  Platform --> Runtime[Celestial.Runtime
-唯一持久任务与设备执行权威]
-  Runtime --> Store[任务 / 尝试 / 回复状态]
-  Runtime --> Audit[JSONL 审计]
-  Runtime --> Worker[隔离子进程 Worker]
-  Worker --> Provider[供应商或外部执行端]
-  Desktop --> Subprojects[静态子项目定义表]
-  Subprojects --> Child[独立产品 OS 进程
-显式参数 / 退出结果]
-  Platform --> Package[包升级候选检查
-manifest / 状态兼容性]
-  Runtime --> Console[Mobile Console
-127.0.0.1 / token POST]
+  User[用户<br/>User] --> Desktop[Celestial.Desktop<br/>Avalonia 桌面壳 / Desktop shell / tray]
+  Desktop -->|Named Pipes<br/>具名管道| Presentation[Celestial.Presentation<br/>VM / Contracts 客户端<br/>VM / Contracts client]
+  Presentation --> Platform[Celestial.Platform<br/>身份 / 本地引擎 / 包 / Peer / Console<br/>Identity / local engine / package / Peer / Console]
+  Platform --> Runtime[Celestial.Runtime<br/>唯一持久任务与设备执行权威<br/>Sole durable task and device-execution authority]
+  Runtime --> Store[任务 / 尝试 / 回复状态<br/>Task / attempt / reply state]
+  Runtime --> Audit[JSONL 审计<br/>JSONL audit]
+  Runtime --> Worker[隔离子进程 Worker<br/>Isolated child-process worker]
+  Worker --> Provider[供应商或外部执行端<br/>Provider or external executor]
+  Desktop --> Subprojects[静态子项目定义表<br/>Static subproject-definition table]
+  Subprojects --> Child[独立产品 OS 进程<br/>显式参数 / 退出结果<br/>Standalone product OS process<br/>Explicit arguments / exit result]
+  Platform --> Package[包升级候选检查<br/>manifest / 状态兼容性<br/>Package-upgrade candidate checks<br/>manifest / state compatibility]
+  Runtime --> Console[Mobile Console<br/>127.0.0.1 / token POST]

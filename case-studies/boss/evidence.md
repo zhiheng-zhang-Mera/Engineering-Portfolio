@@ -1,38 +1,60 @@
 # Codex Boss 证据登记
+# Codex Boss evidence register
 
 ## 固定源码与版本
+## Pinned source and version
 
 - 仓库：[zhiheng-zhang-Mera/Codex-Boss](https://github.com/zhiheng-zhang-Mera/Codex-Boss)
-- 本地审查提交：[`8df428eaa437a409368401e95194e40266b83080`](https://github.com/zhiheng-zhang-Mera/Codex-Boss/tree/8df428eaa437a409368401e95194e40266b83080)
-- 应用 package version：`1.0.0`；包管理器：pnpm `11.19.0`
-- 验证环境：Windows；Node 与 Electron 依赖由该提交锁定文件安装；SQLite 使用 Node 实验性 SQLite 能力时出现运行时 warning。
+- Repository: [zhiheng-zhang-Mera/Codex-Boss](https://github.com/zhiheng-zhang-Mera/Codex-Boss)
+- 本机审阅提交：[`8df428eaa437a409368401e95194e40266b83080`](https://github.com/zhiheng-zhang-Mera/Codex-Boss/tree/8df428eaa437a409368401e95194e40266b83080)
+- Locally reviewed revision: [`8df428eaa437a409368401e95194e40266b83080`](https://github.com/zhiheng-zhang-Mera/Codex-Boss/tree/8df428eaa437a409368401e95194e40266b83080)
+- 应用 package 版本：`1.0.0`；包管理器：pnpm `11.19.0`。
+- Application package version: `1.0.0`; package manager: pnpm `11.19.0`.
+- 验证环境：Windows；Node/Electron 依赖由该提交锁文件安装；SQLite 使用 Node 实验性能力时出现 runtime warning。
+- Verification environment: Windows; Node/Electron dependencies were installed from the lockfile at this revision. SQLite emitted a runtime warning when using Node’s experimental capability.
 
 ## 源码审查范围
+## Source review scope
 
-审阅了 Electron 主进程与 bootstrap module、renderer/preload 类型化桥、`MainCommander`、任务状态机、dispatch/task lifecycle IPC、Scheduler、runtime adapter/registry、provider session/view、StateStore/TaskLedger、TaskFinalizer、执行 gate 与相关测试配置。源代码的详细解释见[系统设计](system-design.md)、[设计决策](design-decisions.md)、[可靠性](testing-and-reliability.md)和[安全边界](security-and-limitations.md)。
+审阅了 Electron 主进程与 bootstrap module、renderer/preload 类型化 bridge、`MainCommander`、任务状态机、dispatch/task lifecycle IPC、Scheduler、runtime adapter/registry、provider session/view、StateStore/TaskLedger、TaskFinalizer、执行 gate 与相关测试配置。详细解释见[系统设计](system-design.md)、[设计决策](design-decisions.md)、[可靠性](testing-and-reliability.md)和[安全边界](security-and-limitations.md)。
+Review covered the Electron main process and bootstrap modules, typed renderer/preload bridge, `MainCommander`, task state machine, dispatch/task-lifecycle IPC, Scheduler, runtime adapters/registry, provider sessions/views, StateStore/TaskLedger, TaskFinalizer, execution gate, and related test configuration. See [system design](system-design.md), [design decisions](design-decisions.md), [reliability](testing-and-reliability.md), and [security boundaries](security-and-limitations.md) for details.
 
 ## 本机命令与观测
+## Local commands and observations
 
-| 检查 | 命令/行为 | 结果 |
+| 检查<br>Check | 命令/行为<br>Command/action | 结果<br>Result |
 |---|---|---|
 | 类型检查 | `pnpm typecheck` | PASS（既有执行记录；三个 TypeScript project 均通过） |
-| 构建 | `pnpm build` | PASS（既有执行记录；renderer 和 Electron 输出生成） |
+| Typecheck | `pnpm typecheck` | PASS (existing execution record; all three TypeScript projects passed) |
+| 构建 | `pnpm build` | PASS（既有执行记录；renderer 与 Electron 输出生成） |
+| Build | `pnpm build` | PASS (existing execution record; renderer and Electron outputs generated) |
 | 单测复核 | `pnpm test --reporter=json --outputFile=...` | 本次：3,678 total，3,673 passed，5 failed；详见[失败分类](testing-and-reliability.md) |
-| Electron smoke | native smoke mode，隔离 data root | PASS：rendererLoaded、nativeCompleted、completionVisible 均为 true；未开启 provider session |
-| 截图 | smoke run 捕获，已目视复核 | [本地 smoke 截图](screenshot-smoke.png)，仅含本机 workspace 列表/完成状态，不含 provider 会话内容 |
+| Unit-suite review | `pnpm test --reporter=json --outputFile=...` | This run: 3,678 total, 3,673 passed, 5 failed; see [failure classification](testing-and-reliability.md) |
+| Electron smoke | Native Electron smoke mode，隔离 data root | PASS：rendererLoaded、nativeCompleted、completionVisible 均为 true；无 provider session |
+| Electron smoke | Native Electron smoke mode with isolated data root | PASS: `rendererLoaded`, `nativeCompleted`, and `completionVisible` were true; no provider session was opened |
+| 截图 | smoke run 捕获并目视复核 | [本机 smoke 截图](screenshot-smoke.png)，仅含 workspace 列表/完成状态，不含 provider 会话内容 |
+| Screenshot | Captured during smoke run and visually reviewed | [Local smoke screenshot](screenshot-smoke.png), showing only the workspace list/completion state and no provider-session content |
 
-此前同 SHA 的简要记录为 9 failed、2 skipped；本次复核为 5 failed、0 pending。旧运行的逐测试机器报告未保留，两个摘要不一致，故以本次可查询 JSON 逐项分类，同时保留旧摘要作历史差异说明。没有把失败移除或改写成通过。
+此前同 SHA 摘要记为 9 failed、2 skipped；本次复核为 5 failed、0 pending。旧运行没有逐测试机器报告，两个摘要不一致，因此本次按可查询 JSON 分类并保留旧摘要作为历史差异。没有删除失败或改写为通过。
+An earlier summary for the same SHA recorded 9 failed and 2 skipped; this review recorded 5 failed and 0 pending. The earlier run’s per-test machine report was not retained, so the summaries differ. This review classifies failures from queryable JSON and retains the older summary as historical variance. Failures were neither removed nor relabeled as passes.
 
-本机单测结构化报告仅留在忽略的 source checkout 下作审查笔记，不发布原始运行日志或 source repo 的临时文件。
+结构化单测报告仅留在忽略的源码 checkout 中作为审阅笔记，不发布原始运行日志或源仓库临时文件。
+The structured test report remains only as a review note in the ignored source checkout; raw runtime logs and temporary source-repository files are not published.
 
 ## 外部 CI
+## External CI
 
-[GitHub Actions Desktop CI run 36492659490](https://github.com/zhiheng-zhang-Mera/Codex-Boss/actions/runs/36492659490) 为成功状态，运行提交为 `06d423c171cacf5cd7ab741616fa58e57b3003dd`。该提交和当前审查提交 `8df428e...` 不同，因此此 CI 只能作为相邻版本记录，不是本次固定 revision 的 CI 证据。
+[GitHub Actions Desktop CI run 36492659490](https://github.com/zhiheng-zhang-Mera/Codex-Boss/actions/runs/36492659490) 成功，运行提交为 `06d423c171cacf5cd7ab741616fa58e57b3003dd`。该提交不同于当前审阅提交 `8df428e...`，因此 CI 只能作为相邻版本记录，不是本次固定 revision 的 CI 证据。
+[GitHub Actions Desktop CI run 36492659490](https://github.com/zhiheng-zhang-Mera/Codex-Boss/actions/runs/36492659490) succeeded at commit `06d423c171cacf5cd7ab741616fa58e57b3003dd`. This differs from reviewed revision `8df428e...`, so the CI is evidence for a neighboring revision, not this pinned revision.
 
 ## 贡献记录
+## Contribution record
 
-项目负责人定义的分工为：人工负责系统结构、UI、功能与交互体验；agent 在人工选定方案后负责编码、自动化测试、可行选择枚举、自验收与匿名换位验收，实际选项由人工决策。没有经核验的工时/加权交付数据，故不提供百分数。见[贡献说明](contribution.md)。
+项目负责人分工：人工负责系统结构、UI、功能与交互体验；agent 在人工选择后编码、做自动化测试、枚举可行选择、自验收与匿名换位验收，实际选项由人工决策。没有经核验的工时/加权交付数据，因此不提供百分比。见[贡献说明](contribution.md)。
+Owner-defined allocation: humans own system structure, UI, features, and interaction; after human selection, the agent codes, runs automated tests, enumerates feasible options, and performs self/anonymous role-swapped acceptance, while humans decide the actual option. No verified time or weighted-deliverable data is available, so no percentage is reported. See the [contribution statement](contribution.md).
 
 ## 公开边界
+## Disclosure boundaries
 
-本登记只描述对固定公开仓库提交的审查和本机验证。截图未开启外部会话；不表示用户 provider 登录成功或回答质量达到某标准。未运行的测试层、跨平台构建、完整历史验收、第三方 provider 兼容和真实工程任务复现均标为未验证。
+本登记只描述固定公开仓库提交的审查和本机验证。截图没有开启外部 session；不表示 provider 登录成功或回答质量达到某标准。测试层、跨平台构建、完整历史验收、第三方 provider 兼容和真实工程任务复现若未运行，均标为未验证。
+This register describes only review and local verification of a fixed public-repository revision. The screenshot has no external session open and does not indicate successful provider login or any answer-quality standard. Untested layers, cross-platform builds, full historical acceptance, third-party provider compatibility, and reproduction of real engineering tasks remain unverified.

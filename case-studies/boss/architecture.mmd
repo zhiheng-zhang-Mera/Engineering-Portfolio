@@ -1,30 +1,30 @@
 flowchart LR
-  H[人工操作者] --> R[React / TypeScript 界面]
-  R --> P[preload：类型化白名单 bridge]
-  P --> I[主进程：分域 IPC handler]
-  I --> C[MainCommander / WorkBook 流程]
-  C --> S[任务状态机 + Scheduler]
-  C --> L[TaskLedger 检查点]
+  H[人工操作者<br/>Human operator] --> R[React / TypeScript 界面<br/>React / TypeScript renderer]
+  R --> P[preload：类型化白名单 bridge<br/>preload: typed allowlisted bridge]
+  P --> I[主进程：分域 IPC handler<br/>Main process: domain-specific IPC handlers]
+  I --> C[MainCommander / WorkBook 流程<br/>MainCommander / WorkBook flow]
+  C --> S[任务状态机 + Scheduler<br/>Task state machine + Scheduler]
+  C --> L[TaskLedger 检查点<br/>TaskLedger checkpoints]
   S --> RR[RuntimeRegistry + RoleRouter]
-  RR --> W[网页 Provider adapter]
+  RR --> W[网页 Provider adapter<br/>Web Provider adapter]
   RR --> X[Codex CLI adapter]
-  RR --> A[API adapter]
-  RR --> N[本机工具 runtime]
+  RR --> A[API 适配器<br/>API adapter]
+  RR --> N[本机工具 runtime<br/>Local-tool runtime]
   W --> V[Provider WebContentsView]
-  V -->|独立持久 partition| Q[(本机网页会话)]
-  W --> ART[Raw artifact：外部不可信输出]
+  V -->|独立持久 partition / isolated persistent partition| Q[(本机网页会话 / Local web session)]
+  W --> ART[Raw artifact：外部不可信输出<br/>Raw artifact: untrusted external output]
   X --> ART
   A --> ART
   N --> ART
-  ART --> REV[Review / 验证契约 / 证据包]
-  REV --> FIN[TaskFinalizer：检查完成条件]
+  ART --> REV[Review / 验证契约 / 证据包<br/>Review / verification contract / evidence bundle]
+  REV --> FIN[TaskFinalizer：检查完成条件<br/>TaskFinalizer: check completion conditions]
   FIN --> ST[(StateStore + TaskLedger + history)]
   ST --> R
-  S --> REC[恢复队列 / 有界重试]
+  S --> REC[恢复队列 / 有界重试<br/>Recovery queue / bounded retries]
   REC --> S
-  S -->|权限、证据或外部操作不确定| HUMAN[等待人工处理 / reconciliation]
+  S -->|权限、证据或外部操作不确定 / uncertain authorization, evidence, or external action| HUMAN[等待人工处理 / reconciliation<br/>Await human handling / reconciliation]
   HUMAN --> C
-  G[ExecutionGate / capability authorizer] -. 部分接入；主流程默认未注入 authorizer .-> C
-  ENV[第三方站点、API、Codex CLI] --> W
+  G[ExecutionGate / capability authorizer] -. 部分接入；主流程默认未注入 / partially wired; no default main-flow authorizer .-> C
+  ENV[第三方站点、API、Codex CLI<br/>Third-party sites, APIs, Codex CLI] --> W
   ENV --> X
   ENV --> A

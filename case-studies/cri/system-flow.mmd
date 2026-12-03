@@ -1,19 +1,19 @@
 sequenceDiagram
-  participant U as 用户客户端
-  participant H as 本机 Host
-  participant W as 工作区存储
-  participant P as 隐私与资格策略
-  participant D as 决策器
-  participant X as 外部 Worker / 服务
-  U->>H: 提交研究请求
-  H->>W: 创建 Run、事件与幂等记录
-  H->>P: 解析数据级别、偏好与残留敏感项
-  P-->>H: 阻断或产出受限脱敏子任务
-  H->>D: 仅提供已合格候选集合
-  D-->>H: 在集合内选择
-  H->>W: 派发前写入外部审计
-  H->>X: 发送脱敏任务
-  X-->>H: 返回不可信结果 / 尝试回执
-  H->>W: 持久化结果、事件与游标
-  H-->>U: HTTP/SSE 同步
-  Note over H,X: 结果不明确可记为 OUTCOME_UNKNOWN，不盲目重提
+  participant U as 用户客户端 / User client
+  participant H as 本机 Host / Local Host
+  participant W as 工作区存储 / Workspace store
+  participant P as 隐私与资格策略 / Privacy and eligibility policy
+  participant D as 决策器 / Decision component
+  participant X as 外部 Worker / 服务 / External worker / service
+  U->>H: 提交研究请求 / Submit research request
+  H->>W: 创建 Run、事件与幂等记录 / Create run, event, and idempotency records
+  H->>P: 解析数据级别、偏好与残留敏感项 / Resolve data class, preferences, and residual sensitive content
+  P-->>H: 阻断或产出受限脱敏子任务 / Block or produce a restricted sanitized subtask
+  H->>D: 仅提供已合格候选集合 / Provide only the eligible candidate set
+  D-->>H: 在集合内选择 / Select within the set
+  H->>W: 派发前写入外部审计 / Persist external audit before dispatch
+  H->>X: 发送脱敏任务 / Send sanitized task
+  X-->>H: 返回不可信结果 / 尝试回执 / Return untrusted result / attempt receipt
+  H->>W: 持久化结果、事件与游标 / Persist result, event, and cursor
+  H-->>U: HTTP/SSE 同步 / Synchronize over HTTP/SSE
+  Note over H,X: 结果不明确可记为 OUTCOME_UNKNOWN，不盲目重提 / Uncertain outcome may be marked OUTCOME_UNKNOWN; do not blindly resubmit

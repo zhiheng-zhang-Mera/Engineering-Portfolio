@@ -1,23 +1,39 @@
 # Codex Boss 个人贡献与协作边界
+# Codex Boss personal contribution and collaboration boundaries
 
-本说明按项目负责人提供的职责分配记录，描述工作边界，不对缺少工时记录的项目估算贡献百分比。
+本说明根据项目负责人提供的职责分配记录描述工作边界；没有工时记录，因此不估算贡献百分比。
+This statement describes work boundaries based on the responsibility allocation provided by the project owner; no contribution percentage is estimated because time records are unavailable.
 
 ## 人工负责
+## Human responsibilities
 
-- 系统整体结构与模块边界的决定。
-- UI 结构与界面调整。
-- 功能范围、产品行为与交互体验定义。
+- 决定系统整体结构与模块边界。
+- Decide the overall system structure and module boundaries.
+- 设计 UI 结构并调整界面。
+- Design the UI structure and make interface adjustments.
+- 定义功能范围、产品行为与交互体验。
+- Define feature scope, product behavior, and interaction experience.
 - 从 agent 列出的可行选项中作实际选择并承担最终决策。
-- 审阅结果、接受或要求修改交付内容。
+- Select among feasible options listed by the agent and own the final decision.
+- 审阅结果，接受或要求修改交付内容。
+- Review results and accept deliverables or request changes.
 
 ## AI agent 执行
+## AI agent responsibilities
 
 - 在人工选择的方案和约束下实施代码修改。
+- Implement code changes under the approach and constraints selected by a human.
 - 编写/运行自动化测试并呈现失败证据。
-- 列举实现某项人工目标的可行选择与工程取舍。
+- Write/run automated tests and present failure evidence.
+- 列举实现人工目标的可行方案与工程权衡。
+- Enumerate feasible approaches and engineering trade-offs for human-defined goals.
 - 对自己的改动进行自验收。
+- Self-accept its own changes.
 - 以匿名换位方式对交付进行第二视角验收。
+- Perform a second-perspective acceptance review using anonymous role reversal.
 
 ## 归属限制
+## Attribution limits
 
-本作品集的源码审查、架构图、测试归纳和文字整理是本次审阅工作，不等于项目历史上的原始开发归属。Git 作者记录、协作者贡献、人工决策记录和 agent session 的历史明细没有在此次材料中完整核实。故不声称全部代码由某一方独自编写，不将职责域数量换算为工时或代码占比，也不填未经测量的个人贡献百分数。
+本作品集的源码审查、架构图、测试归纳和文字整理属于本次审阅，不等同于项目历史上的原始开发归属。Git 作者记录、协作者贡献、人工决策记录和 agent session 历史尚未在本材料中完整核实。因此不声称全部代码由单一一方编写，不把职责域数量换算成工时或代码占比，也不填写未经测量的个人贡献百分数。
+The source review, architecture diagram, test summary, and prose in this portfolio are part of this review and do not establish historical authorship of the original project. Git authorship, collaborator contributions, human decision records, and agent-session history have not been fully verified here. We therefore do not claim that one party wrote all code, convert responsibility-domain counts into hours or code share, or report unmeasured personal-contribution percentages.

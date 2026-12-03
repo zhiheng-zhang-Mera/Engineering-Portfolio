@@ -1,30 +1,10 @@
 flowchart LR
-  subgraph Clients[交互端]
-    WEB[Web 客户端]
-    AND[Android 客户端]
-  end
-  subgraph City[City 主机边界]
-    GW[Gateway：HTTP API / 认证 / 配对 / 协调]
-    STORE[(SQLite：City 权威状态与事件序号)]
-    ROOMS[Rooms 服务]
-    CAP[Capability Bridge]
-    PCF[Personal Compute Fabric：工作负载 / 放置 / 执行 / 恢复]
-  end
-  subgraph Nodes[执行节点]
-    RN[Reference Node：注册 / 心跳 / 领取 / 回报]
-    FS[Filesystem Adapter：工作区临时产物]
-    PROC[受限子进程：显式允许的远程操作]
-  end
-  CONTRACTS[版本化 contracts 与策略]
-  WEB <-->|HTTP + 认证 WS 事件| GW
-  AND <-->|版本化 HTTP / WS| GW
-  GW <--> STORE
-  GW --> ROOMS
-  GW --> CAP
-  GW --> PCF
-  RN <-->|HTTP 注册 / 轮询 / 报告| GW
-  RN --> FS
-  RN --> PROC
-  CONTRACTS -.约束与校验.-> GW
-  CONTRACTS -.约束与校验.-> RN
-  CONTRACTS -.跨模块语义.-> PCF
+  Client[Web / Android 控制端<br/>Web / Android control clients] -->|HTTP / WS| Gateway[City Gateway<br/>认证 / 配对 / 任务 / 事件<br/>auth / pairing / tasks / events]
+  Gateway --> Store[(SQLite City 权威存储<br/>SQLite authoritative City store)]
+  Node[Reference Node<br/>参考节点] -->|注册 / 心跳 / 领取<br/>register / heartbeat / claim| Gateway
+  Node --> Runner[任务 Runner<br/>task runner]
+  Runner --> FS[FilesystemAdapter<br/>workspace 临时文件 / hash / cleanup<br/>workspace temp files / hash / cleanup]
+  Gateway --> Contracts[版本化 Contracts<br/>Versioned contracts]
+  Gateway --> Bridge[Capability Bridge]
+  Gateway --> PCF[Personal Compute Fabric<br/>工作负载 / 放置 / 执行 / 恢复<br/>workload / placement / execution / recovery]
+  Gateway --> Rooms[Rooms / 设备成员服务<br/>Rooms / device-membership service]

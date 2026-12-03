@@ -1,12 +1,20 @@
 # 关键设计决策
+# Key design decisions
 
-| 问题 | 选择 | 依据与代价 |
+| 问题<br>Question | 选择<br>Decision | 依据与代价<br>Rationale and trade-off |
 |---|---|---|
 | 如何展示缺乏相互作用证据？ | 明确呈现 evidence gap / `HOLD_FOR_REVIEW`，不生成预测值 | 降低用户把“未知”误读为“无风险”的可能；覆盖度受本地目录质量限制。 |
+| How are missing interaction data represented? | Show an evidence gap / `HOLD_FOR_REVIEW`; do not generate a prediction. | Reduces the chance that “unknown” is mistaken for “no risk”; coverage depends on local-catalog quality. |
 | 暴露演示与相互作用证据是否混算？ | 数值核和证据覆盖/报告路径分离 | 可解释每类结果的来源；数值曲线不能证明药物组合效果。 |
+| Are exposure demonstrations mixed with interaction evidence? | Keep the numerical kernel separate from evidence coverage and reporting. | Makes the source of each result explainable; a numerical curve cannot prove a drug-combination effect. |
 | 方案输入如何受限？ | 校验字段范围、路线、项目数量和采样网格 | 保持离线计算有界并拒绝错误输入；允许范围不是临床安全边界。 |
+| How are regimen inputs bounded? | Validate field ranges, route, item count, and sampling grid. | Keeps offline computation bounded and rejects invalid input; allowed ranges are not clinical safety limits. |
 | 如何表达报告可信程度？ | 保存来源、证据等级、适用性、不确定性和复核状态 | 保留可追溯上下文；元数据仍需人工核对原始来源。 |
+| How is report confidence represented? | Retain source, evidence grade, applicability, uncertainty, and review status. | Preserves traceable context; metadata still requires human verification against original sources. |
 | 解剖浏览是否必须有 WebView？ | WebView 为可选，Tk 核心仍可启动 | 降低必需依赖；不同运行环境的渲染体验可能不同。 |
+| Is WebView required for anatomical browsing? | WebView is optional; the Tk core can still start. | Reduces required dependencies; rendering may vary across environments. |
 | 如何处理潜在冲突资料？ | 不将冲突默认为确定预测；通过来源/适用性结构暴露限制 | 防止静默合并造成虚假确定性；本地资料冲突仍需人工审查。 |
+| How are potentially conflicting references handled? | Do not silently turn conflicts into a definite prediction; expose limits through source/applicability structure. | Avoids false certainty from silent merging; local reference conflicts still need human review. |
 
 以上根据审阅提交 `a2d2be8151cc962228bb6e3d86ad1bcabe511e76` 的源码整理，不构成药理学设计认可。
+These decisions are summarized from source at reviewed revision `a2d2be8151cc962228bb6e3d86ad1bcabe511e76`; they are not an endorsement of the pharmacological design.

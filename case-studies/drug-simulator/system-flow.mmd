@@ -1,14 +1,14 @@
 flowchart TD
-  User[使用者] --> UI[Tk 桌面工作区]
-  UI --> Anatomy[解剖 / 生理区域浏览]
-  UI --> Editor[方案编辑器]
-  Catalog[本地目录与来源资料] --> Validate[输入与方案校验]
+  User[使用者 / User] --> UI[Tk 桌面工作区<br/>Tk desktop workspace]
+  UI --> Anatomy[解剖 / 生理区域浏览<br/>Anatomy / physiology browsing]
+  UI --> Editor[方案编辑器<br/>Regimen editor]
+  Catalog[本地目录与来源资料<br/>Local catalog and references] --> Validate[输入与方案校验<br/>Input and regimen validation]
   Editor --> Validate
-  Validate --> Kernel[合成单室静脉推注核]
-  Validate --> Coverage[配对证据覆盖检查]
-  Kernel --> Report[报告模型]
-  Coverage -->|缺失 / 不适用| Hold[缺口 / HOLD_FOR_REVIEW]
+  Validate --> Kernel[合成单室静脉推注核<br/>Synthetic one-compartment IV-bolus kernel]
+  Validate --> Coverage[配对证据覆盖检查<br/>Paired-evidence coverage check]
+  Kernel --> Report[报告模型<br/>Report model]
+  Coverage -->|缺失 / 不适用<br/>missing / inapplicable| Hold[证据缺口 / HOLD_FOR_REVIEW<br/>Evidence gap / HOLD_FOR_REVIEW]
   Hold --> Report
   Catalog --> Report
-  Report --> JSON[本地 JSON 证据报告]
-  UI -. 可选渲染 .-> Web[PySide6 / WebView]
+  Report --> JSON[本地 JSON 证据报告<br/>Local JSON evidence report]
+  UI -. 可选渲染 / optional renderer .-> Web[PySide6 / WebView]

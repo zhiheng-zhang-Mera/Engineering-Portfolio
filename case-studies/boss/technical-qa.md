@@ -1,75 +1,77 @@
 # Codex Boss 技术问答
+# Codex Boss technical Q&A
 
-以下回答基于固定源码提交 [`8df428eaa437a409368401e95194e40266b83080`](https://github.com/zhiheng-zhang-Mera/Codex-Boss/tree/8df428eaa437a409368401e95194e40266b83080)，并在每题中区分实现证据和边界。
+以下回答依据固定源码提交 [`8df428eaa437a409368401e95194e40266b83080`](https://github.com/zhiheng-zhang-Mera/Codex-Boss/tree/8df428eaa437a409368401e95194e40266b83080)，逐题区分实现证据与边界。
+The answers below are based on pinned source revision [`8df428eaa437a409368401e95194e40266b83080`](https://github.com/zhiheng-zhang-Mera/Codex-Boss/tree/8df428eaa437a409368401e95194e40266b83080) and distinguish implementation evidence from limitations.
 
 ## 1. 为什么由 Electron 主进程拥有任务状态？
+## 1. Why does the Electron main process own task state?
 
-**回答：** 主进程是 task 状态、调度、provider 页面、本地持久化与 CLI 生命周期的共同协调边界。若 renderer 保存权威状态，页面重载或 renderer 崩溃会与实际 provider 执行脱节；若 provider 页能决定完成，则未经 review 的外部内容可直接终结任务。
+主进程协调 task 状态、调度、provider 页面、本地持久化和 CLI 生命周期。若 renderer 保存权威状态，页面重载或崩溃会脱离真实 provider 执行；若 provider 页面决定完成，未经 review 的外部内容可能直接终结任务。主进程组合 `StateStore`、TaskLedger、`MainCommander` 和 Scheduler；renderer 通过 preload bridge 发命令并订阅快照。代价是主进程组合更复杂，且存储分布在多个持久介质。
+The main process coordinates task state, scheduling, provider pages, local persistence, and CLI lifecycle. If the renderer owned authoritative state, reloads/crashes could diverge from provider execution; if provider pages decided completion, unreviewed external content could terminate tasks. The main process composes `StateStore`, TaskLedger, `MainCommander`, and Scheduler; the renderer issues commands and subscribes to snapshots through preload. The trade-off is more complex main-process composition and persistence across multiple stores.
 
-主进程组合 `StateStore`、TaskLedger、`MainCommander` 和 Scheduler；renderer 通过 preload bridge 发起命令并订阅快照。证据见 [`persistence.ts`](https://github.com/zhiheng-zhang-Mera/Codex-Boss/blob/8df428eaa437a409368401e95194e40266b83080/electron/bootstrap/persistence.ts)、[`main.ts`](https://github.com/zhiheng-zhang-Mera/Codex-Boss/blob/8df428eaa437a409368401e95194e40266b83080/electron/main.ts)。代价是主进程组合复杂，存储服务还分布在多个持久化介质中。
+## 2. 如何限制 renderer 访问本机特权能力？
+## 2. How is renderer access to local privileged capabilities limited?
 
-## 2. 如何限制 renderer 对本机特权能力的访问？
+Electron 主窗口关闭 Node Integration，启用 sandbox/context isolation，并由 preload 暴露固定 `BossBridge` 方法。renderer 调用产品操作，而非任意 ipcRenderer channel 或 Node API。证据见 `bootstrap/runtime.ts` 与 `preload.ts`。这减少默认权限，但 handler 仍需运行时校验输入和授权；本次未证实所有 handler 检查 sender 来源。
+The Electron main window disables Node Integration and enables sandbox/context isolation; preload exposes a fixed set of `BossBridge` methods. The renderer invokes product operations rather than arbitrary ipcRenderer channels or Node APIs. See `bootstrap/runtime.ts` and `preload.ts`. This reduces default privilege, but handlers still need runtime input/authorization checks; this review did not establish sender-origin checks on every handler.
 
-**回答：** Electron 主窗口关闭 Node Integration，启用 sandbox 与 context isolation，并用 preload 暴露固定的 `BossBridge` 方法。renderer 调用的是产品操作（如创建 task、更新状态或打开 provider），不是任意 ipcRenderer channel 或 Node API。
+## 3. 任务如何表示与推进？
+## 3. How are tasks represented and advanced?
 
-证据见 [`runtime.ts`](https://github.com/zhiheng-zhang-Mera/Codex-Boss/blob/8df428eaa437a409368401e95194e40266b83080/electron/bootstrap/runtime.ts) 与 [`preload.ts`](https://github.com/zhiheng-zhang-Mera/Codex-Boss/blob/8df428eaa437a409368401e95194e40266b83080/electron/preload.ts)。这降低了 renderer 的默认权限，但每个 IPC handler 仍需运行时验证输入与授权；本次审查未证实所有 handler 都做 sender 来源检查。
+task snapshot 保存目标、provider、模式、状态、输入对象、时间和验证策略；provider run 单独记录 phase、outcome、review 与 artifact。MainCommander 编译初始计划并登记 TaskLedger；`TaskStateMachine` 定义有限状态转换。当前轮 runs 通过并提交 dispatch checkpoint 后才进入完成路径。源码仍存在直接 `setTaskStatus` 调用，因此并非所有迁移都集中在一个 reducer。
+Task snapshots store goal, provider, mode, status, input object, timestamps, and verification policy; provider runs separately record phase, outcome, review, and artifacts. MainCommander compiles the initial plan and records it in TaskLedger; `TaskStateMachine` defines finite transitions. Completion is possible only after current-round runs pass and the dispatch checkpoint is committed. Some direct `setTaskStatus` calls remain, so transitions are not fully centralized in one reducer.
 
-## 3. 任务如何被表示和推进？
+## 4. 如何区分执行结束与验证完成？
+## 4. How is execution completion distinguished from verified completion?
 
-**回答：** task snapshot 保存目标、provider、模式、状态、输入对象、时间与验证策略；provider run 独立记录每个调用的 phase、outcome、review 和 artifact。MainCommander 编译初始计划并登记 TaskLedger；`TaskStateMachine` 允许 queued/running/waiting/paused/cancelled/completed/failed 的有限转换。当前轮各 run 通过并提交 dispatch checkpoint 后，才允许 completion 路径。
+adapter 的 SUCCESS 只表示一次调用成功返回。run 还需完成并获得 review PASS；dispatch checkpoint 必须 COMMITTED 且不需 reconciliation；当前轮还须有非空 artifact，证据无未决争议。显式 verification contract 返回 REWORK 时 task 停在 waiting。此门槛证明流程完成，不证明现实事实正确。
+Adapter SUCCESS means only that one invocation returned successfully. A run also needs completion and review PASS; the dispatch checkpoint must be COMMITTED with no reconciliation; the current round needs a non-empty artifact and no unresolved evidence dispute. An explicit verification contract returning REWORK leaves the task waiting. These gates establish workflow completion, not real-world factual correctness.
 
-证据见 [`contracts.ts`](https://github.com/zhiheng-zhang-Mera/Codex-Boss/blob/8df428eaa437a409368401e95194e40266b83080/src/shared/contracts.ts)、[`task-state-machine.ts`](https://github.com/zhiheng-zhang-Mera/Codex-Boss/blob/8df428eaa437a409368401e95194e40266b83080/electron/commander/task-state-machine.ts)、[`continuation-router.ts`](https://github.com/zhiheng-zhang-Mera/Codex-Boss/blob/8df428eaa437a409368401e95194e40266b83080/electron/commander/continuation-router.ts)。限制是现存工作流中还有直接 `setTaskStatus` 调用，状态迁移并非处处只由一个 reducer 管理。
+## 5. 不同 provider 如何隔离？
+## 5. How are different providers isolated?
 
-## 4. 如何区分执行结束与经过验证的完成？
+`RuntimeAdapter` 统一健康检查、能力声明、执行与取消；registry/router 按角色、可用性和策略选择。网页 provider 使用独立持久 Electron session partition；Codex CLI 以独立进程运行；API adapter 负责 HTTP 与 usage 映射。统一 adapter 不意味着取消能力、远端副作用或计量语义相同。
+`RuntimeAdapter` standardizes health checks, capability declarations, execution, and cancellation; registry/router select by role, availability, and policy. Web providers use separate persistent Electron session partitions, Codex CLI runs in a separate process, and API adapters handle HTTP and usage mapping. A common adapter does not make cancellation, remote side effects, or metering semantics identical.
 
-**回答：** adapter 的 SUCCESS 只代表一次运行返回成功。run 还需要完成并获得 review PASS；当前 dispatch checkpoint 要 COMMITTED 且无需 reconciliation；最终还必须有当前轮非空 artifact，证据包无未决 dispute/insufficient claim。显式 verification contract 若返回 REWORK，会把 task 停在 waiting。
+## 6. Worker/runtime 异常终止时会怎样？
+## 6. What happens when a worker/runtime terminates unexpectedly?
 
-证据见 [`continuation-router.ts`](https://github.com/zhiheng-zhang-Mera/Codex-Boss/blob/8df428eaa437a409368401e95194e40266b83080/electron/commander/continuation-router.ts)、[`task-finalizer.ts`](https://github.com/zhiheng-zhang-Mera/Codex-Boss/blob/8df428eaa437a409368401e95194e40266b83080/electron/commander/task-finalizer.ts)。这证明工作流门槛被满足，不证明输出在现实世界中一定正确。
+Scheduler 将 timeout 转为可重试失败并向 adapter 发 abort；异常映射为 UNKNOWN。若错误可重试且 task 标记 replay-safe，则可在有限次数内重试或切换后备 runtime；否则停止并写回恢复状态。网页 adapter 不能真正取消已被外部网页接收的动作，因此 timeout 不代表远端未执行。
+Scheduler converts timeouts to retryable failures and sends abort to the adapter; exceptions map to UNKNOWN. If retryable and marked replay-safe, work may be retried a bounded number of times or moved to a fallback runtime; otherwise it stops and records recovery state. A web adapter cannot truly cancel an action accepted by an external page, so timeout does not mean the remote action did not occur.
 
-## 5. 不同 provider 怎样被隔离？
+## 7. 怎样处理重复和中断请求？
+## 7. How are duplicate and interrupted requests handled?
 
-**回答：** `RuntimeAdapter` 抽象统一健康检查、能力声明、执行和取消；registry 与 router 按角色、可用性和策略选择 adapter。网页 provider 使用独立 Electron 持久 session partition，Codex CLI 使用单独进程调用，API adapter 管理 HTTP 请求与 provider usage 映射。
-
-证据见 [`runtime.ts`](https://github.com/zhiheng-zhang-Mera/Codex-Boss/blob/8df428eaa437a409368401e95194e40266b83080/electron/runtimes/runtime.ts)、[`provider-views.ts`](https://github.com/zhiheng-zhang-Mera/Codex-Boss/blob/8df428eaa437a409368401e95194e40266b83080/electron/provider-views.ts)、[`codex-cli-runtime.ts`](https://github.com/zhiheng-zhang-Mera/Codex-Boss/blob/8df428eaa437a409368401e95194e40266b83080/electron/runtimes/codex/codex-cli-runtime.ts)。统一 adapter 不意味着取消能力、远端副作用或错误语义完全相同。
-
-## 6. Worker / runtime 异常终止时会发生什么？
-
-**回答：** Scheduler 将 timeout 转为 retryable failure 并向 adapter 发 abort；异常会转成 UNKNOWN。若错误可重试且任务声明 replay-safe，可在有界次数内重试或切换后备 runtime；否则停止并把 failure 写回任务恢复状态。认证、人工动作需求和永久失败不会无条件自动重放。
-
-证据见 [`scheduler.ts`](https://github.com/zhiheng-zhang-Mera/Codex-Boss/blob/8df428eaa437a409368401e95194e40266b83080/electron/commander/scheduler.ts)、[`dispatch-ipc.ts`](https://github.com/zhiheng-zhang-Mera/Codex-Boss/blob/8df428eaa437a409368401e95194e40266b83080/electron/bootstrap/dispatch-ipc.ts)。网页 adapter 不支持真正取消外部网页已接受的动作；timeout 只能表示本地等待终止，不能说明远端没有执行。
-
-## 7. 怎样处理重复请求和中断请求？
-
-**回答：** 单个 task 内的执行调度有 in-flight 去重点；WorkBook dispatch 用稳定 task/checkpoint 与阶段记录区分预检、发送、采集和提交。可安全重放的调用有界重试；若某些 provider 可能已经收到消息，则标记需 reconciliation，避免“发生了部分发送却自动整组重发”。
-
-证据见 [`main-commander.ts`](https://github.com/zhiheng-zhang-Mera/Codex-Boss/blob/8df428eaa437a409368401e95194e40266b83080/electron/commander/main-commander.ts)、[`workbook-production.ts`](https://github.com/zhiheng-zhang-Mera/Codex-Boss/blob/8df428eaa437a409368401e95194e40266b83080/electron/commander/workbook-production.ts)。这些措施无法对第三方网页建立真正的 exactly-once 语义。
+单 task 执行有 in-flight 去重点；WorkBook dispatch 以稳定 task/checkpoint 和阶段记录区分预检、发送、采集、提交。可安全重放的调用有界重试；若 provider 可能已接收部分消息则要求 reconciliation，避免整组自动重发。无法对第三方网页提供 exactly-once 语义。
+Each task has in-flight deduplication; WorkBook dispatch uses stable task/checkpoint and phase records for preflight, send, collection, and commit. Safely replayable calls have bounded retries; if a provider may have received a partial message, reconciliation is required rather than resending the entire set. Exactly-once semantics cannot be guaranteed for third-party websites.
 
 ## 8. 应用重启后怎样恢复？
+## 8. How does the app recover after restart?
 
-**回答：** 启动时 StateStore 从 data root 读取 snapshot；任务 ledger 按 task id 读取最新 revision checkpoint，恢复 scheduler 可重新排定达到 retryAt 的等待项。Conversation history 和 artifact 清单提供对话及证据回溯。
+启动时 StateStore 读取 data root snapshot；TaskLedger 按 task id 读取最新 revision checkpoint，scheduler 可重新排期达到 `retryAt` 的工作。Conversation history 与 artifact 清单用于回溯。本轮没有强制终止/重启完整实测，多个 store 也不是单一原子事务。
+At startup, StateStore reads the data-root snapshot; TaskLedger loads the latest revision checkpoint by task ID, and the scheduler can reschedule work whose `retryAt` has arrived. Conversation history and artifact lists support review. A full forced-termination/restart exercise was not performed, and multiple stores do not form one atomic transaction.
 
-证据见 [`store.ts`](https://github.com/zhiheng-zhang-Mera/Codex-Boss/blob/8df428eaa437a409368401e95194e40266b83080/electron/store.ts)、[`task-ledger.ts`](https://github.com/zhiheng-zhang-Mera/Codex-Boss/blob/8df428eaa437a409368401e95194e40266b83080/electron/commander/task-ledger.ts)、[`runtime-paths.ts`](https://github.com/zhiheng-zhang-Mera/Codex-Boss/blob/8df428eaa437a409368401e95194e40266b83080/electron/runtime-paths.ts)。本轮没有做应用强制终止/再启动的完整实测，因此代码路径审查不能替代崩溃恢复验收；多个 store 之间也不是单一原子事务。
+## 9. 执行证据如何绑定 task？
+## 9. How is execution evidence linked to a task?
 
-## 9. 执行证据怎样绑定到任务？
+task id 关联 provider runs；run 结果含 taskId/jobId，成功产物含 artifact id；evidence bundle manifest 引用 artifact ids；最终响应保存 evidenceBundleId 与 sourceArtifactIds。TaskFinalizer 再比较当前 artifact ids，防止合成期间输出变化后提交旧结论。这证明引用链与流程检查，不单独证明本机内容未遭有权限用户篡改。
+Task IDs link provider runs; run results carry taskId/jobId, successful artifacts have artifact IDs, evidence-bundle manifests reference artifact IDs, and final responses store evidenceBundleId/sourceArtifactIds. TaskFinalizer compares current artifact IDs again to prevent stale conclusions after output changes during synthesis. This establishes reference links and workflow checks, not tamper-proofing against a local user with sufficient permissions.
 
-**回答：** task id 关联 provider runs；run 结果带 taskId/jobId，成功产物有 artifact id；evidence bundle 的 manifest 引用 artifact ids；最终响应保存 evidenceBundleId 与 sourceArtifactIds。TaskFinalizer 会再次比较当前 artifact ids，防止在可选合成期间 task 输出已变化却仍提交旧结论。
+## 10. ExecutionGate 是否保护全部高影响操作？
+## 10. Does ExecutionGate protect every high-impact operation?
 
-证据见 [`contracts.ts`](https://github.com/zhiheng-zhang-Mera/Codex-Boss/blob/8df428eaa437a409368401e95194e40266b83080/src/shared/contracts.ts)、[`task-finalizer.ts`](https://github.com/zhiheng-zhang-Mera/Codex-Boss/blob/8df428eaa437a409368401e95194e40266b83080/electron/commander/task-finalizer.ts)、[`evidence-engine.ts`](https://github.com/zhiheng-zhang-Mera/Codex-Boss/blob/8df428eaa437a409368401e95194e40266b83080/electron/evidence-engine.ts)。目前可证明的是引用关系与流程检查，不能单凭本地 id 证明 artifact 内容未被拥有本机权限的人篡改。
+不能这样说。Gate 可表达批准后授权和 fail-closed 判断，但当前主进程未注入 capability authorizer；本次也没有完成 shell、filesystem、git、network 每个入口的映射。需逐项接线并以拒绝测试证明不可绕过。
+That cannot be claimed. The gate can express post-approval authorization and fail-closed behavior, but the current main process does not inject a capability authorizer; this review also did not map every shell, filesystem, git, and network entry point. Each must be wired and tested for rejection to show bypasses are unavailable.
 
-## 10. ExecutionGate 是否已经保护全部高影响操作？
+## 11. 当前测试与构建支持什么结论？
+## 11. What conclusions do current tests and builds support?
 
-**回答：** 不能这样说。Gate 模块能表达批准后授权、授权失败关闭等决策，但当前主进程构造未注入 capability authorizer；本次也未完成 shell、filesystem、git、network 每个执行入口到 gate 的映射。
+固定 revision 的记录支持 typecheck、build 和 native smoke 成功；最新完整单测复跑为 3,678 项中 3,673 通过、5 失败。失败涉及缺失架构快照、浅克隆缺历史锚点以及 city provenance 与期望状态不一致等。外部 CI 成功记录来自其他提交。因此可说“本机编译成功、桌面 smoke 可见、单测未全通过”，不能称固定 revision CI 通过或测试全绿。
+Pinned-revision records support successful typecheck, build, and native smoke; the latest full unit rerun had 3,673 passes and 5 failures out of 3,678. Failures involved a missing architecture snapshot, missing history anchors in a shallow clone, and city-provenance status mismatches. External CI success is from another commit. The supported summary is “local compilation succeeded, desktop smoke was observed, unit tests were not all green,” not “pinned CI passed” or “all tests passed.”
 
-证据见 [`execution-gate.ts`](https://github.com/zhiheng-zhang-Mera/Codex-Boss/blob/8df428eaa437a409368401e95194e40266b83080/electron/commander/execution-gate.ts) 和 [`main.ts` 的 gate 组合点](https://github.com/zhiheng-zhang-Mera/Codex-Boss/blob/8df428eaa437a409368401e95194e40266b83080/electron/main.ts)。剩余工作是形成完整副作用调用清单、逐入口接线，并由拒绝路径测试证明绕过不可达。
+## 12. 哪些可靠性/安全限制最重要？
+## 12. Which reliability/security limitations matter most?
 
-## 11. 当前测试与构建能支持什么结论？
-
-**回答：** pinned revision 上，已有记录支持类型检查、构建和 native smoke 成功；最新单测复跑是 3,678 项中 3,673 通过、5 失败。5 项都与平台架构验收材料/历史锚定相关，其中两项由 shallow checkout 明确导致；另有 phase 快照未生成和 city provenance 与期望状态不同的问题。
-
-外部 CI 成功记录对应另一个 commit。因而可说“本机编译成功，桌面 smoke 可见，单测未全通过”；不可说“pinned revision CI 通过”或“测试全绿”。精确命令、环境和五项失败分析见[测试与可靠性](testing-and-reliability.md)。
-
-## 12. 哪些可靠性/安全限制仍最重要？
-
-**回答：** 第一，第三方网页 DOM 与登录会变，无法保证长期可用；第二，超时无法证明远端未接受操作，非幂等请求必须人工协调；第三，artifact review 不是事实真伪 oracle；第四，ExecutionGate capability authorizer 尚未注入默认主进程，不能宣称全操作强制授权；第五，本轮缺少 provider 真实会话、崩溃恢复、签名安装包、完整历史 city 验收的运行证据。
-
-这些限制决定了目前的定位是有证据与失败门的本地控制台，而非自治执行代理或安全认证产品。对应细节见[安全与限制](security-and-limitations.md)和[证据登记](evidence.md)。
+主要限制：第三方网页 DOM 与登录会变；timeout 无法证明远端未接受非幂等操作；artifact review 不是事实真伪 oracle；ExecutionGate authorizer 未注入默认主进程；本轮缺少真实 provider session、崩溃恢复、签名包及完整历史验收证据。因此当前定位是带证据与失败门的本地控制台，不是自治执行代理或安全认证产品。
+Key limits: third-party DOM/login flows change; timeout cannot prove a non-idempotent remote operation was not accepted; artifact review is not a truth oracle; the ExecutionGate authorizer is not injected in the default main process; and this review lacks evidence for real provider sessions, crash recovery, signed packages, and full historical acceptance. The current positioning is therefore a local console with evidence and failure gates, not an autonomous execution agent or security-certified product.

@@ -1,27 +1,27 @@
 sequenceDiagram
   autonumber
-  actor User as 用户
+  actor User as 用户 / User
   participant Client as Web / Android
-  participant Gateway as City Gateway
-  participant Store as SQLite Store
-  participant Node as Reference Node
-  participant Adapter as Filesystem Adapter
-  User->>Client: 创建已支持类型的任务
-  Client->>Gateway: POST /api/v0/tasks（认证 + 版本头）
-  Gateway->>Store: 校验授权，写入任务与事件
-  Store-->>Gateway: 任务标识与递增事件序号
-  Gateway-->>Client: 返回任务
-  loop 心跳与领取轮询
-    Node->>Gateway: 心跳 / 注册
-    Node->>Gateway: 领取待处理任务
-    Gateway->>Store: 读取并原子认领
-    Store-->>Gateway: 任务或空队列
-    Gateway-->>Node: 任务数据
+  participant Gateway as City Gateway / City 网关
+  participant Store as SQLite Store / SQLite 存储
+  participant Node as Reference Node / 参考节点
+  participant Adapter as Filesystem Adapter / 文件系统适配器
+  User->>Client: 创建已支持类型任务 / Create a supported task
+  Client->>Gateway: POST /api/v0/tasks（认证 + 版本头） / (auth + version header)
+  Gateway->>Store: 校验授权并写入任务/事件 / Validate authorization and persist task/event
+  Store-->>Gateway: 任务标识与递增事件序号 / Task ID and increasing event sequence
+  Gateway-->>Client: 返回任务 / Return task
+  loop 心跳与领取轮询 / Heartbeat and task-claim polling
+    Node->>Gateway: 心跳 / 注册 / Heartbeat / register
+    Node->>Gateway: 领取待处理任务 / Claim pending task
+    Gateway->>Store: 读取并原子认领 / Read and atomically claim
+    Store-->>Gateway: 任务或空队列 / Task or empty queue
+    Gateway-->>Node: 任务数据 / Task data
   end
-  Node->>Gateway: 上报 RUNNING 与检查点
-  Gateway->>Store: 记录状态/事件
-  Node->>Adapter: 创建、检查点、哈希、清理临时文件
-  Adapter-->>Node: 结果/摘要
-  Node->>Gateway: 上报终态与结果
-  Gateway->>Store: 持久化终态与事件
-  Gateway-->>Client: 查询/事件流显示权威状态
+  Node->>Gateway: 上报 RUNNING 与检查点 / Report RUNNING and checkpoint
+  Gateway->>Store: 记录状态/事件 / Record state/event
+  Node->>Adapter: 创建、检查点、哈希、清理临时文件 / Create, checkpoint, hash, clean temporary files
+  Adapter-->>Node: 结果/摘要 / Result/summary
+  Node->>Gateway: 上报终态与结果 / Report terminal state and result
+  Gateway->>Store: 持久化终态与事件 / Persist terminal state and event
+  Gateway-->>Client: 查询/事件流显示权威状态 / Query/event stream returns authoritative state
