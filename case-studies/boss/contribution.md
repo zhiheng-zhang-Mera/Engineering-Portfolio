@@ -27,10 +27,12 @@ This statement describes work boundaries based on the responsibility allocation 
 - Write/run automated tests and present failure evidence.
 - 列举实现人工目标的可行方案与工程权衡。
 - Enumerate feasible approaches and engineering trade-offs for human-defined goals.
-- 对自己的改动进行自验收。
-- Self-accept its own changes.
-- 以匿名换位方式对交付进行第二视角验收。
-- Perform a second-perspective acceptance review using anonymous role reversal.
+
+## 历史分工记录中的范围差异
+## Scope discrepancy in historical responsibility notes
+
+较早的 Boss 项目材料还把“对自己的改动自验收”和“匿名换位第二视角验收”列为 agent 活动。这与用户后来明确的 AI agent 授权边界（仅编码、枚举可行选择、自动化测试）不一致；现有项目材料没有这些活动的时间线、session 或逐项人工审批记录。本页因此将其标作历史归类差异，不视为当前授权内活动，也不推断由谁实际执行。作品集的源码分析、内容整理和 HR 模拟属于当前文档维护，不计入 Boss 历史开发贡献。
+Earlier Boss project materials also listed “self-acceptance of its own changes” and “anonymous role-swapped second-perspective acceptance” as agent activities. This conflicts with the user's later explicit AI-agent authorization (coding, feasible-option enumeration, automated testing only); project materials do not provide a timeline, sessions, or itemized human approvals for those activities. This page therefore records an unresolved historical classification discrepancy, does not treat them as within current authorization, and does not infer who actually performed them. Portfolio source analysis, curation, and recruiter simulation are current documentation maintenance, not historical Boss development contribution.
 
 ## 归属限制
 ## Attribution limits

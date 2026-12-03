@@ -211,3 +211,25 @@ Added a bilingual Utopia reliability matrix covering authoritative SQLite storag
 
 **迭代结论：继续。** 第 4 项低于 80%。下一步需对 Boss 的执行授权器主流程缺口做固定源码/运行证据复核，或对 Utopia 保留的三项失败取得完整堆栈并完成根因分类；若要接近真实录用判断，还需候选人确认职业资料与个人结果。
 **Iteration decision: continue.** Item 4 remains below 80%. Next, verify the fixed-source/runtime evidence for Boss's main-flow execution-authorizer gap, or obtain full stacks and root-cause classifications for Utopia's three failures. A real hiring assessment also needs candidate-confirmed career history and personal outcomes.
+
+## 第 10 轮：跨项目个人贡献边界对账
+## Iteration 10: cross-project contribution-boundary reconciliation
+
+### 本轮改进
+### Changes this round
+
+新增六案个人贡献矩阵，按项目并列人工职责、Agent 工作声明/授权状态、人工审阅、外部依赖/贡献和未知项。核查发现 Boss 与 DS-Hns 旧材料把“自验收/匿名换位审查”写成 Agent 工作，与后来明确的 Agent 授权范围不一致；相关 README、证据页和 Boss 设计决策页现已改为保留差异、注明 session/审批证据缺失，不将其算作已确认职责。首页/Profile/FAQ/跨项目分析提供矩阵入口，明确作品集审阅是当前文档工作，不等于原产品贡献。
+Added a six-case personal-contribution matrix comparing human responsibilities, Agent activity statements/authorization, human review, external dependencies/contributions, and unknowns. Review found older Boss and DS-Hns materials assigning “self-acceptance/anonymous role-swapped review” to Agents, inconsistent with the later explicit Agent scope. Their README/evidence pages and Boss decision notes now preserve the discrepancy and missing session/approval evidence instead of counting it as confirmed responsibility. Home/Profile/FAQ/cross-project analysis link to the matrix and separate current portfolio review from original product contribution.
+
+### 第 10 轮 HR 复核
+### Iteration 10 recruiter re-review
+
+| 核心问题 | 复核结果 |
+|---|---|
+| 1. 3 分钟扫视后愿意继续看吗？ | **是，约 97%。** 首页、FAQ 和 Profile 都可直达个人贡献矩阵，六案的归属陈述集中可查。 |
+| 2. 5–7 分钟后档案是否足够吸引？ | **是，约 90%（愿意进一步技术沟通）。** 对冲突材料不粉饰，区分项目说明与审计事实，提升可信度；但缺任务级 owner、候选人结果指标和历史审批记录。 |
+| 3. FAQ 能否回答我想问的问题？ | **关于 AI 边界与归属差异约 98% 可答。** FAQ 已链接跨项目矩阵并点明 Boss/DS-Hns/Throne 的差异；个人简历、岗位、推荐/资格和联系方式仍缺。 |
+| 4. 是否愿意跳过面试直接录用？ | **否，约 8%。** 贡献透明不等于个人成果已证明；仍缺岗位匹配、逐项所有权/影响审计，且案例存在测试失败、私有源码和未验证恢复/安全路径。 |
+
+**迭代结论：继续。** 第 4 项低于 80%。下一步应取得项目负责人确认的任务/模块 owner、人工决策与验收记录、Agent 使用历史及业务结果测量；同时推进 Boss 授权器或 Utopia 测试失败的固定版本根因核验。没有这些来源证据时，不用改写评分或添加推测数字。
+**Iteration decision: continue.** Item 4 remains below 80%. Next, obtain project-owner-confirmed task/module ownership, human decision/acceptance records, Agent-use history, and business-outcome measures; also investigate the pinned-source root cause for the Boss authorizer or Utopia test failures. Without those source records, do not raise the score or add speculative numbers.

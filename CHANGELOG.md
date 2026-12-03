@@ -84,3 +84,13 @@
 - Added a Utopia reliability/failure-mode matrix covering SQLite, protocol versions, node disconnection/claims, event WebSockets, filesystem/remote execution, Capability Bridge, dependency resolution, and degraded health, with mechanisms, current evidence, unknowns, and links from the case, Q&A, and cross-project comparison.
 - 第九轮 HR 自审：扫读 96%、深入沟通 89%、FAQ 98%、免面试录用 8%（否）；可靠性透明度提高，但未验证恢复和候选人归属缺口仍在。
 - Ninth recruiter review: 96% quick-scan continuation, 89% deeper-discussion interest, 98% FAQ coverage, and 8% interview-free hire intent (no); reliability transparency improved, but recovery and candidate-attribution gaps remain.
+
+## v1.0 — 跨项目个人归属对账
+## v1.0 — Cross-project contribution reconciliation
+
+- 新增个人贡献矩阵，逐案区分项目资料陈述、当前 AI agent 授权边界、人工审阅证据、外部贡献和未知归属；明确作品集维护不计入历史产品开发。
+- Added a personal-contribution matrix distinguishing project statements, current AI-agent authorization, human-review evidence, external contributions, and unknown attribution for each case; portfolio maintenance is explicitly separated from historical product development.
+- 修正 Boss 与 DS-Hns 案例入口/证据中旧的 Agent 自验收与匿名审查描述，保留为历史授权/审批差异待核；统一公开贡献范围，不填未经审计的比例。
+- Corrected stale Boss/DS-Hns Agent self-acceptance and anonymous-review descriptions in case/evidence pages, retaining them as unresolved historical authorization/approval discrepancies; aligned the published scope without inventing unaudited percentages.
+- 第十轮 HR 自审：扫读 97%、深入沟通 90%、FAQ 98%、免面试录用 8%（否）；历史归属透明度提高，个人成果证据缺口仍需本人和项目记录补齐。
+- Tenth recruiter review: 97% quick-scan continuation, 90% deeper-discussion interest, 98% FAQ coverage, and 8% interview-free hire intent (no); historical attribution is clearer, while personal-outcome evidence still requires candidate and project records.

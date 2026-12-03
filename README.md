@@ -47,6 +47,8 @@ These are existing records at each case's pinned revision, not claims about the 
 - [Cross-project engineering analysis](CROSS-PROJECT-ENGINEERING-ANALYSIS.md) · [Browse career tracks](career-tracks/README.md)
 - [披露政策](DISCLOSURE.md) · [修订历史](CHANGELOG.md)
 - [Disclosure policy](DISCLOSURE.md) · [Revision history](CHANGELOG.md)
+- [跨项目个人贡献矩阵](PERSONAL-CONTRIBUTION-MATRIX.md)
+- [Cross-project personal-contribution matrix](PERSONAL-CONTRIBUTION-MATRIX.md)
 
 ## 评审范围
 ## Review scope

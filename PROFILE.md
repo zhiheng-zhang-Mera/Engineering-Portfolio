@@ -25,6 +25,9 @@ Computer Science background, with undergraduate study at the University of Briti
 作品集不按仓库存在、提交数量或测试数量推断个人代码份额。每个重点案例应在其贡献页说明可核验的工作范围、AI agent 参与边界和缺失的归属数据。AI agent 仅用于编码、枚举可行选择和自动化测试；设计取舍和最终决策由人工负责。尚无项目专属、可审计的贡献百分比时，不给出百分比。
 This portfolio does not infer an individual's code share from repository existence, commit counts, or test counts. Each featured case should state its verifiable work scope, AI-agent boundary, and missing attribution data on its contribution page. AI agents are limited to coding, enumerating feasible options, and automated testing; humans own design trade-offs and final decisions. No percentage is reported without project-specific auditable attribution data.
 
+六个案例的项目资料陈述、AI 授权边界、历史差异、外部贡献与未知项汇总在[个人贡献矩阵](PERSONAL-CONTRIBUTION-MATRIX.md)。Boss/DS-Hns 旧材料中超出当前 Agent 范围的自验收/匿名审查说法仍待历史 session 和人工审批记录核对，不当作已确认贡献。
+Project statements, AI authorization boundaries, historical discrepancies, external contributions, and unknowns across all six cases are summarized in the [personal contribution matrix](PERSONAL-CONTRIBUTION-MATRIX.md). Older Boss/DS-Hns claims assigning self-acceptance/anonymous review beyond the current Agent scope remain to be checked against historical sessions and human approvals; they are not treated as confirmed contribution.
+
 ## 履历资料边界
 ## Resume information boundary
 

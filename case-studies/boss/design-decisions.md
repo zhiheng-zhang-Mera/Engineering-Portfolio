@@ -103,5 +103,5 @@ Each decision is anchored to source revision [`8df428e`](https://github.com/zhih
 ## 决策者与归属
 ## Decision-makers and attribution
 
-这些记录描述代码体现的设计与审查推断，不声称所有决策均由 AI 自主作出。项目负责人说明：系统结构、UI、功能和交互由人工决定；agent 进行人工选定后的编码、自动化测试、可行方案枚举和自验收/匿名换位验收；最终选择由人工完成。
-These records describe design reflected in code and review inferences; they do not claim that AI independently made every decision. The project owner states that humans decide system structure, UI, features, and interaction; the agent codes after human selection, runs automated tests, enumerates feasible options, and performs self/anonymous role-swapped acceptance; humans make the final choice.
+这些记录描述代码体现的设计与审查推断，不声称所有决策均由 AI 自主作出。项目负责人说明系统结构、UI、功能和交互由人工决定；当前明确的 AI agent 授权范围为按已选方向编码、自动化测试和可行方案枚举。较早分工材料中的自验收/匿名换位验收超出此范围，缺少 session/审批记录，作为历史归类差异待核。
+These records describe design reflected in code and review inferences; they do not claim that AI independently made every decision. The project owner says humans decide system structure, UI, features, and interaction; the explicit current AI-agent authorization is coding to the selected direction, automated testing, and feasible-option enumeration. Earlier responsibility notes list self/anonymous role-swapped acceptance beyond this scope; session/approval records are unavailable, so this remains an unresolved historical classification discrepancy.

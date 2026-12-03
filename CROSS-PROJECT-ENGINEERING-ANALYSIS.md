@@ -28,6 +28,15 @@ This document compares the system problems, architectural choices, verification 
 ## 共同的工程模式与不同实现
 ## Shared engineering patterns and distinct implementations
 
+## AI 辅助开发工作流与可核验边界
+## AI-assisted development workflow and evidence boundary
+
+当前约定的产品开发协作序列为：人工定义目标与约束 → AI agent 列举可行选择 → 人工选定方案 → Agent 按选定方案编码并编写/运行自动化测试 → 人工审阅结果、决定接受或修改 → 人工授权发布。Agent 生成代码或测试结果本身不代表通过审查，更不代表发布；测试通过也只支持其覆盖的断言。公开案例没有统一的历史 session 日志或逐项审批记录，因此此流程描述当前授权边界，不追溯证明六个项目历史上每次开发都完全遵循。
+The current product-development collaboration sequence is: human defines goals/constraints → AI agent enumerates feasible choices → human selects an approach → Agent codes to that approach and writes/runs automated tests → human reviews and accepts or requests changes → human authorizes release. Agent-generated code or test results do not themselves represent review or release; test passes support only the assertions they cover. Public cases do not provide a shared historical session log or itemized approval records, so this workflow describes the current authorization boundary and does not prove every historical development action across all six projects followed it.
+
+项目级陈述和历史差异集中见[个人贡献矩阵](PERSONAL-CONTRIBUTION-MATRIX.md)。Boss/DS-Hns 旧材料包含超出当前范围的“自验收/匿名视角审查”，Throne 有一条 `Celestial Agent` author 标签文档提交；未有足够历史材料判断它们的具体操作者、授权和人工复核，不能据此推导 agent 自主决策，也不能宣称不存在归属矛盾。
+Project-level statements and historical discrepancies are consolidated in the [personal contribution matrix](PERSONAL-CONTRIBUTION-MATRIX.md). Older Boss/DS-Hns materials include “self-acceptance/anonymous perspective review” beyond current scope, and Throne has one `Celestial Agent` author-labeled documentation commit. Available historical records do not establish the precise actor, authorization, and human review, so they cannot support a claim of autonomous Agent decisions or a claim that no attribution inconsistency exists.
+
 ### 状态权威与 UI/后台分离
 ### Authoritative state and UI/background separation
 

@@ -25,6 +25,9 @@ Each featured case links to a pinned source SHA, verification record, and eviden
 当前资料没有可支持个人代码份额或量化业务影响的项目级审计记录。Throne 固定历史的 Git author 字段有 169 次提交记录，其中 166 次使用公开仓库所有者账号名；此为提交记录比例，不等同于工作量、代码量或成果归属。Throne 还存在一条 `Celestial Agent` 本地标签的文档提交，与“AI 只编码、枚举可行选项、自动化测试”的协作说明存在待核实差异。各案例贡献页披露可证范围和未知项，不能把测试/提交数字当作个人成果。详见[Throne 贡献记录](case-studies/celestial/contribution.md)。
 The available materials do not include project-level audit records that support individual code share or quantified business impact. Throne's pinned history has 169 Git author-field commit records, 166 using the public repository owner's handle; this is a commit-record proportion, not a measure of effort, code, or outcome ownership. Throne also has one documentation commit under a local `Celestial Agent` label, an unresolved discrepancy with the stated AI scope of coding, feasible-option enumeration, and automated testing only. Case contribution pages disclose verifiable scope and unknowns; test/commit counts are not personal outcomes. See the [Throne contribution record](case-studies/celestial/contribution.md).
 
+六案中人工/Agent 角色陈述、旧材料冲突和外部贡献未知项集中见[个人贡献矩阵](PERSONAL-CONTRIBUTION-MATRIX.md)。特别是 Boss 与 DS-Hns 的旧文档曾把自验收/匿名审查归给 Agent，与后来明确的 Agent 授权范围不一致；Throne 另有一条 Agent author 标签文档提交。它们均保留为待核历史差异，而不是强行归类。
+See the [personal contribution matrix](PERSONAL-CONTRIBUTION-MATRIX.md) for human/Agent role statements, conflicts in older materials, and unknown external contributions across the six cases. In particular, older Boss and DS-Hns documents assigned self-acceptance/anonymous review to Agents, outside the later explicit Agent authorization; Throne also has one Agent-author-labeled documentation commit. These remain unresolved historical discrepancies rather than being forced into an attribution category.
+
 ## 使用了 AI 吗？决策由谁负责？
 ## Was AI used, and who made the decisions?
 

@@ -44,8 +44,8 @@ The full unit-suite review in this round had 3,678 tests: 3,673 passed and 5 fai
 ## 个人贡献与归属
 ## Personal contribution and attribution
 
-按项目负责人说明，系统结构、UI、功能定义与人机交互由人工负责；agent 负责人工选定方案后的编码、自动化测试、可行方案枚举、自验收及匿名换位验收，实际方案选择由人工完成。项目历史没有工时或加权交付记录，因此不以职责类别数冒充个人贡献工时百分比。细节见[贡献说明](contribution.md)。
-According to the project owner, humans own system structure, UI, feature definition, and interaction. The agent codes after a human selects an approach, runs automated tests, enumerates feasible options, self-accepts, and performs anonymous role-swapped acceptance; the actual solution choice remains human-owned. Project history has no time or weighted-deliverable records, so responsibility-category counts are not presented as effort percentages. See the [contribution statement](contribution.md).
+项目资料称系统结构、UI、功能定义与人机交互由人工负责；AI agent 按人工选定方向编码、枚举可行方案并运行自动化测试。旧材料还把自验收/匿名换位验收归给 agent，与后来明确的授权边界有差异，尚无历史 session/审批证据解释。项目历史没有工时或加权交付记录，不推算个人贡献比例。详见[贡献说明](contribution.md)和[全局贡献矩阵](../../PERSONAL-CONTRIBUTION-MATRIX.md)。
+Project materials state that humans own system structure, UI, feature definition, and interaction. AI agents code to human-selected direction, enumerate feasible options, and run automated tests. Older materials also assign self/anonymous role-swapped acceptance to agents, conflicting with the later explicit authorization boundary; historical sessions/approvals to explain this are unavailable. No project time or weighted-deliverable audit exists, so no personal contribution share is inferred. See the [contribution statement](contribution.md) and [global contribution matrix](../../PERSONAL-CONTRIBUTION-MATRIX.md).
 
 ## 重要限制
 ## Important limitations

@@ -50,8 +50,8 @@ The structured test report remains only as a review note in the ignored source c
 ## 贡献记录
 ## Contribution record
 
-项目负责人分工：人工负责系统结构、UI、功能与交互体验；agent 在人工选择后编码、做自动化测试、枚举可行选择、自验收与匿名换位验收，实际选项由人工决策。没有经核验的工时/加权交付数据，因此不提供百分比。见[贡献说明](contribution.md)。
-Owner-defined allocation: humans own system structure, UI, features, and interaction; after human selection, the agent codes, runs automated tests, enumerates feasible options, and performs self/anonymous role-swapped acceptance, while humans decide the actual option. No verified time or weighted-deliverable data is available, so no percentage is reported. See the [contribution statement](contribution.md).
+项目资料称人工负责系统结构、UI、功能与交互体验；AI agent 在人工选定方向后编码、运行自动化测试并枚举可行选择。旧材料还列出自验收/匿名换位验收，超出后来明确的授权范围；未找到 session/审批记录解释差异，故不作为本次已核实职责。见[贡献说明](contribution.md)与[全局贡献矩阵](../../PERSONAL-CONTRIBUTION-MATRIX.md)。
+Project materials say humans own system structure, UI, features, and interaction; AI agents code after a human selects a direction, run automated tests, and enumerate feasible choices. Older materials also list self/anonymous role-swapped acceptance, beyond the later explicit authorization; no session/approval record was found to explain the difference, so this is not treated as verified responsibility in this review. See the [contribution statement](contribution.md) and [global contribution matrix](../../PERSONAL-CONTRIBUTION-MATRIX.md).
 
 ## 公开边界
 ## Disclosure boundaries

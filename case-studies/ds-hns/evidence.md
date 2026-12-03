@@ -25,8 +25,8 @@ The implementation separates a detached plain Node Runtime Host from the Electro
 ## 贡献说明
 ## Contribution statement
 
-按用户设定的角色边界，系统结构、UI 调整、功能选择与交互设计由人工负责。Agent 工作包括编码、自动化测试、可行决策枚举、自验收及匿名视角切换审查。实际决策由用户保留。仓库审阅没有可核验的工时或加权交付数据，因此不编造贡献比例。
-Under the user-defined role boundary, humans own system structure, UI adjustments, feature selection, and interaction design. Agent work includes coding, automated testing, feasible-decision enumeration, self-acceptance, and anonymous perspective-shift review. The user retained actual decisions. This repository review has no auditable time or weighted-deliverable data, so no contribution percentage is invented.
+项目资料称系统结构、UI 调整、功能选择和交互设计由人工负责；按当前明确的 AI agent 边界，Agent 仅编码、枚举可行选项并运行自动化测试。该仓库的旧材料还把自验收/匿名视角审查列作 Agent 工作，未有历史授权/session 证据说明差异，不作为当前确认职责。没有可核验工时或加权交付数据，不提供贡献比例。见[贡献记录](contribution.md)及[全局贡献矩阵](../../PERSONAL-CONTRIBUTION-MATRIX.md)。
+Project materials say humans own system structure, UI changes, feature choices, and interaction design; under the current explicit AI-agent boundary, Agents only code, enumerate feasible choices, and run automated tests. Older repository materials also list self-acceptance/anonymous perspective review as Agent work; historical authorization/session evidence explaining this discrepancy is unavailable, so it is not treated as currently confirmed responsibility. No auditable time or weighted-deliverable data exists, so no contribution share is reported. See the [contribution statement](contribution.md) and [global contribution matrix](../../PERSONAL-CONTRIBUTION-MATRIX.md).
 
 ## CI 记录
 ## CI record

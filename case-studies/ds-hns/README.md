@@ -63,5 +63,5 @@ The image above is an existing qualification capture, not a screenshot from the 
 ## 个人贡献
 ## Personal contribution
 
-人工主导系统结构、UI 变更、功能选择与交互设计。Agent 辅助编码、自动化测试、可行决策枚举、自验收与匿名视角切换审查。最终决策由人工作出。没有量化分配依据时不声明百分比。
-Humans led system structure, UI changes, feature selection, and interaction design. Agent-assisted work included coding, automated tests, feasible-decision enumeration, self-acceptance, and anonymous perspective-shift review. Final decisions remained human-selected. No percentage is asserted without a quantitative allocation basis.
+项目资料称人工主导系统结构、UI、功能选择与交互设计；AI agent 的现行授权边界为按人选方向编码、枚举可行选项和自动化测试。旧 README/evidence 还把自验收和匿名视角审查归为 Agent 工作，与该边界不一致，历史 session/审批记录未提供，故标作待核差异。无量化分配依据，不报告贡献比例。见[贡献记录](contribution.md)和[全局贡献矩阵](../../PERSONAL-CONTRIBUTION-MATRIX.md)。
+Project materials say humans led system structure, UI, feature choices, and interaction design; the current AI-agent authorization is coding to human-selected direction, feasible-option enumeration, and automated testing. Older README/evidence also assign self-acceptance and anonymous perspective review to Agents, conflicting with this boundary; historical sessions/approvals are unavailable, so this remains unresolved. No quantitative allocation is available. See the [contribution statement](contribution.md) and [global contribution matrix](../../PERSONAL-CONTRIBUTION-MATRIX.md).
