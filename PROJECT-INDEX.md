@@ -7,6 +7,9 @@
 Celestial 三个核心案例的产品分工、固定证据与集成边界见 [Celestial 系列导览](case-studies/celestial/series-overview.md)。
 For product roles, pinned evidence, and integration boundaries across the three core Celestial cases, see the [Celestial Series Overview](case-studies/celestial/series-overview.md).
 
+六个重点案例的共同模式、验证成熟度、可访问性和归属限制见[跨项目工程分析](CROSS-PROJECT-ENGINEERING-ANALYSIS.md)。能力与固定证据对应关系见[技能与证据矩阵](SKILL-MATRIX.md)。
+For shared patterns, verification maturity, accessibility, and attribution limits across all six featured cases, see the [cross-project engineering analysis](CROSS-PROJECT-ENGINEERING-ANALYSIS.md). Competency-to-evidence mappings are in the [skills and evidence matrix](SKILL-MATRIX.md).
+
 | 项目<br>Project | 方向<br>Focus | 证据状态<br>Evidence status |
 |---|---|---|
 | [Utopia](case-studies/utopia/README.md) | 软件系统与产品工程 | [证据登记](case-studies/utopia/evidence.md) |

@@ -37,6 +37,12 @@ The project owner states that AI agents are authorized for coding, enumerating f
 首页摘要已列出目前最显著的失败、跳过和 degraded 状态。Throne 固定 payload 有 2 项全量测试失败、7 项跳过；聚焦测试原始日志显示 18/18，证据 README 另报 24/24，但日志未保存命令/筛选条件，不能确认两者范围是否相同。其他显著项包括 Codex Boss 的 5 项失败及执行授权门风险、Utopia 的 3 项失败和 degraded 网关、DS-Hns 在 Node 24 的 1 项失败及依赖安全告警、CRI 本机模型缺失导致 degraded。案例验证页说明是否在其他环境复核；不能把这些状态理解为已解决。
 The home page surfaces the most visible failures, skips, and degraded states. Throne's pinned payload has two full-suite failures and seven skips. The focused-test raw log shows 18/18, while the evidence README separately reports 24/24; because the log lacks its command/filter, it is unclear whether both cover the same scope. Other significant items include five failures and an execution-authorization-gate risk in Codex Boss; three failures and a degraded gateway in Utopia; one Node 24 failure and dependency advisories in DS-Hns; and CRI degradation because the local model was unavailable. Case verification pages state whether another environment was checked; these issues should not be assumed resolved.
 
+## 如何比较六个案例的工程证据？
+## How should I compare evidence across the six cases?
+
+请查看[跨项目工程分析](CROSS-PROJECT-ENGINEERING-ANALYSIS.md)：它按系统边界、固定验证、未闭环风险、仓库可见性和个人归属并列比较。不同语言、测试套件和运行环境的计数不能相加或作为统一质量排名；通过测试也不等于端到端可用、科学有效或由候选人独立完成。
+See the [cross-project engineering analysis](CROSS-PROJECT-ENGINEERING-ANALYSIS.md), which compares system boundaries, pinned verification, open risks, repository visibility, and attribution. Counts from different languages, test suites, and runtime environments cannot be summed or treated as a common quality ranking. Passing tests also do not establish end-to-end usability, scientific validity, or independent candidate ownership.
+
 ## Throne、CRI 与 Drug Simulator 是一个集成系统吗？
 ## Are Throne, CRI, and Drug Simulator one integrated system?
 

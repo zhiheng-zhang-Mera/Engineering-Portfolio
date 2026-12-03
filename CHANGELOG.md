@@ -68,3 +68,11 @@
 - Added DS-Hns system design, decision records, testing/reliability, security/limitations, contribution, and 12 substantive technical answers; documented Node 22 CI versus local Node 24 failure, dependency advisories, the older screenshot, and the limit that source was not directly readable this round.
 - 对齐现行 Agent 授权范围：旧项目说明中的“自验收/匿名视角审查”列为历史归属待核项；当前作品集 HR/匿名审阅明确归入文档维护，不伪装成产品开发贡献。
 - Aligned the current Agent authorization boundary: earlier project notes listing self-acceptance/anonymous review are marked as an unresolved historical-attribution item; current portfolio recruiter/anonymous reviews are classified as documentation maintenance, not product-development contribution.
+
+## v0.8 — 跨项目与招聘导航
+## v0.8 — Cross-project and recruiter navigation
+
+- 新增六案跨项目工程分析，按系统边界、固定验证、失败/未测项、源码可见性和个人归属比较；替换技能矩阵为逐案证据状态映射，并增加首页职业方向/横向分析入口及 FAQ。
+- Added a six-case engineering comparison across system boundaries, pinned verification, failures/unrun checks, source visibility, and attribution; replaced the skills matrix with case-level evidence mapping and added home-page career-track/cross-analysis links and an FAQ entry.
+- 第八轮 HR 自审：扫读 96%、深入沟通 88%、FAQ 98%、免面试录用 8%（否）；低于 80% 门槛，继续迭代。
+- Eighth recruiter review: 96% quick-scan continuation, 88% deeper-discussion interest, 98% FAQ coverage, and 8% interview-free hire intent (no); below the 80% threshold, so iteration continues.

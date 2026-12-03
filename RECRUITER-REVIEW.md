@@ -167,3 +167,25 @@ Added DS-Hns system design, four decision records, testing and fault-verificatio
 
 **迭代结论：继续。** 第 4 项低于 80%。下一步应重新取得固定 SHA 源码进行逐行复核，或用授权记录澄清历史 Agent 活动；工程上优先查明 Node 24 请求终止契约失败并补重启/恢复故障注入。候选人信息仍需本人确认。
 **Iteration decision: continue.** Item 4 remains below 80%. Next, reacquire source at the pinned SHA for line-by-line review or clarify historical Agent activity with authorization records; engineering priorities are the Node 24 request-termination contract failure and restart/recovery fault injection. Candidate information still requires owner confirmation.
+
+## 第 8 轮：跨项目工程对照与招聘导航
+## Iteration 8: cross-project engineering comparison and recruiter navigation
+
+### 本轮改进
+### Changes this round
+
+新增六案横向分析，将状态权威/UI 分离、风险治理方式、验证成熟度、可访问性与个人归属边界并列说明，明确测试数不可跨仓库排名。技能矩阵从泛化的“能力/所需证据”改成逐案固定版本、可支持判断和限制映射。首页增加 AI 系统、软件工程、研究工程三条主要路径入口与跨项目分析链接，FAQ 和项目索引补充比较导航。
+Added a six-case comparison covering authoritative state/UI separation, risk governance, verification maturity, source accessibility, and attribution limits, explicitly warning against cross-repository test-count rankings. The skills matrix now maps each competency to pinned cases, supported judgments, and limitations rather than generic evidence needs. The home page links the three primary tracks (AI systems, software engineering, research engineering) and cross-project analysis; FAQ and project index add comparison navigation.
+
+### 第 8 轮 HR 复核
+### Iteration 8 recruiter re-review
+
+| 核心问题 | 复核结果 |
+|---|---|
+| 1. 3 分钟扫视后愿意继续看吗？ | **是，约 96%。** 首页现在同时提供岗位路径、技能证据和横向分析入口，招聘者可较快选定深读方向。 |
+| 2. 5–7 分钟后档案是否足够吸引？ | **是，约 88%（愿意进一步技术沟通）。** 六案之间的边界和成熟度差异可直接比较；失败和未验证状态降低宣传性，但提高判断可信度。多个系统仍缺修复/端到端验证，且两案源码私有。 |
+| 3. FAQ 能否回答我想问的问题？ | **工程案例与证据比较问题大多可答，约 98%。** FAQ 增加跨项目比较方法；仍缺目标岗位、正式经历、本人交付/影响、推荐、资格和联系信息。 |
+| 4. 是否愿意跳过面试直接录用？ | **否，约 8%。** 横向呈现没有补上候选人级岗位匹配与所有权审计；仍有测试失败、未验证安全/恢复路径和不可公开检查的源码。 |
+
+**迭代结论：继续。** 第 4 项低于 80%。下一轮应在可取得授权/源码的前提下，为 Boss 或 Utopia 做一次强证据复审并修正独立技术评审中的矛盾；招聘级结论仍需本人确认的经历、岗位、个人交付指标、推荐/资格和联系方式。
+**Iteration decision: continue.** Item 4 remains below 80%. The next round should conduct an evidence-based re-review of Boss or Utopia using authorized/available source and resolve discrepancies in the independent technical review. A hiring-level conclusion still requires candidate-confirmed experience, target role, owned-deliverable metrics, references/eligibility, and contact details.

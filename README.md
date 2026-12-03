@@ -15,6 +15,8 @@ Engineering Portfolio
   **Evidence standard:** Each case pins a source revision and separates passed, skipped, failed, and unrun checks. Repository existence is not treated as proof of individual contribution, and AI-assisted work is not presented as unaided implementation.
 - **适合继续阅读：** [项目索引](PROJECT-INDEX.md) → [技能与证据矩阵](SKILL-MATRIX.md) → [招聘 FAQ](FAQ.md)。
   **Continue with:** [Project index](PROJECT-INDEX.md) → [Skills and evidence matrix](SKILL-MATRIX.md) → [Recruiter FAQ](FAQ.md).
+- **按岗位方向浏览：** [AI 系统](career-tracks/ai-systems.md) · [软件工程](career-tracks/software-engineering.md) · [研究工程](career-tracks/research-engineering.md)。完整的六方向列表见[职业方向索引](career-tracks/README.md)；不同方向页面只是案例导航，不代表已有相关正式工作经历。
+  **Browse by role:** [AI systems](career-tracks/ai-systems.md) · [Software engineering](career-tracks/software-engineering.md) · [Research engineering](career-tracks/research-engineering.md). See the [career-track index](career-tracks/README.md) for all six tracks; these pages navigate project evidence and do not claim formal employment experience in those fields.
 
 ## 重点案例
 ## Featured case studies
@@ -41,6 +43,8 @@ These are existing records at each case's pinned revision, not claims about the 
 - [Engineering profile](PROFILE.md) · [Project index](PROJECT-INDEX.md) · [Skills and evidence matrix](SKILL-MATRIX.md)
 - [招聘 FAQ](FAQ.md) · [技术问答](technical-qa/README.md) · [项目贡献记录](PROJECT-INDEX.md) · [招聘视角自审](RECRUITER-REVIEW.md)
 - [Recruiter FAQ](FAQ.md) · [Technical Q&A](technical-qa/README.md) · [Project contribution records](PROJECT-INDEX.md) · [Recruiter-view self-review](RECRUITER-REVIEW.md)
+- [跨项目工程分析](CROSS-PROJECT-ENGINEERING-ANALYSIS.md) · [按职业方向阅读](career-tracks/README.md)
+- [Cross-project engineering analysis](CROSS-PROJECT-ENGINEERING-ANALYSIS.md) · [Browse career tracks](career-tracks/README.md)
 - [披露政策](DISCLOSURE.md) · [修订历史](CHANGELOG.md)
 - [Disclosure policy](DISCLOSURE.md) · [Revision history](CHANGELOG.md)
 
