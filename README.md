@@ -13,6 +13,8 @@ Engineering Portfolio
   **Portfolio focus:** Six detailed cases spanning desktop platforms, AI systems, agent infrastructure, software products, research engineering, and scientific software.
 - **证据标准：** 案例固定源码提交，区分测试通过、跳过、失败和未运行；不把项目存在等同于个人贡献，也不把 AI 辅助产出冒充为人工独立实现。
   **Evidence standard:** Each case pins a source revision and separates passed, skipped, failed, and unrun checks. Repository existence is not treated as proof of individual contribution, and AI-assisted work is not presented as unaided implementation.
+- **工程原则：** 清楚划定系统/授权边界，固定证据版本，如实保留失败、未测和未知归属；不以测试数量或架构目标替代实际可靠性证明。
+  **Engineering principles:** Make system/authorization boundaries explicit, pin evidence revisions, retain failures/unrun checks/unknown attribution, and do not use test counts or architecture goals as substitutes for reliability evidence.
 - **适合继续阅读：** [项目索引](PROJECT-INDEX.md) → [技能与证据矩阵](SKILL-MATRIX.md) → [招聘 FAQ](FAQ.md)。
   **Continue with:** [Project index](PROJECT-INDEX.md) → [Skills and evidence matrix](SKILL-MATRIX.md) → [Recruiter FAQ](FAQ.md).
 - **按岗位方向浏览：** [AI 系统](career-tracks/ai-systems.md) · [软件工程](career-tracks/software-engineering.md) · [研究工程](career-tracks/research-engineering.md)。完整的六方向列表见[职业方向索引](career-tracks/README.md)；不同方向页面只是案例导航，不代表已有相关正式工作经历。
@@ -43,8 +45,12 @@ These are existing records at each case's pinned revision, not claims about the 
 - [Engineering profile](PROFILE.md) · [Project index](PROJECT-INDEX.md) · [Skills and evidence matrix](SKILL-MATRIX.md)
 - [招聘 FAQ](FAQ.md) · [技术问答](technical-qa/README.md) · [项目贡献记录](PROJECT-INDEX.md) · [招聘视角自审](RECRUITER-REVIEW.md)
 - [Recruiter FAQ](FAQ.md) · [Technical Q&A](technical-qa/README.md) · [Project contribution records](PROJECT-INDEX.md) · [Recruiter-view self-review](RECRUITER-REVIEW.md)
+- [异步技术评审入口](technical-qa/README.md) · [个人贡献矩阵](PERSONAL-CONTRIBUTION-MATRIX.md)
+- [Asynchronous technical assessment](technical-qa/README.md) · [Personal-contribution matrix](PERSONAL-CONTRIBUTION-MATRIX.md)
 - [跨项目工程分析](CROSS-PROJECT-ENGINEERING-ANALYSIS.md) · [按职业方向阅读](career-tracks/README.md)
 - [Cross-project engineering analysis](CROSS-PROJECT-ENGINEERING-ANALYSIS.md) · [Browse career tracks](career-tracks/README.md)
+- [计划书验收跟踪](PLAN-ACCEPTANCE-REVIEW.md)
+- [Portfolio plan acceptance tracker](PLAN-ACCEPTANCE-REVIEW.md)
 - [披露政策](DISCLOSURE.md) · [修订历史](CHANGELOG.md)
 - [Disclosure policy](DISCLOSURE.md) · [Revision history](CHANGELOG.md)
 - [跨项目个人贡献矩阵](PERSONAL-CONTRIBUTION-MATRIX.md)

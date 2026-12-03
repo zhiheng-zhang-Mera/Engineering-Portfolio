@@ -233,3 +233,51 @@ Added a six-case personal-contribution matrix comparing human responsibilities, 
 
 **迭代结论：继续。** 第 4 项低于 80%。下一步应取得项目负责人确认的任务/模块 owner、人工决策与验收记录、Agent 使用历史及业务结果测量；同时推进 Boss 授权器或 Utopia 测试失败的固定版本根因核验。没有这些来源证据时，不用改写评分或添加推测数字。
 **Iteration decision: continue.** Item 4 remains below 80%. Next, obtain project-owner-confirmed task/module ownership, human decision/acceptance records, Agent-use history, and business-outcome measures; also investigate the pinned-source root cause for the Boss authorizer or Utopia test failures. Without those source records, do not raise the score or add speculative numbers.
+
+## 第 11 轮：跨项目架构变体与证据等级
+## Iteration 11: cross-project architecture variations and evidence maturity
+
+### 本轮改进
+### Changes this round
+
+跨项目分析新增六类架构思想的不同实现形态：任务编排、Runtime 隔离、证据追溯、人工授权、本地/外部执行、失败与缺失证据表示。新增段落明确不推断代码 lineage 或个人成长时间线。技能矩阵新增四级“案例证据成熟度”而非候选人能力评级，并将 Celestial Smart Glass 归为概念/设计、嵌入式硬件运行归为尚无证据。首页增加工程原则与异步技术评审入口。
+Added six forms of architectural variation across the cases: task orchestration, Runtime isolation, evidence traceability, human authorization, local/external execution, and representation of failure/missing evidence. The section explicitly avoids inferring code lineage or a personal growth timeline. The skills matrix now uses four levels of case-evidence maturity rather than candidate-skill ratings, classifying Celestial Smart Glass as conceptual/design and embedded hardware operation as not yet evidenced. The home page adds engineering principles and an asynchronous technical-review entry.
+
+### 第 11 轮 HR 复核
+### Iteration 11 recruiter re-review
+
+| 核心问题 | 复核结果 |
+|---|---|
+| 1. 3 分钟扫视后愿意继续看吗？ | **是，约 97%。** 首页更清楚地给出工程原则、职业路径、异步追问和案例成熟度入口。 |
+| 2. 5–7 分钟后档案是否足够吸引？ | **是，约 90%（愿意进一步技术沟通）。** 横向比较展示不同领域里相似问题的架构取舍；注明不是继承关系，降低过度叙事风险。安全/恢复/运行验证仍有缺口。 |
+| 3. FAQ 能否回答我想问的问题？ | **工程证据解释约 98% 可答。** 技能矩阵标明材料成熟度与未证据领域；个人岗位、履历、量化影响、推荐/资格/联系仍未回答。 |
+| 4. 是否愿意跳过面试直接录用？ | **否，约 8%。** 工程说明增加，但没有新增候选人级经历或所有权/影响证据；固定案例仍有失败、私有源与端到端验证缺口。 |
+
+**迭代结论：继续。** 第 4 项低于 80%。下一轮应优先取得新的强证据，而非继续扩展比较文案：在不改写原仓库的前提下重新读取 Boss 固定 SHA 和失败堆栈，验证 execution authorizer 主流程边界；同时将计划书验收项列成逐项状态表，明确已完成、部分完成和待本人/项目方提供的材料。
+**Iteration decision: continue.** Item 4 remains below 80%. Next, prioritize stronger evidence rather than further comparison prose: reread Boss at its pinned SHA and inspect failure stacks without modifying the source repository, verifying the main-flow execution-authorizer boundary. Also produce a line-by-line plan acceptance table distinguishing completed, partial, and candidate/project-owner-dependent items.
+
+## 第 12 轮：Boss 执行授权映射与计划书验收
+## Iteration 12: Boss execution authorization mapping and plan acceptance
+
+### 本轮改进
+### Changes this round
+
+固定提交源码复核区分了边界清单中的 `mapped` 与主进程实际注入状态：清单将 ExecutionGate 和 execution-kind mapping 列为 mapped，但 `main.ts` 以 `new ExecutionGate()` 构造，未提供可选 authorizer。相关结论附固定行链接，已同步至 Boss README、安全限制、证据登记和技术问答。另新增十项计划书验收表，将独立技术审阅标为未完成，并把图表全量渲染复核、历史贡献审批记录列为部分或待补。
+Pinned-source review distinguishes the inventory's `mapped` designation from runtime wiring: the inventory lists ExecutionGate and execution-kind mapping as mapped, but `main.ts` constructs it with `new ExecutionGate()` and no optional authorizer. The finding links to pinned source lines and is reflected in the Boss README, security limitations, evidence register, and technical Q&A. A ten-item plan acceptance table also marks independent review as incomplete and full diagram-render review and historical contribution approvals as partial or outstanding.
+
+### 第 12 轮 HR 复核
+### Iteration 12 recruiter re-review
+
+| 核心问题 | 复核结果 |
+|---|---|
+| 1. 3 分钟扫视后愿意继续看吗？ | **是，约 97%。** 首页新增验收跟踪入口，Boss 授权说明可直达固定源码，快速了解证据状态。 |
+| 1. Would I continue after a three-minute scan? | **Yes, about 97%.** The home page links to the acceptance tracker, and the Boss authorization explanation links directly to pinned source, making evidence status easy to scan. |
+| 2. 5–7 分钟后档案是否足够吸引？ | **是，约 91%（愿意进一步技术沟通）。** 把 capability 映射与默认未启用区分清楚，显示工程判断；但图示独立核验和候选人级结果仍不足。 |
+| 2. Is the portfolio compelling after 5–7 minutes? | **Yes, about 91% (would pursue technical discussion).** Distinguishing capability mapping from default runtime activation demonstrates engineering judgment; independent diagram validation and candidate-level outcomes remain limited. |
+| 3. FAQ 能否回答我想问的问题？ | **工程证据问题约 98% 可答。** Boss 授权问题可由技术问答和源码链接解答；个人经历、业务影响、岗位、资格与联系仍无充分答案。 |
+| 3. Can the FAQ answer my questions? | **About 98% of engineering-evidence questions are answerable.** The Boss authorization question is answered in technical Q&A with source links; personal history, business impact, role, eligibility, and contact details remain unavailable. |
+| 4. 是否愿意跳过面试直接录用？ | **否，约 8%。** 即使技术材料更严谨，缺少候选人级交付归属/量化影响和独立技术审阅，不足以支持免面试录用。 |
+| 4. Would I hire without an interview? | **No, about 8%.** More precise technical materials do not replace candidate-level ownership and measured impact evidence or independent technical review. |
+
+**迭代结论：继续。** 第 4 项远低于 80%。下一轮应优先补候选人确认的任务归属、可核验影响、历史 Agent 授权记录及外部独立技术审阅；不以增加文案或提高主观评分替代这些材料。
+**Iteration decision: continue.** Item 4 remains far below 80%. The next round should prioritize candidate-confirmed task ownership, auditable impact, historical Agent authorization records, and external independent technical review rather than adding prose or raising subjective scores.

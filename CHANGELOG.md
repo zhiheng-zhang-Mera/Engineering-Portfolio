@@ -94,3 +94,23 @@
 - Corrected stale Boss/DS-Hns Agent self-acceptance and anonymous-review descriptions in case/evidence pages, retaining them as unresolved historical authorization/approval discrepancies; aligned the published scope without inventing unaudited percentages.
 - 第十轮 HR 自审：扫读 97%、深入沟通 90%、FAQ 98%、免面试录用 8%（否）；历史归属透明度提高，个人成果证据缺口仍需本人和项目记录补齐。
 - Tenth recruiter review: 97% quick-scan continuation, 90% deeper-discussion interest, 98% FAQ coverage, and 8% interview-free hire intent (no); historical attribution is clearer, while personal-outcome evidence still requires candidate and project records.
+
+## v1.1 — 架构变体与技能证据等级
+## v1.1 — Architectural variations and evidence maturity
+
+- 跨项目工程分析新增任务编排、Runtime 隔离、证据追溯、人工授权、本地/外部执行和失败表达的跨案变体，明确这些对照不能证明代码 lineage 或候选人时间性成长。
+- Expanded cross-project analysis with variations in task orchestration, Runtime isolation, evidence traceability, human authorization, local/external execution, and failure representation; clarified these comparisons do not prove code lineage or a chronological candidate growth path.
+- 技能矩阵增加已展示、部分展示、概念/设计、尚无证据四级案例证据成熟度，特别标明 HCI 计划与未验证嵌入式硬件经历。
+- Added four case-evidence maturity levels—demonstrated, partial, conceptual/design, not yet evidenced—to the skills matrix, explicitly marking the HCI plan and unverified embedded-hardware experience.
+- 首页补充工程原则和异步技术评审入口。第十一轮 HR 自审：扫读 97%、深入沟通 90%、FAQ 98%、免面试录用 8%（否）。
+- Added engineering principles and an asynchronous technical-review entry to the home page. Eleventh recruiter review: 97% quick-scan continuation, 90% deeper-discussion interest, 98% FAQ coverage, and 8% interview-free hire intent (no).
+
+## v1.2 — Boss 授权边界与验收跟踪
+## v1.2 — Boss authorization boundary and acceptance tracking
+
+- 复核 Boss 固定提交的 capability boundary inventory、`main.ts` 注入点及 ExecutionGate 授权逻辑。区分清单 `mapped` 状态和默认主流程未注入 authorizer 的事实，并在 Boss 案例文档加入行级源码链接。
+- Reviewed the capability boundary inventory, `main.ts` wiring, and ExecutionGate authorization logic at the pinned Boss revision. Distinguished the inventory's `mapped` status from the fact that the default main flow does not inject an authorizer, and added line-level source links to the case documents.
+- 新增计划书十项验收状态页，明确文档层面已满足项、部分满足项、未完成的独立审阅，以及需要候选人/项目负责人提供的证据。
+- Added a ten-item plan acceptance tracker distinguishing criteria met at the documentation level, partial criteria, the missing independent review, and evidence needed from the candidate/project owner.
+- 第十二轮 HR 自审：扫读 97%、深入沟通 91%、FAQ 98%、免面试录用 8%（否）；证据边界更精确，但独立技术审阅与候选人级交付影响证据仍缺。
+- Twelfth recruiter self-review: 97% quick-scan continuation, 91% deeper-discussion interest, 98% FAQ coverage, and 8% interview-free hire intent (no); evidence boundaries are more precise, while independent review and candidate-level deliverable/impact evidence remain missing.

@@ -55,6 +55,33 @@ Boss separates task completion from evidence/review state, but its main-flow exe
 测试数依赖仓库规模、测试粒度、环境和被测属性。Boss、Throne、Utopia 有明确失败；DS-Hns 的 Node 22 CI 与 Node 24 本机失败并存；CRI 的绿测试没有覆盖实际研究任务；Drug Simulator 的 109 项通过只建立软件行为证据，不能验证药理学。应阅读失败类型、未测路径和运行环境，而不是比较总数。
 Test counts depend on repository size, test granularity, environment, and properties under test. Boss, Throne, and Utopia have explicit failures. DS-Hns has a passing Node 22 CI run and failing local Node 24 runs. CRI's passing suite did not cover an actual research task. Drug Simulator's 109 passing tests establish software-behavior evidence, not pharmacology. Read failure types, untested paths, and runtime environment rather than comparing totals.
 
+## 跨项目架构思想的变体
+## Variations of architectural ideas across projects
+
+下表比较“同类工程问题如何在不同产品中落地”，不是项目演进时间线。现有证据不足以证明这些产品互相继承代码、模块或决策；除 Throne 与 Utopia 文档明确描述的关系外，不作直接衍生推断。
+The table compares how different products address related engineering problems; it is not a project-evolution timeline. Available evidence does not establish code, module, or decision inheritance between these products. No direct derivation is inferred beyond relationships explicitly documented between Throne and Utopia.
+
+| 工程思想 | 不同案例的实现形态 | 呈现的演进/变化 | 可下结论的边界 |
+|---|---|---|---|
+| 任务编排 | Utopia：Gateway/City 持有任务并由节点轮询领取；Boss：Main 组合 scheduler/adapters，task/run/artifact/evidence 持久化；DS-Hns：Runtime 管理 Harness/workers/健康恢复 | 从跨节点 claim/status 收据，到本机 task/run/evidence 闭环，再到 Runtime 级进程与 checkpoint 生命周期治理，复杂度和权威边界不同 | 这是架构形态对照；没有证据证明同一任务模型按时间从 Utopia 移植到其它项目 |
+| Runtime 隔离 | Boss：Electron main 权威状态和隔离 adapters；DS-Hns：detached Node Host；Throne：桌面通过命名管道连接 .NET Runtime；Utopia：City 服务与执行节点分离 | 可见从应用进程内 authority，到独立后台 Host/Runtime 和跨节点服务边界的多种取舍 | 不构成安全等级排序；每种 IPC/网络授权、重连和故障恢复需分别验证 |
+| 证据追溯 | Boss：artifact/review/checkpoint 与完成状态；Utopia：事件序号、节点 receipt/hash；CRI：研究产物元数据与审计；Drug Simulator：来源、适用性、不确定度、报告 schema | 证据从“任务是否完成”扩展为运行事件、外部执行审计或科学来源适用性，各域的证据对象不同 | 不同证据对象不能合并成一个跨产品审计链；CRI 源私有、Throne 日志不公开 |
+| 人工授权与安全边界 | Boss 有执行 gate 但主流程默认未注入 authorizer；Utopia 对远程操作显式启用并限 shell/argv/workspace；CRI 先应用数据等级和 provider 资格策略；DS-Hns 将重启执行权集中到 Supervisor | 同一“人或策略控制高影响动作”问题分别落实为审批状态、节点 capability 配置、隐私策略或重启单一执行者 | 设计意图与强制运行时边界要区分；Boss、DS-Hns 的部分边界尤其未充分验证 |
+| 本地与外部执行 | Drug Simulator 以本地参考资料与合成计算为主；Utopia 的 node work 在授权主机执行；CRI 设计本机模型与外部候选分流；Boss/DS-Hns 接多种本地/外部 runtime | 从完全本地科研工具到可选外部委派，再到分布式节点执行，数据最小化与可复现性问题随边界扩大 | CRI 本轮没有实际研究任务或真实外部 API 运行；不能把架构支持说成实证效能 |
+| 缺失/失败的表示 | Drug Simulator 将缺失/不适用证据保留为不确定；Utopia 明示 degraded health 与拒绝状态；Throne/Boss/DS-Hns 的测试失败保留并绑定 SHA | 从领域模型中的 epistemic uncertainty 到运行健康/测试状态显式化，失败含义因领域而异 | 测试失败、degraded 和科学证据不足不是同一种质量度量 |
+
+| Architectural idea | Different implementations across cases | Evolution/variation shown | Conclusion boundary |
+|---|---|---|---|
+| Task orchestration | Utopia: Gateway/City owns tasks and nodes poll claims; Boss: Main composes scheduler/adapters and persists task/run/artifact/evidence; DS-Hns: Runtime manages Harness/workers/health recovery | From cross-node claim/status receipts, to local task/run/evidence closure, to Runtime process/checkpoint lifecycle governance, with different complexity and authority boundaries | This is a comparison of forms; there is no evidence that one task model was chronologically ported from Utopia to another project |
+| Runtime isolation | Boss: Electron main authority and isolated adapters; DS-Hns: detached Node Host; Throne: desktop connects to .NET Runtime over named pipes; Utopia: City service separated from execution nodes | Shows alternatives from in-process application authority to detached background Hosts/Runtimes and cross-node service boundaries | Not a security ranking; each IPC/network authorization, reconnect, and fault-recovery path needs separate verification |
+| Evidence traceability | Boss: artifact/review/checkpoint and completion state; Utopia: event sequence and node receipt/hash; CRI: research-artifact metadata/audit; Drug Simulator: source, applicability, uncertainty, report schema | Evidence expands from “task completed” to runtime events, external-execution audit, or scientific-source applicability; evidence objects differ by domain | They do not form one cross-product audit chain; CRI source is private and Throne logs are unpublished |
+| Human authorization and security boundary | Boss has an execution gate but the default main flow lacks an injected authorizer; Utopia explicitly enables and bounds remote operations by shell/argv/workspace; CRI applies data-class/provider eligibility first; DS-Hns centralizes restart authority in Supervisor | The same high-impact-action control problem appears as approval state, node capability configuration, privacy policy, or a sole restart executor | Separate design intent from enforced runtime boundary; some Boss/DS-Hns boundaries remain especially unverified |
+| Local and external execution | Drug Simulator centers local references/synthetic calculation; Utopia executes node work on an authorized host; CRI designs local-model/external-candidate routing; Boss/DS-Hns connect multiple local/external runtimes | Ranges from fully local research software through optional external delegation to distributed-node execution, expanding data-minimization and reproducibility questions | CRI did not run an actual research task or real external API this round; architectural support is not measured effectiveness |
+| Missing/failure representation | Drug Simulator preserves missing/inapplicable evidence as uncertainty; Utopia exposes degraded health and rejection states; Boss/Throne/DS-Hns retain failures bound to SHAs | Ranges from domain-level epistemic uncertainty to explicit runtime-health/test states, with different meanings | Test failure, degraded status, and insufficient scientific evidence are not one quality metric |
+
+这些差异体现的是案例集合覆盖的设计空间，并非候选人的学习曲线或项目间代码传承。若要主张个人架构演进，需要决策日期、代码 lineage、项目 owner 和本人负责决策的可审计记录。
+These differences show the design space covered by the cases, not a candidate learning curve or code lineage. A claim of personal architectural evolution would need dated decision records, code lineage, project ownership, and auditable evidence of decisions personally owned.
+
 ## 验证成熟度视图
 ## Verification maturity view
 
