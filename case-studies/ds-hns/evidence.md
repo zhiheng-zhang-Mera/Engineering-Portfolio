@@ -33,3 +33,27 @@ Project materials say humans own system structure, UI changes, feature choices, 
 
 [Windows verify workflow](https://github.com/zhiheng-zhang-Mera/DS-Hns/actions/runs/40478293097) 在该固定版本成功。工作流固定 Node.js 22 并运行语法门、单元测试和架构测试。
 The [Windows verify workflow](https://github.com/zhiheng-zhang-Mera/DS-Hns/actions/runs/40478293097) succeeded at this pinned revision. It pins Node.js 22 and runs the syntax gate, unit tests, and architecture tests.
+
+## 研究记录：ECQ v37 论文修订证据包
+## Research record: ECQ v37 paper-revision evidence package
+
+本节描述固定源码提交 [`d3ac693e2113a56bbb7ce36b9edc8e62bc54b48f`](https://github.com/zhiheng-zhang-Mera/DS-Hns/tree/d3ac693e2113a56bbb7ce36b9edc8e62bc54b48f) 下的项目研究记录。可核对入口包括 [ECQ v37 说明](https://github.com/zhiheng-zhang-Mera/DS-Hns/blob/d3ac693e2113a56bbb7ce36b9edc8e62bc54b48f/artifacts/paper-revision/ecq-v37/README.md)、[机器可读结果](https://github.com/zhiheng-zhang-Mera/DS-Hns/blob/d3ac693e2113a56bbb7ce36b9edc8e62bc54b48f/artifacts/paper-revision/ecq-v37/RESULTS.json)与[冻结方法清单](https://github.com/zhiheng-zhang-Mera/DS-Hns/blob/d3ac693e2113a56bbb7ce36b9edc8e62bc54b48f/docs/paper-material/revision-v37/FREEZE.json)。方法冻结提交为 `58d9f19808e3b009f8b19dc86ff6aa1f750e01f1`，成本口径另固定于 `65ae0b25f75c9d3dc1e7de97b3a8c69b83917141`。
+This section records project research at pinned source revision [`d3ac693e2113a56bbb7ce36b9edc8e62bc54b48f`](https://github.com/zhiheng-zhang-Mera/DS-Hns/tree/d3ac693e2113a56bbb7ce36b9edc8e62bc54b48f). Verifiable entry points are the [ECQ v37 overview](https://github.com/zhiheng-zhang-Mera/DS-Hns/blob/d3ac693e2113a56bbb7ce36b9edc8e62bc54b48f/artifacts/paper-revision/ecq-v37/README.md), [machine-readable results](https://github.com/zhiheng-zhang-Mera/DS-Hns/blob/d3ac693e2113a56bbb7ce36b9edc8e62bc54b48f/artifacts/paper-revision/ecq-v37/RESULTS.json), and [frozen-method manifest](https://github.com/zhiheng-zhang-Mera/DS-Hns/blob/d3ac693e2113a56bbb7ce36b9edc8e62bc54b48f/docs/paper-material/revision-v37/FREEZE.json). The method freeze is `58d9f19808e3b009f8b19dc86ff6aa1f750e01f1`; the cost definition is separately pinned at `65ae0b25f75c9d3dc1e7de97b3a8c69b83917141`.
+
+**challenge-v2：** 900 个案例、60 个簇、3,600 个输出；授权准确率 900/900，误授权 0/780，误拒绝 0/60，0 次失败；结果与 B2 基线相同。
+**Challenge-v2:** 900 cases, 60 clusters, and 3,600 outputs; authorization accuracy 900/900, false authorizations 0/780, false rejections 0/60, and zero failures; the result ties the B2 baseline.
+
+**external-v2：** 240 个案例、40 次 CI 源运行、40 个原始案例与 200 个变换，共 960 个输出；准确率 240/240，误授权 0/200，误拒绝 0/20，0 次失败；结果与 B2 基线相同。
+**External-v2:** 240 cases, 40 CI source runs, 40 originals and 200 transformations, with 960 outputs; accuracy 240/240, false authorizations 0/200, false rejections 0/20, and zero failures; the result ties the B2 baseline.
+
+**ablation-v2：** 900 个案例、60 个基础簇、8 个家族移除，共 7,200 个方法输出；这是组件移除实验，与 challenge 重用基础案例，不合并成独立样本。
+**Ablation-v2:** 900 cases, 60 base clusters, 8 family removals, and 7,200 method outputs; this component-removal experiment reuses challenge base cases and is not pooled as independent samples.
+
+V1/V2 对应执行间有 11,760 个语义输出一致；这是成对重跑的一致性检查，不是 11,760 次独立观察。V2 结果文件另含 12 个历史辅助输出，不计入上述主要分母。原始归档 SHA-256：challenge `6bb38dfc32cff142348e266bfd286d4edef931ea7d085bb9726ae7e2d9bc4dc7`；external `3964e892ab805443dbf3e773dbaed5ee7bac82d1efb6aa2948a10f0376bf3cc9`；ablation `e5bcde103d51781dd0d23d4e4694cab8bb12d1c3d2215fb89225c485e787af93`。
+Across corresponding V1/V2 executions, 11,760 semantic outputs agree; this is a paired-rerun consistency check, not 11,760 independent observations. The V2 results file also contains 12 historical auxiliary outputs outside the primary denominators above. Raw archive SHA-256 values: challenge `6bb38dfc32cff142348e266bfd286d4edef931ea7d085bb9726ae7e2d9bc4dc7`; external `3964e892ab805443dbf3e773dbaed5ee7bac82d1efb6aa2948a10f0376bf3cc9`; ablation `e5bcde103d51781dd0d23d4e4694cab8bb12d1c3d2215fb89225c485e787af93`.
+
+复现入口是固定提交 README 中的 verifier 命令：`python scripts/ecq/verify-campaign.py --campaign artifacts/paper-revision/ecq-v37/challenge-v2 --freeze docs/paper-material/revision-v37/FREEZE.json`。结果仅支持该固定方法、样本与冻结输入下的项目内授权判定评估；challenge/external 与 B2 打平，不支持优于该基线或其他基线的主张，也不外推到金融因子、收益或因果效果。
+The reproduction entry is the verifier command in the pinned README: `python scripts/ecq/verify-campaign.py --campaign artifacts/paper-revision/ecq-v37/challenge-v2 --freeze docs/paper-material/revision-v37/FREEZE.json`. Results support only the project authorization-decision evaluation under this frozen method, sample, and inputs. Challenge/external tie B2, so they do not support a superiority claim over that or other baselines and do not generalize to financial factors, returns, or causal effects.
+
+现有固定材料没有 DOI、期刊/会议接收证明或同行评审记录，因此本页称为“项目研究记录/论文修订证据包”，不能证明已发表论文或个人论文作者身份。材料也未提供可审计的逐项贡献权重；不据此计算个人贡献比例。
+The pinned materials contain no DOI, journal/conference acceptance proof, or peer-review record. This is therefore a “project research record / paper-revision evidence package,” not evidence of a published paper or individual authorship. The materials also provide no auditable itemized contribution weights, so no personal-contribution percentage is inferred.

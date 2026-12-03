@@ -65,3 +65,9 @@ The image above is an existing qualification capture, not a screenshot from the 
 
 项目资料称人工主导系统结构、UI、功能选择与交互设计；AI agent 的现行授权边界为按人选方向编码、枚举可行选项和自动化测试。旧 README/evidence 还把自验收和匿名视角审查归为 Agent 工作，与该边界不一致，历史 session/审批记录未提供，故标作待核差异。无量化分配依据，不报告贡献比例。见[贡献记录](contribution.md)和[全局贡献矩阵](../../PERSONAL-CONTRIBUTION-MATRIX.md)。
 Project materials say humans led system structure, UI, feature choices, and interaction design; the current AI-agent authorization is coding to human-selected direction, feasible-option enumeration, and automated testing. Older README/evidence also assign self-acceptance and anonymous perspective review to Agents, conflicting with this boundary; historical sessions/approvals are unavailable, so this remains unresolved. No quantitative allocation is available. See the [contribution statement](contribution.md) and [global contribution matrix](../../PERSONAL-CONTRIBUTION-MATRIX.md).
+
+## 研究方法与修订记录
+## Research method and revision record
+
+固定版本还包含 ECQ v37 项目研究记录和论文修订证据包；challenge/external 与 B2 结果相同，样本、重复执行和发表状态边界见[证据登记](evidence.md)。该记录描述的是授权决策评估，不是金融研究或个人论文署名证明。
+The pinned revision also contains the ECQ v37 project research record and paper-revision evidence package. Challenge/external results tie B2; sample, rerun, and publication-status boundaries are in the [evidence register](evidence.md). This record evaluates authorization decisions; it is not financial research or proof of personal paper authorship.
