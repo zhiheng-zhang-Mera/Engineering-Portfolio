@@ -61,3 +61,37 @@ Project materials say humans own system structure, UI, features, and interaction
 
 本登记只描述固定公开仓库提交的审查和本机验证。截图没有开启外部 session；不表示 provider 登录成功或回答质量达到某标准。测试层、跨平台构建、完整历史验收、第三方 provider 兼容和真实工程任务复现若未运行，均标为未验证。
 This register describes only review and local verification of a fixed public-repository revision. The screenshot has no external session open and does not indicate successful provider login or any answer-quality standard. Untested layers, cross-platform builds, full historical acceptance, third-party provider compatibility, and reproduction of real engineering tasks remain unverified.
+
+## 项目研究记录：Phase 0 Architecture Observatory
+## Project research record: Phase 0 Architecture Observatory
+
+固定公开仓库审阅版本为 [`8df428eaa437a409368401e95194e40266b83080`](https://github.com/zhiheng-zhang-Mera/Codex-Boss/tree/8df428eaa437a409368401e95194e40266b83080)。本测量说明见该版本的 [Phase 0 acceptance report](https://github.com/zhiheng-zhang-Mera/Codex-Boss/blob/8df428eaa437a409368401e95194e40266b83080/docs/city/PHASE0_ARCHITECTURE_OBSERVATORY_ACCEPTANCE.md) 和 [specification](https://github.com/zhiheng-zhang-Mera/Codex-Boss/blob/8df428eaa437a409368401e95194e40266b83080/docs/city/PHASE0_ARCHITECTURE_OBSERVATORY_SPEC.md)。规格提交为 `76b2f495f57928f34823f6ce17176890963e846e`；被测源码提交为 `6bf354dda3324efeb1bf01421abaad6b6ca2d97`。因此此结果是固定版本内对单一源码提交的测量，不是跨仓库或跨版本普遍性结论。
+The pinned public-repository review is [`8df428eaa437a409368401e95194e40266b83080`](https://github.com/zhiheng-zhang-Mera/Codex-Boss/tree/8df428eaa437a409368401e95194e40266b83080). The measurement is documented in that revision’s [Phase 0 acceptance report](https://github.com/zhiheng-zhang-Mera/Codex-Boss/blob/8df428eaa437a409368401e95194e40266b83080/docs/city/PHASE0_ARCHITECTURE_OBSERVATORY_ACCEPTANCE.md) and [specification](https://github.com/zhiheng-zhang-Mera/Codex-Boss/blob/8df428eaa437a409368401e95194e40266b83080/docs/city/PHASE0_ARCHITECTURE_OBSERVATORY_SPEC.md). The specification commit is `76b2f495f57928f34823f6ce17176890963e846e`; measured source commit `6bf354dda3324efeb1bf01421abaad6b6ca2d97`. This is a measurement of one source revision within a pinned project version, not a general result across repositories or versions.
+
+**范围：** 1 个仓库、1,296 个 tracked files，其中扫描 612 个源码文件。
+**Scope:** One repository and 1,296 tracked files, of which 612 source files were scanned.
+
+**解析覆盖：** 489 个文件至少含 1 条引用，0 个解析问题。
+**Parse coverage:** 489 files had at least one reference, with zero parse issues.
+
+**静态引用：** 1,671 条 observer 内部引用边，0 条 capability-level 边。
+**Static references:** 1,671 observer-internal reference edges and zero capability-level edges.
+
+**未解析引用：** 1 条，`src/renderer/main.tsx` → `./styles.css`；目标扩展名不属于扫描集合。
+**Unresolved reference:** One, `src/renderer/main.tsx` → `./styles.css`; the target extension is outside the scanned set.
+
+**运行时间：** 2,117 ms。
+**Runtime:** 2,117 ms.
+
+**重跑稳定性：** 两次连续运行的语义哈希一致：`0c36a2643d5ef6c343b4533f8c3950ef0e19b0af32ddd83fe3903b5a090115b0`。
+**Rerun stability:** Two consecutive runs produced the same semantic hash: `0c36a2643d5ef6c343b4533f8c3950ef0e19b0af32ddd83fe3903b5a090115b0`.
+
+**产物指纹：** `architecture-observatory.json` SHA-256 为 `d76cd5336b05f77addb48bc1365eeb4a9cbcb7a68d8f2d390a0fb844cc39e94f`，大小 678,655 bytes。
+**Artifact fingerprint:** `architecture-observatory.json` SHA-256 is `d76cd5336b05f77addb48bc1365eeb4a9cbcb7a68d8f2d390a0fb844cc39e94f`, with a size of 678,655 bytes.
+
+此工具扫描 Git tracked 的 `.ts/.tsx/.js/.jsx/.cjs/.mjs` 文件，以静态 import/reference 提取源码级关系；排除声明文件、测试及构建/运行时目录，并依据 ownership manifest 汇总。它不证明动态加载、运行顺序、运行时依赖、能力调用或部署拓扑。1,671 是 observer 可识别的内部源码引用，不能改称 runtime dependency；零 capability 边也不代表产品没有能力关系。acceptance 记录了 OBS-01..06 自检及当时该阶段的构建/测试结果，复现细节以固定 acceptance report 为准。
+The tool scans Git-tracked `.ts/.tsx/.js/.jsx/.cjs/.mjs` files and extracts source-level relationships from static import/reference syntax; it excludes declaration files, tests, and build/runtime directories and aggregates by ownership manifests. It does not prove dynamic loading, execution order, runtime dependencies, capability calls, or deployment topology. The 1,671 edges are internal source references recognized by the observer, not runtime dependencies; zero capability edges do not mean the product has no capability relationships. The acceptance record includes OBS-01..06 self-checks and that phase’s build/test results; use the pinned report for reproduction details.
+
+
+artifact 生成数据由 runtime 管理并在仓库中忽略，因此本 Portfolio 发布语义哈希、文件哈希和计数，不分发该生成数据集。该固定项目记录没有发表或同行评审证明；它不自动证明候选人的论文作者身份、个人贡献份额，也不能外推到其他项目架构。
+The runtime owns the generated artifact and it is ignored by the repository, so this Portfolio publishes its semantic hash, file hash, and counts rather than distributing the generated dataset. This pinned project record provides no publication or peer-review proof; it does not establish candidate paper authorship, personal contribution share, or architecture properties in other projects.

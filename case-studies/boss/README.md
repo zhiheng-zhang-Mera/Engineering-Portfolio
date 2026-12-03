@@ -61,3 +61,9 @@ The source boundary inventory marks `ExecutionGate` and execution-kind capabilit
 
 [系统设计](system-design.md) · [设计决策](design-decisions.md) · [测试与可靠性](testing-and-reliability.md) · [安全与限制](security-and-limitations.md) · [技术问答](technical-qa.md) · [证据登记](evidence.md)
 [System design](system-design.md) · [Design decisions](design-decisions.md) · [Testing and reliability](testing-and-reliability.md) · [Security and limitations](security-and-limitations.md) · [Technical Q&A](technical-qa.md) · [Evidence register](evidence.md)
+
+## 研究方法记录
+## Research-method record
+
+固定源码 revision 下的 Phase 0 Architecture Observatory 静态测量及其边界见[研究证据登记](evidence.md)。该案例是 Boss 项目中的源码分析记录，不是运行时依赖图、已发表论文或个人学术作者资格证明。
+The Phase 0 Architecture Observatory static measurement and its limits at the pinned source revision are in the [research evidence register](evidence.md). This is a source-analysis record within the Boss project, not a runtime dependency graph, published paper, or proof of individual academic authorship.
