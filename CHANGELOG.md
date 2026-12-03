@@ -1,6 +1,18 @@
 # 修订历史
 # Changelog
 
+## v2.6 — 固定研究案例与严格时点研究链
+## v2.6 — Pinned research cases and strict point-in-time workflow
+
+- 分别补充 DS-Hns ECQ v37 与 Codex Boss Phase 0 Architecture Observatory 的固定版本研究记录、可复现入口、定量结果和方法边界。HNS challenge/external 与 B2 打平；Boss 的 1,671 条观测是静态源码引用边，不是运行时依赖。两案均未有可核验发表/同行评审证明，也不推算个人论文作者身份或贡献比例。
+- Added separate pinned-revision research records, reproduction entries, quantitative results, and method limits for DS-Hns ECQ v37 and Codex Boss Phase 0 Architecture Observatory. HNS challenge/external results tie B2; Boss’s 1,671 observations are static source-reference edges, not runtime dependencies. Neither case has verifiable publication/peer-review evidence, and neither is used to infer individual paper authorship or contribution share.
+- CFE `rebuild` 提交 [`6ff35096ce5626a76b5c6b07b313b258daed9a63`](https://github.com/zhiheng-zhang-Mera/Celestial-Finance-Engine-CFE/commit/6ff35096ce5626a76b5c6b07b313b258daed9a63) 增加显式 opt-in 严格双时钟 PIT 因子研究族评估、按日历史成员/财务快照、四维质量标记、session cutoff 范围校验与合成运行记录。CRI `rebuild` 提交 [`faa66ff9e24465667527a1da17584d3472599611`](https://github.com/zhiheng-zhang-Mera/Celestial-Research-Intelligence-CRI/commit/faa66ff9e24465667527a1da17584d3472599611) 固定来源验证证据导出契约。
+- CFE `rebuild` commit [`6ff35096ce5626a76b5c6b07b313b258daed9a63`](https://github.com/zhiheng-zhang-Mera/Celestial-Finance-Engine-CFE/commit/6ff35096ce5626a76b5c6b07b313b258daed9a63) adds opt-in strict dual-clock PIT family evaluation, date-specific financial/membership snapshots, four-dimensional quality labels, session-cutoff range validation, and a synthetic-run record. CRI `rebuild` commit [`faa66ff9e24465667527a1da17584d3472599611`](https://github.com/zhiheng-zhang-Mera/Celestial-Research-Intelligence-CRI/commit/faa66ff9e24465667527a1da17584d3472599611) pins the validated-source evidence export contract.
+- 复核结果：CFE Python 547 passed、Electron Node 55 passed（Python 保留 1,594 条 Backtrader 弃用警告）；CRI .NET 官方套件 165 passed、exporter Node 7 passed。CFE 合成 GUI smoke 完成但无持久化录像，正式 GUI 视频验收仍为 `NOT_RUN`。全 A 历史数据未用严格 PIT 重跑；所有研究输出仍是探索性证据，不是收益或 alpha 结论。
+- Verification: CFE Python 547 passed and Electron Node 55 passed (with 1,594 Backtrader deprecation warnings retained); CRI’s official .NET suite passed 165 and exporter Node tests passed 7. CFE synthetic GUI smoke completed without a persisted recording, so formal GUI video acceptance remains `NOT_RUN`. Historical full-universe data were not rerun under strict PIT; all research outputs remain exploratory evidence, not return or alpha claims.
+- 增加通用研究案例索引，中文在前英文随后；保持 Portfolio 的通用个人介绍定位。
+- Added a general research-case index with Chinese followed by English, preserving the Portfolio’s general-purpose personal introduction.
+
 ## v2.5 — CRI-CFE 实际联调与 HTTP 错误分类
 ## v2.5 — Live CRI-CFE smoke and HTTP error classification
 
