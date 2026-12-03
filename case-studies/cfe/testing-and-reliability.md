@@ -76,6 +76,18 @@ Redacted machine-readable summary for this run: [run-2026-12-03.json](evidence/r
 Source tests include factor invariance under future truncation, purged-split embargoes, rejection of missing/decayed holdouts, DSR penalties as trial count grows, trial registration and repeat-count behavior, refusal of second holdout unlocks, and the single report-entry constraint (see `tests/research/`). The personal walk-forward path also has causality perturbation probes and next-bar execution tests.
 
 ## 尚未闭合
+## 最新严格 PIT `rebuild` 分支复跑
+## Latest strict PIT `rebuild` branch rerun
+
+- 源码提交：[`6ff35096ce5626a76b5c6b07b313b258daed9a63`](https://github.com/zhiheng-zhang-Mera/Celestial-Finance-Engine-CFE/commit/6ff35096ce5626a76b5c6b07b313b258daed9a63)，分支 `rebuild`；这是工作树完整测试后的提交，Python 与 JS 源码测试结果已在提交前复核。
+- Source commit: [`6ff35096ce5626a76b5c6b07b313b258daed9a63`](https://github.com/zhiheng-zhang-Mera/Celestial-Finance-Engine-CFE/commit/6ff35096ce5626a76b5c6b07b313b258daed9a63), branch `rebuild`; full Python/JS source tests were rerun immediately before the code commit.
+- Python：`$env:PYTHONPATH='src'; .\.venv\Scripts\python.exe -m pytest -q`，**547 passed、0 failed、0 skipped**，39.15s；仍有 **1,594** 条 Backtrader 对 `datetime.datetime.utcnow()` 的弃用警告。
+- Python: `$env:PYTHONPATH='src'; .\.venv\Scripts\python.exe -m pytest -q` had **547 passed, 0 failed, 0 skipped** in 39.15s, with **1,594** Backtrader deprecation warnings for `datetime.datetime.utcnow()`.
+- Electron：`npm --prefix apps/finance-ui test`，**55 passed、0 failed、0 skipped**；PIT cutoff 的 focused helper suite 为 **8/8 passed**，覆盖 `24:00:00`、`15:60:00`、`15:00:60`、`99:99:99` 拒绝。
+- Electron: `npm --prefix apps/finance-ui test` had **55 passed, 0 failed, 0 skipped**; the focused PIT-cutoff helper suite passed **8/8**, covering refusals for `24:00:00`, `15:60:00`, `15:00:60`, and `99:99:99`.
+- 另有真实窗口中的合成研究 smoke，ID `run_071231a16551e24270e30233`；输入/覆盖/数据质量和结果哈希见[最新研究记录](research-evidence-rebuild.md)。未留存 GUI 视频，正式 GUI 视频验收为 `NOT_RUN`；自动化测试通过不能代替视频证据。
+- A synthetic-research smoke was also run in the real window as `run_071231a16551e24270e30233`; input/coverage/data-quality details and result hash are in the [latest research record](research-evidence-rebuild.md). No GUI video was retained, so formal GUI video acceptance is `NOT_RUN`; automated test passes do not replace video evidence.
+
 ## Remaining gaps
 
 - Backtrader 弃用警告尚未处理；本轮未将其改成错误，也未核验未来版本兼容性。

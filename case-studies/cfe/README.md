@@ -131,8 +131,14 @@ The `rebuild` baseline `f391f3a` adds an optional Rust Rank IC batch worker: Pyt
 新 SQLite 接口可存储带公告时点、供应商可见时点、已知时点和修订号的财务版本，以及带有效/已知时点的历史证券池成员变更。旧公告日财务行不会被自动升级；当前 IC Panel 仍未自动读取这些双时钟表，且数据质量标签仍为非 PIT 认证。接口字段存在不代表历史数据已补齐或获得外部认证。
 New SQLite interfaces can store financial vintages with publication, vendor-availability, knowledge timestamps, and revision numbers, plus historical-universe membership changes with effective and knowledge timestamps. Legacy announcement-date rows are not promoted automatically; the current IC Panel does not yet automatically consume these dual-clock tables, and its quality label remains non-PIT-certified. The presence of these fields does not mean historical data have been backfilled or externally certified.
 
+前文“当前 IC Panel 仍未自动读取双时钟表”描述的是早期 `research-quality` 固定版本与默认 legacy 流程。最新 `rebuild` 增加独立 opt-in 严格 PIT 分支；该实现范围、合成验证和非认证边界见[最新研究记录](research-evidence-rebuild.md)。历史全 A 结果仍未重算。
+The earlier statement that the “current IC Panel does not yet consume dual-clock tables” describes the pinned older `research-quality` revision and the default legacy flow. The latest `rebuild` adds a separate opt-in strict PIT path; see the [latest research record](research-evidence-rebuild.md) for implementation scope, synthetic verification, and uncertified status. Historical full-universe results remain unrecomputed.
+
 ## 可核验的结果与验证
 ## Verifiable results and verification
+
+最新 `rebuild` 增强详见[严格时点与因子研究记录](research-evidence-rebuild.md)：源码固定于 `6ff35096ce5626a76b5c6b07b313b258daed9a63`，全量复跑为 547 项 Python、55 项 Electron Node 通过；旧 `520/47` 和 `510/47` 数字是早期分支的历史记录，不是最新计数。合成 GUI 的状态/覆盖、导出哈希以及尚未完成的视频验收均在新记录中披露。
+See the [strict point-in-time and factor-research record](research-evidence-rebuild.md) for the latest `rebuild` enhancement: source pinned at `6ff35096ce5626a76b5c6b07b313b258daed9a63`, with 547 Python and 55 Electron Node tests passing in the full rerun. The `520/47` and `510/47` numbers below are historical results for earlier branch revisions, not current counts. The new record discloses synthetic GUI state/coverage, export digest, and the outstanding video-acceptance item.
 
 - 固定源码版本：`6718ac45c202b9e5d4aa918f2563085a1c435cfb`（2026-11-13）。2026-12-03 在该 checkout 上复跑：Python `pytest tests -q` 为 **505 passed**；Backtrader 输出 **1,594 条 `datetime.utcnow()` 弃用警告**。JavaScript `node --test apps/finance-ui/test/*.test.cjs` 为 **47 passed**。完整环境、命令和边界见[测试与可靠性记录](testing-and-reliability.md)。
 - Fixed source revision: `6718ac45c202b9e5d4aa918f2563085a1c435cfb` (2026-11-13). Reruns on that checkout on 2026-12-03: Python `pytest tests -q` had **505 passed**; Backtrader emitted **1,594 `datetime.utcnow()` deprecation warnings**. JavaScript `node --test apps/finance-ui/test/*.test.cjs` had **47 passed**. See the [testing and reliability record](testing-and-reliability.md) for environment, commands, and limits.

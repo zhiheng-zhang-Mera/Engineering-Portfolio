@@ -6,6 +6,18 @@
 **审阅源码：** 私有仓库 [Celestial-Research-Intelligence-CRI](https://github.com/zhiheng-zhang-Mera/Celestial-Research-Intelligence-CRI)，固定 SHA `7ceeeb6c0862d3285839a0a17e4dad6d4081875f`（2026-12-03 核查；公开读者需所有者授权，无法直接复现）。
 **Reviewed source:** Private repository [Celestial-Research-Intelligence-CRI](https://github.com/zhiheng-zhang-Mera/Celestial-Research-Intelligence-CRI), pinned SHA `7ceeeb6c0862d3285839a0a17e4dad6d4081875f` (checked 2026-12-03; public readers need owner-granted access and cannot reproduce directly).
 
+## `rebuild` 研究证据导出分支
+## `rebuild` research-evidence export branch
+
+CRI `rebuild` 分支已推送至 [`faa66ff9e24465667527a1da17584d3472599611`](https://github.com/zhiheng-zhang-Mera/Celestial-Research-Intelligence-CRI/commit/faa66ff9e24465667527a1da17584d3472599611)。该实现将当前研究运行的 validation record 与经选择的 evidence ID/等级/核验状态一起导出为 `factor-candidates.v2`；SHA-256 覆盖规范化 unsigned envelope。缺失/失败 validation 或不属于当前 run 的 evidence ID 会被拒绝；v1 仍兼容但标记为未核验，导入 CFE 后候选仍为 `PROPOSED`，不会自动激活。
+CRI `rebuild` has been pushed at [`faa66ff9e24465667527a1da17584d3472599611`](https://github.com/zhiheng-zhang-Mera/Celestial-Research-Intelligence-CRI/commit/faa66ff9e24465667527a1da17584d3472599611). It exports the current research run’s validation record together with selected evidence IDs, levels, and verification states as `factor-candidates.v2`; SHA-256 covers the canonical unsigned envelope. Missing/failed validation and evidence IDs outside the current run are refused. Legacy v1 remains readable but unverified, and a candidate imported into CFE stays `PROPOSED` rather than becoming active automatically.
+
+按项目规定的本机 .NET SDK 10.0.401 运行 `scripts/Test-All.ps1`，四个测试程序集共 **165 passed**；`node --test tests/cri-factor-candidates.test.cjs` 为 **7 passed**。这证明规定测试覆盖内的契约与应用行为，不等于引用真实性或量化研究有效性证明。CRI 原始仓库为私有，外部读者无法独立复现。
+Using the repository-prescribed local .NET SDK 10.0.401, `scripts/Test-All.ps1` passed **165 tests** across four test assemblies; `node --test tests/cri-factor-candidates.test.cjs` passed **7 tests**. This supports only the tested contract/application behavior, not citation authenticity or quantitative-research validity. The CRI source repository is private, so public readers cannot independently reproduce it.
+
+CFE 候选文件仍由用户手动选择导入；若两程序同时运行，可选本机 loopback API 用于查询状态和提交任务，不共享数据库。既有真实 Host smoke 曾成功连接并接受 `LocalOnly` 任务，但本地模型不可用使研究运行以 `FAILED / CRI_LOCAL_MODEL_UNAVAILABLE` 结束。CFE 合成研究运行也不能证明真实 CRI 因子发现已成功。新增导出 UI 的正式视频验收尚未完成。
+CFE candidate files still require user-selected manual import; when both programs run, an optional loopback API can query status and submit a task, but the programs do not share a database. An earlier real Host smoke connected and accepted a `LocalOnly` task, but the research run ended `FAILED / CRI_LOCAL_MODEL_UNAVAILABLE` because the local model was unavailable. A synthetic CFE run does not establish successful discovery of a real CRI factor. Formal video acceptance for the new export UI remains incomplete.
+
 ## V4 后续功能提交（独立于上述固定审阅版本）
 ## V4 follow-up feature commit (separate from the pinned review above)
 

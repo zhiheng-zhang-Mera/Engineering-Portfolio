@@ -1,6 +1,16 @@
 # 测试与可靠性记录
 # Testing and reliability record
 
+## `rebuild` 校验来源证据导出复跑（2026-12-03）
+## `rebuild` validated-evidence export rerun (2026-12-03)
+
+- 固定源码提交：[`faa66ff9e24465667527a1da17584d3472599611`](https://github.com/zhiheng-zhang-Mera/Celestial-Research-Intelligence-CRI/commit/faa66ff9e24465667527a1da17584d3472599611)，分支 `rebuild`；该分支现在跟踪 `origin/rebuild`。
+- Pinned source commit: [`faa66ff9e24465667527a1da17584d3472599611`](https://github.com/zhiheng-zhang-Mera/Celestial-Research-Intelligence-CRI/commit/faa66ff9e24465667527a1da17584d3472599611), branch `rebuild`; the branch now tracks `origin/rebuild`.
+- 官方完整命令：`$env:CELESTIAL_DOTNET='D:\Celestial-Host\dotnet\dotnet.exe'; ./scripts/Test-All.ps1`；4 个测试程序集共 **165 passed，0 failed**。Node 合同：`node --test tests/cri-factor-candidates.test.cjs`，**7 passed，0 failed**。
+- Official full command: `$env:CELESTIAL_DOTNET='D:\Celestial-Host\dotnet\dotnet.exe'; ./scripts/Test-All.ps1`; **165 passed, 0 failed** across four test assemblies. Node contract: `node --test tests/cri-factor-candidates.test.cjs`, **7 passed, 0 failed**.
+- 本轮通过本机合成 exporter envelope 路径核验候选格式；无成功真实模型研究结果。新增 UI 无持久化截图/录像，正式 GUI 视频验收保持 `NOT_RUN`。
+- The local synthetic exporter-envelope path was verified; no successful real model-research result was produced. No persistent screenshot/video exists for the new UI, so formal GUI video acceptance remains `NOT_RUN`.
+
 ## V4 候选导出与研究交接补充（2026-12-03）
 ## V4 candidate export and research handoff supplement (2026-12-03)
 

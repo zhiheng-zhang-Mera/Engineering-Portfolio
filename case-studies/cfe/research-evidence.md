@@ -1,6 +1,9 @@
 # 研究证据与解释边界
 # Research Evidence and Interpretation Boundaries
 
+> 本页记录全 A 历史因子快照和早期 `research-quality`/`rebuild` 结果，相关 PIT 未接入陈述属于这些固定历史版本。严格双时钟路径现已进入更新后的 `rebuild`，见[最新研究记录](research-evidence-rebuild.md)；旧统计值未重算。
+> This page records the historical full-universe snapshot and earlier `research-quality`/`rebuild` results; statements about PIT not being wired apply to those pinned historical revisions. A strict dual-clock path is now in the later `rebuild`; see the [latest research record](research-evidence-rebuild.md). Historical statistics were not recomputed.
+
 ## 固定全市场因子快照
 ## Pinned full-universe factor snapshot
 
