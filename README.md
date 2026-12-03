@@ -1,8 +1,8 @@
 # 工程作品集
 Engineering Portfolio
 
-**计算机科学背景，关注本地优先 AI 系统、桌面平台架构与研究工程。** 本作品集用固定版本的源码审阅、测试/构建记录和运行证据展示工程判断；每项结论同时说明尚未验证的部分。
-**Computer Science background focused on local-first AI systems, desktop platform architecture, and research engineering.** This portfolio presents engineering judgment through pinned source reviews, test/build records, and runtime evidence, with unverified areas stated alongside each claim.
+**计算机科学背景，项目覆盖本地优先 AI 系统、桌面平台、研究工程与科学软件。** 这是一份通用型个人介绍，不针对某一岗位；作品集用固定版本的源码审阅、测试/构建记录和运行证据展示工程判断，并同时说明尚未验证的部分。
+**Computer Science background with projects spanning local-first AI systems, desktop platforms, research engineering, and scientific software.** This is a general personal introduction, not tailored to one role. It presents engineering judgment through pinned source reviews, test/build records, and runtime evidence, with unverified areas stated alongside each claim.
 
 ## 3 分钟了解
 ## A three-minute overview
@@ -17,8 +17,8 @@ Engineering Portfolio
   **Engineering principles:** Make system/authorization boundaries explicit, pin evidence revisions, retain failures/unrun checks/unknown attribution, and do not use test counts or architecture goals as substitutes for reliability evidence.
 - **适合继续阅读：** [项目索引](PROJECT-INDEX.md) → [技能与证据矩阵](SKILL-MATRIX.md) → [招聘 FAQ](FAQ.md)。
   **Continue with:** [Project index](PROJECT-INDEX.md) → [Skills and evidence matrix](SKILL-MATRIX.md) → [Recruiter FAQ](FAQ.md).
-- **按岗位方向浏览：** [AI 系统](career-tracks/ai-systems.md) · [软件工程](career-tracks/software-engineering.md) · [研究工程](career-tracks/research-engineering.md)。完整的六方向列表见[职业方向索引](career-tracks/README.md)；不同方向页面只是案例导航，不代表已有相关正式工作经历。
-  **Browse by role:** [AI systems](career-tracks/ai-systems.md) · [Software engineering](career-tracks/software-engineering.md) · [Research engineering](career-tracks/research-engineering.md). See the [career-track index](career-tracks/README.md) for all six tracks; these pages navigate project evidence and do not claim formal employment experience in those fields.
+- **培养路径：** [通用 30/60/90 天培养方案](DEVELOPMENT-PLAN.md)展示如何通过导师支持和阶段性交付补足岗位专属经验；它是建议计划，不是既往履历。
+  **Development path:** The [general 30/60/90-day development plan](DEVELOPMENT-PLAN.md) shows how mentorship and staged delivery could build role-specific experience; it is a proposal, not past work history.
 
 ## 重点案例
 ## Featured case studies
@@ -47,8 +47,8 @@ These are existing records at each case's pinned revision, not claims about the 
 - [Recruiter FAQ](FAQ.md) · [Technical Q&A](technical-qa/README.md) · [Project contribution records](PROJECT-INDEX.md) · [Recruiter-view self-review](RECRUITER-REVIEW.md)
 - [异步技术评审入口](technical-qa/README.md) · [个人贡献矩阵](PERSONAL-CONTRIBUTION-MATRIX.md)
 - [Asynchronous technical assessment](technical-qa/README.md) · [Personal-contribution matrix](PERSONAL-CONTRIBUTION-MATRIX.md)
-- [跨项目工程分析](CROSS-PROJECT-ENGINEERING-ANALYSIS.md) · [按职业方向阅读](career-tracks/README.md)
-- [Cross-project engineering analysis](CROSS-PROJECT-ENGINEERING-ANALYSIS.md) · [Browse career tracks](career-tracks/README.md)
+- [跨项目工程分析](CROSS-PROJECT-ENGINEERING-ANALYSIS.md) · [技术问答索引](technical-qa/README.md)
+- [Cross-project engineering analysis](CROSS-PROJECT-ENGINEERING-ANALYSIS.md) · [Technical Q&A index](technical-qa/README.md)
 - [计划书验收跟踪](PLAN-ACCEPTANCE-REVIEW.md)
 - [Portfolio plan acceptance tracker](PLAN-ACCEPTANCE-REVIEW.md)
 - [披露政策](DISCLOSURE.md) · [修订历史](CHANGELOG.md)
@@ -65,5 +65,5 @@ This is a general personal introduction, not a role-specialist application. The 
 **源码可访问性：** 核查于 2026-12-03，Celestial Throne 与 CRI 原始仓库为私有，Drug Simulator 为公开。前两案源码复核需仓库所有者授权；公开作品集中的架构、截图和结果摘要不含原始日志。
 **Source accessibility:** As checked on 2026-12-03, the original Celestial Throne and CRI repositories are private, while Drug Simulator is public. Source review for the first two cases requires owner-granted access; the public portfolio's architecture, screenshots, and result summaries do not include raw logs.
 
-本资料分别评估“立即跳过面试录用”和“无需先有岗位专精、可按培养型路径发出 offer”；两者条件和判断见[招聘方自审](RECRUITER-REVIEW.md)。内部推荐不作为评估标准。
-This material separately evaluates an immediate interview-free hire and a training-oriented offer that does not require prior role specialization; see the [recruiter review](RECRUITER-REVIEW.md) for the separate conditions and judgments. Internal referrals are not an evaluation criterion.
+本资料分别评估“立即跳过面试录用”和“无需先有岗位专精、可按培养型路径发出 offer”；培养建议见[通用培养路径](DEVELOPMENT-PLAN.md)，判断依据见[招聘方自审](RECRUITER-REVIEW.md)。内部推荐不作为评估标准。
+This material separately evaluates an immediate interview-free hire and a training-oriented offer that does not require prior role specialization. See the [general development plan](DEVELOPMENT-PLAN.md) and the [recruiter review](RECRUITER-REVIEW.md). Internal referrals are not an evaluation criterion.

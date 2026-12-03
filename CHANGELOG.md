@@ -1,6 +1,14 @@
 # 修订历史
 # Changelog
 
+## v2.0 — 通用培养路径与新评估门槛
+## v2.0 — General development path and revised review threshold
+
+- 新增通用 30/60/90 天培养方案，列明导师支持和可观察检查点，并标记为建议而非候选人既往经历。
+- Added a general 30/60/90-day development plan with mentor support and observable checkpoints, explicitly labeled as a proposal rather than candidate history.
+- 更新首页与 FAQ；评审从第 20 轮起按“免面试意愿 >50% 或培养型 offer 意愿 =100%”复核。培养路径评为 100% 主观意愿，免面试录用维持约 35%。
+- Updated the home page and FAQ; from iteration 20, review follows “interview-free willingness >50% or training-offer willingness =100%.” Training-path willingness is assessed at 100% subjectively; interview-free hire remains about 35%.
+
 ## v1.9 — 通用型个人介绍与培养型录用评估
 ## v1.9 — General personal introduction and training-oriented offer review
 

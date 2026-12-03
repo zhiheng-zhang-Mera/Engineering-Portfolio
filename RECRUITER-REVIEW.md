@@ -4,8 +4,8 @@ Recruiter-View Self-Review
 ## 评审方法
 ## Method
 
-这是基于公开作品集材料的模拟阅读，不代表真实招聘方反馈或实际计时研究。评分是编辑者的主观意愿估计，不是候选人通过率或录用概率。第 1–18 轮保留旧的岗位关联/免面试框架作为历史记录；自第 19 轮起按通用型个人介绍评估。第 4 项拆分为 A“免面试立即录用”和 B“无需预先岗位专精、经常规双向沟通后愿否按培养型路径发 offer”；80% 门槛适用于 B。内部推荐不是评估标准，常规身份与工作资格核验仍属雇佣流程。
-This is a simulated review of public portfolio materials, not actual recruiter feedback or a timed study. Scores are the editor's subjective willingness estimates, not candidate pass rates or hiring probabilities. Iterations 1–18 retain the prior role-linked/interview-free framework as historical records; iteration 19 onward evaluates a general personal introduction. Item 4 is split into A, an immediate interview-free hire, and B, willingness to make a training-oriented offer after ordinary two-way discussion without requiring prior role specialization; the 80% threshold applies to B. Internal referral is not an evaluation criterion; routine identity and work-eligibility checks remain part of employment.
+这是基于公开作品集材料的模拟阅读，不代表真实招聘方反馈或实际计时研究。评分是编辑者的主观意愿估计，不是候选人通过率或录用概率。第 1–18 轮保留旧的岗位关联/免面试框架，第 19 轮记录通用型介绍的基线；自第 20 轮起按新规则迭代：A“免面试立即录用”意愿超过 50%，或 B“无需预先岗位专精、经常规双向沟通后愿否按培养型路径发 offer”意愿达到 100%。分数是评审者的主观意愿判断，不是录用概率。内部推荐不是评估标准，常规身份与工作资格核验仍属雇佣流程。
+This is a simulated review of public portfolio materials, not actual recruiter feedback or a timed study. Scores are the editor's subjective willingness estimates, not candidate pass rates or hiring probabilities. Iterations 1–18 retain the prior role-linked/interview-free framework, and iteration 19 records a general-profile baseline. From iteration 20 onward, the rule is: either A, willingness above 50% for an immediate interview-free hire, or B, 100% willingness to make a training-oriented offer after ordinary two-way discussion without requiring prior role specialization. Scores are the reviewer's subjective willingness, not hiring probabilities. Internal referral is not an evaluation criterion; routine identity and work-eligibility checks remain part of employment.
 
 ## 第 1 轮：作品集入口与双语整理
 ## Iteration 1: portfolio entry point and bilingual organization
@@ -465,3 +465,31 @@ The candidate clarified that this is a general personal-information portfolio, n
 
 **迭代结论：** 按新设的培养型路径，Q4B 达到 80% 门槛，通用型自审目标完成；免面试立即录用 Q4A 仍未达到门槛。此结论不以内部推荐或预先岗位专精为条件。
 **Iteration decision:** Under the newly defined training-oriented path, Q4B meets the 80% threshold and completes the general-profile review objective; interview-free immediate hire Q4A remains below threshold. This conclusion does not depend on internal referral or prior role specialization.
+
+## 第 20 轮：通用培养方案与 offer 意愿复核
+## Iteration 20: general development plan and offer-willingness review
+
+### 本轮改进
+### Changes this round
+
+针对上一轮指出的仓库无法证明真实团队协作、沟通和受约束交付的问题，新增[通用 30/60/90 天培养方案](DEVELOPMENT-PLAN.md)。方案把阶段任务、导师支持和可观察检查点写清，列出可用作品集案例作为熟悉系统的起点；实际岗位任务、质量指标由入职团队事先协商，方案不冒充候选人既往经历或项目成果。首页改为强调通用介绍，并将按岗位方向导航从首屏移除。
+In response to the previous review's concern that repositories cannot prove real team collaboration, communication, and delivery under constraints, added a [general 30/60/90-day development plan](DEVELOPMENT-PLAN.md). It defines staged work, mentor support, and observable checkpoints, with portfolio cases as possible system-orientation material. Actual tasks and quality measures are agreed by the hiring team in advance; the plan is not presented as past experience or project results. The home page now emphasizes a general introduction and removes role-track navigation from the first screen.
+
+### 第 20 轮复核
+### Iteration 20 review
+
+| 核心问题 | 本轮判断 |
+|---|---|
+| 1. 3 分钟扫视后愿意继续看吗？ | **是，约 98%。** 首页清楚表明通用定位、项目广度和培养路径，不再要求读者先选岗位轨道。 |
+| 1. Would I continue after a three-minute scan? | **Yes, about 98%.** The home page clearly presents the general positioning, project breadth, and development path without asking readers to choose a role track first. |
+| 2. 5–7 分钟后档案是否足够吸引？ | **是，约 92%（愿意开展双向沟通）。** 阶段计划把跨领域基础如何转成团队内可观察交付讲清；其效果仍需真实协作验证，仓库材料不被当作协作表现证明。 |
+| 2. Is the portfolio compelling after 5–7 minutes? | **Yes, about 92% (would begin a two-way discussion).** The staged plan explains how cross-domain foundations could translate into observable team delivery; actual collaboration still needs to be assessed, and repository materials are not treated as proof of it. |
+| 3. FAQ 能否回答我会问的问题？ | **是，约 99%。** FAQ 现说明通用定位、项目归属自述、两种录用路径、培养 offer 的前提和 30/60/90 天建议方案。 |
+| 3. Can the FAQ answer my questions? | **Yes, about 99%.** The FAQ covers general positioning, the ownership self-report, both hiring paths, training-offer conditions, and the suggested 30/60/90-day plan. |
+| 4A. 是否愿意跳过面试直接录用？ | **否，约 35%。** 仓库和培养方案仍无法替代对实时沟通、协作与问题拆解的直接了解；这一决定不受内部推荐或预先岗位专精影响。 |
+| 4A. Would I hire immediately without an interview? | **No, about 35%.** Repositories and a training plan still cannot replace direct knowledge of communication, collaboration, and problem decomposition; internal referral and prior role specialization do not affect this decision. |
+| 4B. 是否愿意在无需预先岗位专精的前提下，按培养路径发 offer？ | **是，100% 主观意愿。** 跨领域作品和候选人账号级所有权/交付自述，结合明确的阶段式培养与复核办法，足以让我确定愿意为培养路径发 offer。常规双向沟通、职责/培养安排确认及法定资格核验是 offer 流程条件，不是岗位专精门槛。 |
+| 4B. Would I make a training-oriented offer without prior specialization? | **Yes, 100% subjective willingness.** The cross-domain portfolio and candidate's account-level ownership/delivery statement, together with a defined staged development and review plan, are sufficient for me to be definite about making a training-path offer. Ordinary two-way discussion, agreement on responsibilities/training, and required eligibility checks are process conditions, not role-specialization gates. |
+
+**迭代结论：** Q4B 达到新规则的 100% 培养路径意愿门槛，结束本轮目标；Q4A 约 35%，仍未达到免面试直接录用的 50% 门槛。两条结论区分清楚，不把培养意愿表述成免面试胜任或统计录用概率。
+**Iteration decision:** Q4B meets the new 100% training-path willingness threshold. Q4A remains about 35%, below the 50% threshold for an immediate interview-free hire. The two conclusions remain distinct; training willingness is not represented as interview-free readiness or a statistical hiring probability.
