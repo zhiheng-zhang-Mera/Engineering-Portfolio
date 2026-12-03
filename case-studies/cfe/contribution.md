@@ -7,5 +7,5 @@ The candidate states that projects under the account are generally personally ow
 当前说明的分工边界为：人工负责目标、约束、架构/设计决策、可行选择中的最终取舍和验收；AI agent 只在选定方向内编码、列举可行选择和编写/运行自动化测试。公开 Portfolio 中的源码阅读、测试复跑、结果解释和文档编辑是本轮审阅工作，不计入 CFE 历史实现贡献。
 The stated responsibility split is: humans own goals, constraints, architecture/design decisions, final selection among feasible options, and acceptance; AI agents only code within the selected direction, enumerate feasible options, and write/run automated tests. Source reading, test reruns, result interpretation, and documentation in the public Portfolio are review work from this round, not historical CFE implementation contribution.
 
-缺少 CFE 专属的模块 owner、需求验收记录、人工 review、AI session/授权日志和业务/用户影响指标。因此本页不提供个人百分比，不把提交作者字段、505 项通过或研究覆盖规模当作个人贡献的替代量。
-No CFE-specific module owners, requirement-acceptance records, human reviews, AI session/authorization logs, or business/user impact metrics are available. This page therefore gives no personal percentage and does not use commit author fields, 505 passing tests, or research scale as a proxy for individual contribution.
+缺少 CFE 专属的模块 owner、需求验收记录、逐项人工 review、AI session/授权日志和业务/用户影响指标。因此本页不提供个人百分比，不把提交作者字段、510 项功能分支测试通过或研究覆盖规模当作个人贡献的替代量。
+No CFE-specific module owners, requirement-acceptance records, itemized human reviews, AI session/authorization logs, or business/user impact metrics are available. This page therefore gives no personal percentage and does not use commit author fields, 510 passing feature-branch tests, or research scale as a proxy for individual contribution.

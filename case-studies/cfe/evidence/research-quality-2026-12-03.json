@@ -1,0 +1,47 @@
+{
+  "recorded_on": "2026-12-03",
+  "repository": "zhiheng-zhang-Mera/Celestial-Finance-Engine-CFE",
+  "repository_visibility": "private",
+  "revision": "7a2aece3ac405f71960036ed68a6cf37dbaaf283",
+  "branch": "feature/research-quality-20261203",
+  "base_revision": "79b6f9d22ed14ffeba12d3914c74b57fcb35094a",
+  "remote_branch_verified": true,
+  "merged_to_main": false,
+  "environment": {
+    "os_family": "Windows",
+    "python": "3.14.3",
+    "pytest": "8.3.5",
+    "node": "24.14.0"
+  },
+  "python_tests": {
+    "command": "PYTHONPATH=src python -m pytest -q",
+    "passed": 510,
+    "failed": 0,
+    "skipped": 0,
+    "warnings": 1594,
+    "warning_class": "DeprecationWarning",
+    "warning_detail": "Backtrader uses datetime.datetime.utcnow(); scheduled for deprecation",
+    "duration_seconds": 30.72
+  },
+  "javascript_tests": {
+    "command": "npm --prefix apps/finance-ui test",
+    "passed": 47,
+    "failed": 0,
+    "skipped": 0,
+    "duration_ms": 211.842
+  },
+  "changes": [
+    "Corrected include_delisted universe selection semantics.",
+    "Added circular moving-block bootstrap inference for per-period factor IC.",
+    "Added Benjamini-Hochberg adjusted q-values for available factor tests.",
+    "Added machine-readable source, point-in-time, revision, and membership coverage labels.",
+    "Added explicit financial-vintage and historical-membership bitemporal SQLite APIs with clock validation."
+  ],
+  "important_boundaries": [
+    "The full-universe IC dataset was not rerun; no corrected statistics are claimed for the historical snapshot.",
+    "Current factor Panel does not automatically load the new bitemporal observation tables.",
+    "New records do not certify existing public-source data as point-in-time complete.",
+    "Source repository and raw logs are private; this public record is a redacted summary.",
+    "No new desktop runtime screenshot was captured because the change did not modify the UI."
+  ]
+}

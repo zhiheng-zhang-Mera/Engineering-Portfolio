@@ -5,6 +5,7 @@ sequenceDiagram
   participant DB as 本地 SQLite / Local SQLite
   participant R as Research runner
   participant V as 验证 / Validation
+  participant IC as IC diagnostic job
   U->>UI: 选择已标记来源的数据 / Select data with source labels
   UI->>S: 受限 IPC/stdio 请求 / Bounded IPC/stdio request
   S->>DB: 查询价格、因子、证券和快照 / Query prices, factors, instruments, snapshots
@@ -18,3 +19,14 @@ sequenceDiagram
   V-->>R: 充分度、稳健性和结论原因 / Sufficiency, robustness, and verdict reasons
   R->>DB: 保存试验结论和报告索引 / Save trial verdict and report index
   R-->>UI: JSON/CSV/HTML/Markdown 结果 / Results
+  opt 独立的因子 IC 诊断脚本 / Separate factor-IC diagnostic script
+    U->>IC: 指定样本、持有期和输出路径 / Set sample, horizon, and output path
+    IC->>DB: 读取 bars、旧财务公告行与数据质量状态 / Read bars, legacy announcement rows, and quality status
+    DB-->>IC: 数据版本、来源统计与非认证标签 / Data version, source counts, and non-certified labels
+    IC->>V: 逐期计算 Rank IC 并执行块自助法 / Compute per-period Rank IC and block bootstrap
+    V-->>IC: 区间与双侧 p 值 / Interval and two-sided p-value
+    IC->>V: 对可用因子 p 值执行 BH / Apply BH to available factor p-values
+    V-->>IC: q 值与显著性标签 / q-values and evidence labels
+    IC-->>U: 逐期 IC、哈希、参数和质量摘要 JSON / JSON with IC series, hashes, parameters, and quality summary
+  end
+  note over DB,IC: 双时钟观察表有显式 as-of API；当前 IC Panel 未自动接入这些表。日期精度与数据来源仍不能单独认证 PIT。 / Explicit as-of APIs exist for dual-clock observations; the current IC Panel does not automatically consume these tables. Timestamp fields and source labels alone do not certify PIT.

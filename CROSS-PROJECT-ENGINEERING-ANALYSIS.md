@@ -107,6 +107,9 @@ These differences show the design space covered by the cases, not a candidate le
 [CFE 案例页](case-studies/cfe/README.md)补充了金融数据与本地研究工程证据，但不纳入上方六个重点案例的测试总览或成熟度比较。它的源码仓库为私有，故公开材料只能展示脱敏架构、固定版本结果和本机复跑摘要。
 The [CFE case page](case-studies/cfe/README.md) adds evidence about financial data and local research engineering, but is not included in the six featured cases' test overview or maturity comparison above. Its source repository is private, so the public material is limited to redacted architecture, pinned-revision results, and local rerun summaries.
 
+最新 CFE 功能分支增加逐期因子 IC 与块自助法/BH 统计、数据质量清单，以及财务/历史成分股双时钟查询契约；本机测试摘要为 510 Python/47 JavaScript 通过。分支尚未合入主线；全量 IC 未重算，历史快照仍未校正，接口中的显式时点数据也还未接入因子 Panel。
+The latest CFE feature branch adds per-period factor IC with block-bootstrap/BH statistics, a data-quality manifest, and dual-clock query contracts for financial vintages and historical membership; local test summaries show 510 Python and 47 JavaScript passes. The branch has not been merged into main; full-universe IC was not recomputed, the historical snapshot remains uncorrected, and explicit timestamped records are not yet wired into the factor Panel.
+
 关联主题是“研究结果如何带着证据边界交付”：CFE 的试验登记、数据/代码摘要、时间切分与结论门控，和 [CRI](case-studies/cri/README.md) 的隐私/Provider 资格筛选、研究产物审计，以及 [Drug Simulator](case-studies/drug-simulator/README.md) 的来源适用性/不确定性表达，可以并排讨论数据来源、失败状态与结果可追溯性。它们采用不同领域模型；没有已验证的代码复用、共享数据或统一审计链。
 The connecting theme is “delivering research results with their evidence boundaries”: CFE's trial registration, data/code digests, temporal splits, and verdict gates; [CRI](case-studies/cri/README.md)'s privacy/provider-eligibility screening and artifact audit; and [Drug Simulator](case-studies/drug-simulator/README.md)'s source-applicability and uncertainty handling can be compared around data provenance, failure states, and result traceability. They use different domain models; no verified code reuse, shared data, or unified audit chain is claimed.
 

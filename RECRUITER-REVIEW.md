@@ -546,3 +546,31 @@ This round adds a pinned CFE case: 505 local Python tests and 47 JavaScript test
 
 **迭代结论：** 通用型免面试主观意愿从 52% 小幅调整至 54%，培养路径意愿维持 100%。增加来自可复跑工程证据而非研究收益；由于 CFE 私有，公开摘要不能视为第三方复核。内部推荐不计入评估标准。
 **Iteration decision:** General interview-free subjective willingness moves modestly from 52% to 54%; training-path willingness remains 100%. The increase comes from repeatable engineering evidence, not research returns. Because CFE is private, the public summary is not third-party verification. Internal referral is not part of the evaluation.
+
+## 第 23 轮：研究统计校正与时点数据契约
+## Iteration 23: research-statistics correction and temporal data contracts
+
+### 本轮改进
+### Changes this round
+
+CFE 功能分支新增因子逐期 IC、移动块自助法区间/p 值、BH q 值、数据质量标签、财务双时钟版本与历史成分股 as-of 接口；修正历史全市场查询对退市证券的排除语义。分支在本机复跑 Python 510 项、JavaScript 47 项通过。公开案例增加了对应架构/流程、版本、机器可读测试记录及统计限制。此分支已推送但尚未合入 `main`，CFE 源码仍私有；全 A IC 数据未重跑，新时点表也尚未接入 IC Panel，因此本轮不把新增代码测试说成真实金融数据校正结果。
+CFE's feature branch adds per-period factor IC, moving-block-bootstrap intervals/p-values, BH q-values, data-quality labels, bitemporal financial vintages, and historical-membership as-of APIs; it also fixes historical-universe filtering of delisted securities. Local reruns on the branch passed 510 Python and 47 JavaScript tests. The public case now includes the corresponding architecture/flow, revision, machine-readable test record, and statistical limits. The branch is pushed but not merged into `main`, CFE source remains private, the full-universe IC dataset was not rerun, and the new temporal tables are not yet wired into the IC Panel; this round therefore does not present code tests as corrected results on real financial data.
+
+### 第 23 轮复核
+### Iteration 23 review
+
+| 核心问题 | 本轮判断 |
+|---|---|
+| 1. 3 分钟扫视后愿意继续看吗？ | **是，约 98%。** 新增的质量标签和统计边界让读者较快区分“实现已测”与“历史数据已校正”。 |
+| 1. Would I continue after a three-minute scan? | **Yes, about 98%.** The new quality labels and statistical boundaries help readers distinguish “implementation tested” from “historical data corrected.” |
+| 2. 5–7 分钟后档案是否足够吸引？ | **是，约 96%（愿意继续沟通）。** 时间序列推断、BH 校正和双时钟契约提供了更具体的数据工程讨论素材；私有仓库、未合入主线和未重跑真实全量数据明显限制了外部核验力度。 |
+| 2. Is the portfolio compelling after 5–7 minutes? | **Yes, about 96% (would continue the discussion).** Time-series inference, BH correction, and dual-clock contracts provide more concrete data-engineering discussion material; the private source, unmerged branch, and lack of a fresh full-data rerun materially limit external verification. |
+| 3. FAQ 能否回答我会问的问题？ | **约 99%。** 新页面说明统计方法、数据时点 API、旧数据口径、测试版本和未验证边界；个人历史经验、独立归属和结果影响仍需候选人材料及授权审阅。 |
+| 3. Can the FAQ answer my questions? | **About 99%.** New pages explain statistical methods, temporal-data APIs, legacy-data basis, tested revision, and unverified boundaries; personal work history, independent attribution, and impact still require candidate-provided material and authorized review. |
+| 4A. 是否愿意跳过面试直接发 offer？ | **是，约 55% 的主观意愿。** 相比上一轮上调 1 个百分点，仅因为工程实现和证据表达更具体；真实数据结果没有更新，代码仍不能由普通读者访问，分支也未进入主线。该评分不是录用概率，身份/资格、协作和岗位职责仍需常规核验。 |
+| 4A. Would I make an offer without an interview? | **Yes, about 55% subjective willingness.** This is a one-point increase based only on more concrete engineering implementation and evidence presentation; real-data results are unchanged, ordinary readers cannot inspect the code, and the branch is not in main. This is not a hiring probability; identity/eligibility, collaboration, and role responsibilities still need routine checks. |
+| 4B. 是否愿意在无需预先岗位专精的前提下按培养路径发 offer？ | **是，100% 主观意愿，保持不变。** 数据与研究系统工程素材有所增强；在常规双向沟通确认职责、指导资源和资格后，我仍愿意按培养路径考虑 offer。 |
+| 4B. Would I make a training-oriented offer without prior specialization? | **Yes, 100% subjective willingness, unchanged.** Data and research-systems material is stronger; after ordinary two-way discussion of responsibilities, mentorship, and eligibility, I remain willing to consider a training-oriented offer. |
+
+**迭代结论：** 通用型免面试主观意愿从 54% 调整至 55%；培养路径 offer 意愿维持 100%。新增方向是更可信的研究实现能力，而不是盈利或岗位胜任证明。内部推荐不是评估标准。
+**Iteration decision:** General interview-free subjective willingness moves from 54% to 55%; training-path offer willingness remains 100%. The new evidence supports stronger research implementation, not profitability or proven role performance. Internal referrals are not an evaluation criterion.

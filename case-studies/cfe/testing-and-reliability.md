@@ -1,6 +1,23 @@
 # 测试与可靠性记录
 # Testing and Reliability Record
 
+## 研究证据增强分支复跑
+## Research-evidence enhancement branch rerun
+
+- 固定提交：`7a2aece3ac405f71960036ed68a6cf37dbaaf283`，分支 `feature/research-quality-20261203`；基于远端主线 `79b6f9d22ed14ffeba12d3914c74b57fcb35094a`。分支已推送到私有 CFE 仓库，但尚未合入 `main`。
+- Pinned commit: `7a2aece3ac405f71960036ed68a6cf37dbaaf283`, branch `feature/research-quality-20261203`, based on remote main `79b6f9d22ed14ffeba12d3914c74b57fcb35094a`. The branch is pushed to the private CFE repository but has not been merged into `main`.
+- 环境：Windows；Python 3.14.3、pytest 8.3.5；Node.js 24.14.0。Python 命令：`$env:PYTHONPATH='src'; .\.venv\Scripts\python.exe -m pytest -q`；结果 **510 passed，0 failed，0 skipped，1,594 warnings，30.72s**。
+- Environment: Windows; Python 3.14.3, pytest 8.3.5, and Node.js 24.14.0. Python command: `$env:PYTHONPATH='src'; .\.venv\Scripts\python.exe -m pytest -q`; result: **510 passed, 0 failed, 0 skipped, 1,594 warnings, 30.72s**.
+- JavaScript 命令：`npm --prefix apps/finance-ui test`；结果 **47 passed，0 failed，0 skipped，211.842ms**。Python 的 1,594 条警告仍来自 Backtrader 对 `datetime.datetime.utcnow()` 的弃用调用。
+- JavaScript command: `npm --prefix apps/finance-ui test`; result: **47 passed, 0 failed, 0 skipped, 211.842ms**. The 1,594 Python warnings remain deprecations from Backtrader's use of `datetime.datetime.utcnow()`.
+- 研究 IC 的全量数据库脚本没有重跑；旧全 A 数值没有新增区间、p 值或 q 值。新增统计算法和时点 API 的测试使用本地合成样例/SQLite fixture。
+- The full-database IC script was not rerun; the old full-universe values have no newly computed intervals, p-values, or q-values. Tests for the new statistical methods and temporal APIs use local synthetic samples and SQLite fixtures.
+- 本轮是研究层代码和数据契约改动，没有重新运行桌面 UI，因此不新增功能截图。既有截图仍是此前主线界面的运行记录。
+- This round changes research code and data contracts, not the desktop UI; no new feature screenshot was captured. The existing screenshot remains a runtime record from the earlier main-branch interface.
+
+机器可读摘要：[research-quality-2026-12-03.json](evidence/research-quality-2026-12-03.json)。
+Machine-readable summary: [research-quality-2026-12-03.json](evidence/research-quality-2026-12-03.json).
+
 ## 本轮复跑
 ## Current rerun
 

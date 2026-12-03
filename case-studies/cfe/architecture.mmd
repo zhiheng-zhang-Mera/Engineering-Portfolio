@@ -4,9 +4,21 @@ flowchart LR
   SVC --> RSRCH[研究作业 / research jobs]
   DB[(SQLite 本地研究与账本 / local research and ledger)] --> RSRCH
   INPUT[公开价格、导入数据、用户声明数据 / public prices, imports, user-declared data] --> DB
+  LEGACY[(旧财务表：仅公告日 / legacy financials: announcement date only)] --> DB
+  PITFIN[(显式财务版本：公告、供应商可见、已知时点 / explicit financial vintages: publication, vendor, knowledge clocks)] --> PIT
+  PITMEM[(历史成分观察：有效/已知时点 / membership observations: effective/known clocks)] --> PIT
+  PIT[双时钟 as-of 查询 API / dual-clock as-of API]
+  PIT -. 当前 IC Panel 尚未自动读取 / not auto-loaded into current IC Panel .-> PANEL
   RSRCH --> PANEL[Panel：时序/截面 / time-series and cross-section]
   PANEL --> BT[策略、成本、组合回测 / strategy, costs, portfolio backtest]
   BT --> VALID[试验登记、purged splits、holdout、PBO/DSR]
   VALID --> VERDICT[SUPPORTED / NOT_SUPPORTED / INSUFFICIENT_TRIALS]
   VERDICT --> EXPORT[JSON / CSV / HTML / Markdown]
+  PANEL --> IC[逐期 Rank IC / per-period Rank IC]
+  IC --> BB[循环移动块自助法 / circular moving-block bootstrap]
+  BB --> BH[因子族 BH q 值 / factor-family BH q values]
+  DB --> QUALITY[PIT/修订/成分覆盖标签 / PIT, revision, membership coverage labels]
+  BB --> ICR[IC 诊断 JSON / IC diagnostic JSON]
+  BH --> ICR
+  QUALITY --> ICR
   EXPORT --> UI

@@ -24,6 +24,15 @@ This table transcribes a historical record; the statistics were not freshly down
 ## 必须同时披露的限制
 ## Limitations that must accompany the results
 
+## 研究证据质量增强分支
+## Research-evidence quality enhancement branch
+
+提交 `7a2aece3ac405f71960036ed68a6cf37dbaaf283` 增加了逐期 IC 保留、循环移动块自助法区间与双侧 p 值、同次运行可用因子的 BH q 值，以及机器可读的数据质量标签。数据层新增显式财务版本和历史成分股的双时钟导入/as-of 查询；旧公告日表没有被改写或自动升级。此提交仍在功能分支，统计实现与时点接口由本机合成样例/SQLite fixture 测试。
+Commit `7a2aece3ac405f71960036ed68a6cf37dbaaf283` adds per-period IC retention, circular moving-block bootstrap intervals and two-sided p-values, BH q-values for available factors in a run, and machine-readable data-quality labels. The data layer adds explicit financial-vintage and historical-membership dual-clock ingestion/as-of queries; the legacy announcement-date table is neither rewritten nor promoted automatically. The commit remains on a feature branch, and the statistical implementation and temporal APIs were tested with local synthetic samples/SQLite fixtures.
+
+以上方法**尚未应用到本页固定全 A 数值**：原快照没有新算出的区间、p/q 值或质量清单；全 A 脚本没有在本轮重跑。当前因子 Panel 仍读取旧财务数据，不会自动消费双时钟观察表；其 PIT 状态继续为未认证。功能分支测试摘要见[机器可读运行记录](evidence/research-quality-2026-12-03.json)。
+These methods have **not been applied to the pinned full-universe values on this page**: the original snapshot has no newly computed intervals, p/q-values, or quality manifest, and the full-universe script was not rerun this round. The current factor Panel still reads legacy financial data and does not automatically consume the dual-clock observation tables; its PIT status remains uncertified. See the [machine-readable branch run record](evidence/research-quality-2026-12-03.json).
+
 - 原数据记录注明非 point-in-time（PIT），行业分类为静态，复权因子与价格来自同一数据源；因此无法排除时点偏差、行业变化和来源相关偏差。
 - The source record states that data are not point-in-time (PIT), industry classification is static, and adjustment factors and prices come from the same source; timing, industry-change, and source-correlated bias therefore remain possible.
 - 该因子快照未做 PBO、Deflated Sharpe Ratio（DSR）或 Benjamini–Hochberg 多重检验校正；表内 t-stat 不可单独视作校正后显著性。

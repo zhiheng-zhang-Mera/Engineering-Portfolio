@@ -38,8 +38,8 @@ See the [Celestial Series Overview](case-studies/celestial/series-overview.md) f
 以上是各案例固定提交的既有记录，不代表当前主分支的最新状态；完整命令、环境、日期和边界见案例验证页。结果不佳或未完成的检查同样保留。
 These are existing records at each case's pinned revision, not claims about the latest default branch. See each verification page for commands, environment, date, and limits. Unfavorable and incomplete checks are retained as well.
 
-补充阅读：[Celestial Finance Engine（CFE）](case-studies/cfe/README.md)——本地金融数据与研究工作流。其原始仓库为私有，公开页提供脱敏架构、研究证据和本机测试复跑摘要；它不计入上述六个重点案例。
-Supplementary reading: [Celestial Finance Engine (CFE)](case-studies/cfe/README.md), a local financial-data and research workflow. Its source repository is private; the public page provides a redacted architecture, research evidence, and local test rerun summary. It is separate from the six featured cases above.
+补充阅读：[Celestial Finance Engine（CFE）](case-studies/cfe/README.md)——本地金融数据与研究工作流。其原始仓库为私有，公开页提供脱敏架构、研究证据和本机测试复跑摘要；最新增强分支 510 项 Python 与 47 项 JavaScript 测试通过，但尚未合入主线，历史全 A 结果也未重算。它不计入上述六个重点案例。
+Supplementary reading: [Celestial Finance Engine (CFE)](case-studies/cfe/README.md), a local financial-data and research workflow. Its source repository is private; the public page provides a redacted architecture, research evidence, and local test rerun summaries. The latest enhancement branch passed 510 Python and 47 JavaScript tests but has not been merged into main, and historical full-universe results have not been recomputed. It is separate from the six featured cases above.
 
 ## 个人简介与审阅入口
 ## Profile and review links

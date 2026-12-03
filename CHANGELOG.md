@@ -1,6 +1,16 @@
 # 修订历史
 # Changelog
 
+## v2.3 — CFE 研究证据质量增强
+## v2.3 — CFE research-evidence quality enhancement
+
+- 更新 CFE 脱敏案例的架构图、研究流程图和说明，区分既有策略 verdict 流程与独立因子 IC 诊断；明确新时点 API 尚未接入 IC Panel。
+- Updated the redacted CFE case architecture, research-flow diagrams, and notes to distinguish the strategy-verdict path from the separate factor-IC diagnostic; clarified that the new temporal APIs are not yet wired into the IC Panel.
+- 记录功能分支 `7a2aece3ac405f71960036ed68a6cf37dbaaf283` 的 510 项 Python/47 项 JavaScript 测试、质量边界及未重跑全 A 数据事实。
+- Recorded 510 Python and 47 JavaScript test passes at feature-branch revision `7a2aece3ac405f71960036ed68a6cf37dbaaf283`, along with quality limits and the fact that full-universe data were not rerun.
+- 保持 Portfolio 通用定位；新增内容描述数据与研究工程，不表达岗位特化意向。全局模拟免面试意愿只作主观评分，并将私有仓库与未独立复核纳入限制。
+- Kept the Portfolio general-purpose; new material describes data and research engineering without signaling a role specialization. The global simulated interview-free willingness remains a subjective score and retains private-source/independent-review limits.
+
 ## v2.2 — CFE 研究工作流与跨项目证据
 ## v2.2 — CFE research workflow and cross-project evidence
 
@@ -10,8 +20,8 @@
 - Added a comparison of research-evidence themes across CFE, CRI, and Drug Simulator, explicitly stating that no shared data flow, code reuse, or unified audit chain has been verified.
 - 保持作品集通用定位；本轮没有将金融软件材料包装为任何岗位专精或求职意向。
 - Kept the portfolio general-purpose; this round does not frame the financial-software material as a role specialization or job-seeking intent.
-- 综合新增证据，将免面试意愿的主观模拟从 52% 小幅调整为 54%；培养路径意愿保持 100%，并说明 CFE 私有仓库降低独立复核强度。
-- Based on the added evidence, modestly adjusted simulated interview-free willingness from 52% to 54%; training-path willingness remains 100%, and CFE's private source is stated to reduce independent review strength.
+- 综合新增证据，将通用免面试意愿的主观模拟从 54% 微调至 55%；培养路径意愿保持 100%。CFE 私有仓库、未合主线和没有全 A 重跑限制了本轮增幅。
+- Based on the added evidence, edged general simulated interview-free willingness from 54% to 55%; training-path willingness remains 100%. CFE's private source, unmerged branch, and lack of a full-universe rerun limit the increase.
 
 ## v2.1 — Throne 当前源码全量复跑证据
 ## v2.1 — Throne current-source full-suite rerun evidence
