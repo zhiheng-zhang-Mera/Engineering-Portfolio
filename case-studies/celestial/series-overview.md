@@ -45,6 +45,8 @@ Evidence establishes install discovery, actual separate-process launch, and a lo
   **Loopback does not imply a shared permission model:** CRI places loopback callers in the local trust domain with all device permissions. Paired remote clients need bearer tokens, with additional checks when a route declares `RequiredPermission`. Throne's Android Console reaches its loopback service through `adb reverse`, which does not establish LAN capability. The same “local-first” label still requires reviewing each caller trust model separately.
 - **失败可见、结论有限：** Throne 留有两项全量测试失败，CRI 健康为 degraded，Drug Simulator 明示不具临床效度。阅读者应将这些负面结果视为成熟度判断的一部分。
   **Visible failures and bounded claims:** Throne retains two full-suite failures, CRI health is degraded, and Drug Simulator explicitly lacks clinical validity. These negative results are part of the maturity assessment.
+- **模型输出与证据采样边界：** Drug Simulator 的合成暴露核用有限几何级数处理 `kτ ≤ t` 的给药事件；2048 点上限触发的抽样可能漏掉给药时刻，不能当峰值分析。该限制只属于 Drug Simulator 的计算/展示路径，不是 CRI 或 Throne 的共享数据契约。
+  **Model-output and evidence-sampling boundaries:** The Drug Simulator's synthetic exposure kernel uses a finite geometric sum over dose events with `kτ ≤ t`; sampling above the 2048-point cap may omit dose times and is not peak analysis. This limitation belongs to the Drug Simulator's calculation/display path, not a shared data contract with CRI or Throne.
 
 ## 贡献与系列归属
 ## Contribution and series attribution

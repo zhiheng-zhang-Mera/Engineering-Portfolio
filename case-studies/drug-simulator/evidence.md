@@ -23,6 +23,18 @@
 - `tests/web_anatomy.test.mjs` 未运行，不能宣称 WebView Node 测试通过。
 - `tests/web_anatomy.test.mjs` was not run; the WebView Node tests are not claimed to have passed.
 
+## 数值核源码核验
+## Numerical-kernel source review
+
+- 固定提交中的 `src/exposure.py` 采用有限几何级数闭式计算；`Regimen` 对有限正值、次数 `1..1000`、数值溢出和总时间轴溢出做软件校验。
+- At the pinned revision, `src/exposure.py` uses a closed-form finite geometric sum. `Regimen` checks finite positive values, count `1..1000`, numeric overflow, and total time-axis overflow.
+- `tests/test_exposure.py` 覆盖半衰期点、给药边界前后、有限疗程衰减以及若干无效输入。它验证实现向量，不验证临床模型。
+- `tests/test_exposure.py` covers a half-life point, both sides of a dose boundary, finite-course decay, and several invalid inputs. It verifies implementation vectors, not a clinical model.
+- `src/simulation.py` 对一次方案最多 32 项、总显示采样点最多 2048、以及仿真时间范围不超过 8760 小时设置软件边界；超过采样上限会降采样，可能漏掉边界点。
+- `src/simulation.py` bounds a scenario to 32 items, displayed samples to 2048, and the simulation horizon to 8760 hours. Exceeding the sample cap triggers downsampling that may omit boundary points.
+- 上述为固定源码静态复核；本轮未重新执行项目测试，也未做科学验证或运行时复测。
+- This is static review of the pinned source; project tests were not rerun this iteration, and no scientific validation or runtime retest was performed.
+
 ## 证据边界
 ## Evidence boundaries
 

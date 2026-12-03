@@ -15,6 +15,10 @@
 | Is WebView required for anatomical browsing? | WebView is optional; the Tk core can still start. | Reduces required dependencies; rendering may vary across environments. |
 | 如何处理潜在冲突资料？ | 不将冲突默认为确定预测；通过来源/适用性结构暴露限制 | 防止静默合并造成虚假确定性；本地资料冲突仍需人工审查。 |
 | How are potentially conflicting references handled? | Do not silently turn conflicts into a definite prediction; expose limits through source/applicability structure. | Avoids false certainty from silent merging; local reference conflicts still need human review. |
+| 离散给药事件如何计算？ | 对 `kτ ≤ t` 的有限给药事件使用闭式几何级数，给药时刻计入新剂量 | 避免逐事件累加；边界语义有测试向量，但公式仅是合成 IV 演示模型。 |
+| How are discrete dose events calculated? | Use a closed-form finite geometric sum over events with `kτ ≤ t`, including the new dose at the event time. | Avoids per-event accumulation; boundary vectors are tested, but the formula remains a synthetic IV demonstration model. |
+| 采样图如何处理超大时间网格？ | 超过 2048 个唯一时间点时按索引等距降采样 | 限制展示数据规模；可能丢失给药边界点，图表不用于峰值检测。 |
+| How are very large display grids handled? | Downsample by evenly spaced indices when there are more than 2048 unique time points. | Bounds display-data size; dose boundaries may be lost, so charts are not for peak detection. |
 
 以上根据审阅提交 `a2d2be8151cc962228bb6e3d86ad1bcabe511e76` 的源码整理，不构成药理学设计认可。
 These decisions are summarized from source at reviewed revision `a2d2be8151cc962228bb6e3d86ad1bcabe511e76`; they are not an endorsement of the pharmacological design.

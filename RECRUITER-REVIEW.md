@@ -333,3 +333,29 @@ Checked the public GitHub profile `@zhiheng-zhang-Mera` and confirmed it matches
 
 **迭代结论：继续。** 第 4 项中的免面试录用意愿为 8%，远低于 80%。下一轮需要候选人确认的职位与经历、任务级个人归属、可核验影响指标、身份/资格与独立推荐材料；不再从公开 GitHub 活动推导这些事实。
 **Iteration decision: continue.** Interview-free hire intent is 8%, well below 80%. The next round needs candidate-confirmed role and experience, task-level personal attribution, auditable impact metrics, identity/eligibility, and independent references; these facts will not be inferred from public GitHub activity.
+
+## 第 15 轮：Drug Simulator 暴露核公式与显示采样边界
+## Iteration 15: Drug Simulator exposure formula and display-sampling limits
+
+### 本轮改进
+### Changes this round
+
+按公开固定提交 `a2d2be8151cc962228bb6e3d86ad1bcabe511e76` 复核 `src/exposure.py`、`src/simulation.py` 与 `tests/test_exposure.py`。文档明确暴露值是合成一室 IV bolus 有限几何级数，给药时刻包含新一剂，列出测试向量与 1–1000 次、32 项、8760 小时及 2048 点软件界限。特别披露超过采样上限按索引抽样可能丢失给药边界，曲线不能做峰值检测。FAQ、关键设计、证据登记和 Celestial 系列导览均已同步。此次为固定源码静态审阅，没有重新运行测试、桌面应用或临床验证。
+Reviewed `src/exposure.py`, `src/simulation.py`, and `tests/test_exposure.py` at public pinned revision `a2d2be8151cc962228bb6e3d86ad1bcabe511e76`. The docs identify the output as a synthetic one-compartment IV-bolus finite geometric sum, state that the dose event includes the new dose, and list test vectors plus software limits of 1–1000 doses, 32 items, 8760 hours, and 2048 samples. They explicitly disclose that index-based downsampling above the sample cap may lose dose boundaries and that the chart is not for peak detection. FAQ, design decisions, evidence register, and the Celestial overview were updated. This was static source review; tests, the desktop app, and clinical validation were not rerun.
+
+### 第 15 轮 HR 复核
+### Iteration 15 recruiter re-review
+
+| 核心问题 | 复核结果 |
+|---|---|
+| 1. 3 分钟扫视后愿意继续看吗？ | **是，约 97%。** 关键科学软件案例现在能快速看到模型是什么、边界在哪里及何处不能推断。 |
+| 1. Would I continue after a three-minute scan? | **Yes, about 97%.** The key scientific-software case now makes the model, its limits, and prohibited inferences easier to scan. |
+| 2. 5–7 分钟后档案是否足够吸引？ | **是，约 93%（愿意进一步技术沟通）。** 固定源码、公式测试向量和采样限制能支持更具体的审阅；项目测试本轮未重跑，科学效度仍未建立。 |
+| 2. Is the portfolio compelling after 5–7 minutes? | **Yes, about 93% (would pursue technical discussion).** Pinned source, formula vectors, and sampling limits support a more concrete review; tests were not rerun this round and scientific validity remains unestablished. |
+| 3. FAQ 能否回答我想问的问题？ | **工程证据与模型边界约 99% 可答。** 新增答复解释公式性质、给药时点及采样限制；候选人经历、岗位、归属与量化影响仍需本人/第三方材料。 |
+| 3. Can the FAQ answer my questions? | **About 99% of engineering-evidence and model-boundary questions are answerable.** A new answer explains the formula, dose-event timing, and sampling limits; personal history, role, attribution, and measured impact still require candidate/third-party evidence. |
+| 4. 是否愿意跳过面试直接录用？ | **否，约 8%。** 技术细节更可核验，但这是项目级源码解释，不证明候选人独立完成了相关工作；仍缺经审计个人交付、业务影响、职位匹配、资格/身份确认、推荐及独立审阅。 |
+| 4. Would I hire without an interview? | **No, about 8%.** More verifiable technical detail still describes project source, not proof that the candidate independently delivered the work. Audited personal deliverables, business impact, role fit, eligibility/identity, references, and independent review remain missing. |
+
+**迭代结论：继续。** 第 4 项仍远低于 80%。下一轮若没有新的候选人级外部证据，应优先处理固定案例尚未完成的独立技术复核或另一项明确的源码/运行证据缺口；不能靠继续扩写同一类说明提高录用分数。
+**Iteration decision: continue.** Item 4 remains far below 80%. Without new candidate-level external evidence, the next round should prioritize an outstanding independent technical review or a distinct source/runtime evidence gap in another pinned case; expanding the same type of explanation cannot raise the hire score.

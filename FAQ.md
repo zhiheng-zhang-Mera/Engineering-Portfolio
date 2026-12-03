@@ -46,6 +46,12 @@ The home page surfaces the most visible failures, skips, and degraded states. Th
 请查看[跨项目工程分析](CROSS-PROJECT-ENGINEERING-ANALYSIS.md)：它按系统边界、固定验证、未闭环风险、仓库可见性和个人归属并列比较。不同语言、测试套件和运行环境的计数不能相加或作为统一质量排名；通过测试也不等于端到端可用、科学有效或由候选人独立完成。
 See the [cross-project engineering analysis](CROSS-PROJECT-ENGINEERING-ANALYSIS.md), which compares system boundaries, pinned verification, open risks, repository visibility, and attribution. Counts from different languages, test suites, and runtime environments cannot be summed or treated as a common quality ranking. Passing tests also do not establish end-to-end usability, scientific validity, or independent candidate ownership.
 
+## Drug Simulator 的暴露曲线代表真实药代预测吗？
+## Does the Drug Simulator exposure curve represent a real pharmacokinetic prediction?
+
+不代表。固定版本使用合成一室静脉推注公式，给药时刻按给药后语义计入新一剂；它与真实药物证据和交互效应预测分开。超过 2048 个显示采样点时会降采样，可能丢失给药边界，因此图表也不用于峰值检测。详见[数值核技术问答](case-studies/drug-simulator/technical-qa.md)。
+No. The pinned version uses a synthetic one-compartment IV-bolus formula and includes a new dose at the dose event under post-dose semantics; it is separate from real-drug evidence and interaction-effect prediction. More than 2048 display points trigger downsampling that may lose dose boundaries, so the chart is not for peak detection. See the [numerical-kernel technical Q&A](case-studies/drug-simulator/technical-qa.md).
+
 ## Throne、CRI 与 Drug Simulator 是一个集成系统吗？
 ## Are Throne, CRI, and Drug Simulator one integrated system?
 

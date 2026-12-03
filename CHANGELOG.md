@@ -1,6 +1,16 @@
 # 修订历史
 # Changelog
 
+## v1.5 — Drug Simulator 数值核与采样边界核验
+## v1.5 — Drug Simulator kernel and sampling-boundary review
+
+- 对固定公开提交 `a2d2be8151cc962228bb6e3d86ad1bcabe511e76` 静态审阅 `exposure.py`、`simulation.py` 与暴露单测；补充合成有限几何级数公式、给药后边界测试向量、输入/时间/采样上限和降采样可能遗漏给药边界的说明。
+- Performed static review of `exposure.py`, `simulation.py`, and exposure unit tests at public revision `a2d2be8151cc962228bb6e3d86ad1bcabe511e76`; documented the synthetic finite-geometric-series formula, post-dose boundary vectors, input/time/sample limits, and possible loss of dose boundaries during downsampling.
+- 以上仅为源码和既有测试记录核对；本轮未重跑项目测试、未执行运行复测或药理/临床验证。
+- This was a source and existing-test-record review only; project tests, runtime retesting, and pharmacological/clinical validation were not performed this iteration.
+- 第十五轮招聘方自审：技术追问更具体，免面试录用意愿仍为约 8%，低于 80% 继续迭代门槛。
+- Iteration 15 recruiter self-review: technical follow-up is more concrete, while interview-free hire intent remains about 8%, below the 80% continuation threshold.
+
 ## v0.1 — 基础版
 ## v0.1 — Foundation
 

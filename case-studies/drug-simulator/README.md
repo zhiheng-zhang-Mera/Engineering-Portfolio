@@ -19,6 +19,8 @@ This is an offline research tool that brings local drug references, anatomical-r
 - `src/app.py` composes the desktop workspace; `src/regimen_ui.py` provides regimen editing.
 - `src/exposure.py` 提供不可变 `Regimen` 和合成 IV bolus 数值核；`src/simulation.py` 校验参数、路线、数量与采样网格并检查配对证据。
 - `src/exposure.py` provides an immutable `Regimen` and a synthetic IV-bolus numerical kernel; `src/simulation.py` validates parameters, routes, item counts, and sampling grids and checks paired evidence.
+- 数值核在给药时刻计入新剂量；显示采样上限为 2048 点，超限降采样可能漏掉给药边界，不用于峰值检测。详见[技术问答](technical-qa.md)。
+- The numerical kernel includes the new dose at a dose event. Display sampling is capped at 2048 points; downsampling may omit dose boundaries and is not for peak detection. See [technical Q&A](technical-qa.md).
 - `src/report_model.py` 将本地来源、schema、适用性、证据等级、不确定性和复核状态写入 JSON 报告。
 - `src/report_model.py` writes local sources, schema, applicability, evidence grade, uncertainty, and review status into JSON reports.
 - 解剖资料和 `src/web_anatomy.py` 提供区域浏览；PySide6/WebView 是可选渲染依赖，核心 Tk 桌面可独立启动。
