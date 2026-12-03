@@ -6,6 +6,7 @@ sequenceDiagram
   participant R as Research runner
   participant V as 验证 / Validation
   participant IC as IC diagnostic job
+  participant RS as Optional Rust worker
   U->>UI: 选择已标记来源的数据 / Select data with source labels
   UI->>S: 受限 IPC/stdio 请求 / Bounded IPC/stdio request
   S->>DB: 查询价格、因子、证券和快照 / Query prices, factors, instruments, snapshots
@@ -23,6 +24,10 @@ sequenceDiagram
     U->>IC: 指定样本、持有期和输出路径 / Set sample, horizon, and output path
     IC->>DB: 读取 bars、旧财务公告行与数据质量状态 / Read bars, legacy announcement rows, and quality status
     DB-->>IC: 数据版本、来源统计与非认证标签 / Data version, source counts, and non-certified labels
+    opt 显式选择 Rust 后端；一次批量子进程调用 / Explicit Rust backend; one batched process call
+      IC->>RS: JSON/stdio：已对齐的多日期、多周期截面 / JSON/stdio: aligned cross-sections for dates and horizons
+      RS-->>IC: Rank IC 列表、协议和 worker 版本 / Rank IC results, protocol, and worker version
+    end
     IC->>V: 逐期计算 Rank IC 并执行块自助法 / Compute per-period Rank IC and block bootstrap
     V-->>IC: 区间与双侧 p 值 / Interval and two-sided p-value
     IC->>V: 对可用因子 p 值执行 BH / Apply BH to available factor p-values

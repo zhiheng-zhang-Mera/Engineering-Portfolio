@@ -4,8 +4,8 @@
 **领域：** 本地金融数据、账本与研究工作流。
 **Focus:** Local financial data, ledger, and research workflows.
 
-**源码访问：** GitHub 将 [CFE 仓库](https://github.com/zhiheng-zhang-Mera/Celestial-Finance-Engine-CFE)标记为私有（2026-12-03 核验）。本页是固定版本的脱敏源码审阅摘要，外部读者无法从公开 Portfolio 独立检查原始源码、私有运行日志或输入数据。既有主线审阅基线为 `6718ac45c202b9e5d4aa918f2563085a1c435cfb`；本轮增强位于已推送但尚未合入 `main` 的 `feature/research-quality-20261203`，提交 `7a2aece3ac405f71960036ed68a6cf37dbaaf283`。
-**Source access:** GitHub marks the [CFE repository](https://github.com/zhiheng-zhang-Mera/Celestial-Finance-Engine-CFE) private (checked 2026-12-03). This page is a redacted source-review summary at pinned revisions; public Portfolio readers cannot independently inspect the source, private run logs, or input data. The prior main-branch review baseline is `6718ac45c202b9e5d4aa918f2563085a1c435cfb`; this round's enhancement is on the pushed but not-yet-merged branch `feature/research-quality-20261203`, commit `7a2aece3ac405f71960036ed68a6cf37dbaaf283`.
+**源码访问：** GitHub 将 [CFE 仓库](https://github.com/zhiheng-zhang-Mera/Celestial-Finance-Engine-CFE)标记为私有（2026-12-03 核验）。本页是固定版本的脱敏源码审阅摘要，外部读者无法从公开 Portfolio 独立检查原始源码、私有运行日志或输入数据。既有主线审阅基线为 `6718ac45c202b9e5d4aa918f2563085a1c435cfb`；研究质量分支为 `feature/research-quality-20261203`（`7a2aece3ac405f71960036ed68a6cf37dbaaf283`），本轮代码位于已推送但尚未合入 `main` 的 `rebuild` 分支（`f391f3af86bc4abc65f29da307ca3afde43fedb1`）。
+**Source access:** GitHub marks the [CFE repository](https://github.com/zhiheng-zhang-Mera/Celestial-Finance-Engine-CFE) private (checked 2026-12-03). This page is a redacted source-review summary at pinned revisions; public Portfolio readers cannot independently inspect the source, private run logs, or input data. The prior main-branch review baseline is `6718ac45c202b9e5d4aa918f2563085a1c435cfb`; the research-quality branch is `feature/research-quality-20261203` (`7a2aece3ac405f71960036ed68a6cf37dbaaf283`), and this round's code is on the pushed `rebuild` branch (`f391f3af86bc4abc65f29da307ca3afde43fedb1`), not merged into `main`.
 
 ## 问题与系统边界
 ## Problem and system boundary
@@ -39,6 +39,8 @@ flowchart LR
   TRIAL --> GATE[结论状态与限制 / verdict and limits]
   GATE --> REPORT[JSON · CSV · HTML · Markdown 报告]
   PANEL --> IC[逐期 Rank IC]
+  IC -->|显式选择 --rank-ic-engine rust| RUST[Rust 批处理 worker / JSON over stdio]
+  RUST -->|Rank IC 与协议版本 / IC results and protocol version| IC
   IC --> BOOT[循环移动块自助法：区间与 p 值 / moving-block bootstrap: CI and p-value]
   BOOT --> BH[Benjamini–Hochberg q 值]
   BOOT --> ICR[因子 IC 诊断 JSON]
@@ -64,6 +66,7 @@ sequenceDiagram
   participant V as 验证层 / Validation
   participant H as 留出期登记 / Holdout registry
   participant IC as 因子 IC 诊断 / Factor-IC diagnostic
+  participant RS as 可选 Rust worker / Optional Rust worker
   participant O as 报告 / Report
   U->>D: 导入或选择数据，并保留来源/版本标签 / Import or select data with source/version labels
   R->>D: 构建截面与时序 Panel / Build cross-sectional and time-series panel
@@ -80,6 +83,10 @@ sequenceDiagram
     U->>IC: 指定样本、持有期和输出路径 / Set sample, horizon, and output path
     IC->>D: 读取 bars、旧财务公告行与数据质量状态 / Read bars, legacy announcement rows, and quality status
     D-->>IC: 数据版本、来源统计与非认证标签 / Data version, source counts, and non-certified labels
+    opt 显式选择 Rust 后端；一次批量进程调用 / Explicit Rust backend; one batched process call
+      IC->>RS: JSON/stdio：已对齐的多日期、多周期截面 / JSON/stdio: aligned cross-sections for dates and horizons
+      RS-->>IC: Rank IC 列表、协议与 worker 版本 / Rank IC results, protocol, and worker version
+    end
     IC->>V: 逐期计算 Rank IC 并执行块自助法 / Compute per-period Rank IC and block bootstrap
     V-->>IC: 区间与双侧 p 值 / Interval and two-sided p-value
     IC->>V: 对可用因子 p 值执行 BH / Apply BH to available factor p-values
@@ -94,6 +101,9 @@ sequenceDiagram
 因子 IC 使用独立诊断脚本，不等同 `research.run` 的策略 verdict。新版本保留逐期 Rank IC，以循环移动块自助法生成区间和 p 值，并对同次运行内可用因子执行 Benjamini–Hochberg 校正；JSON 同时附数据质量标签、输入版本、代码/脚本哈希及运行参数。
 Factor IC is produced by a separate diagnostic script and is not a strategy verdict from `research.run`. The new revision retains per-period Rank IC, uses a circular moving-block bootstrap for intervals and p-values, and applies Benjamini–Hochberg correction to the available factors in the same run; JSON also includes data-quality labels, input version, code/script hashes, and run parameters.
 
+`rebuild` 增加可选 Rust Rank IC 批处理 worker：默认保持 Python；显式选择 Rust 时，Python 将多日期/多周期的已对齐横截面一次性经 JSON/stdio 交给独立进程，统计汇总仍由 Python 完成。协议与 crate 版本、worker 源指纹、实际执行后端及回退原因进入研究记录；无 worker 或调用失败会回退 Python。未更改 Electron UI 或 IPC。
+The `rebuild` branch adds an optional Rust Rank IC batch worker: Python remains the default; when Rust is explicitly selected, Python sends aligned cross-sections for multiple dates/horizons to one process through JSON/stdio, while Python retains statistical aggregation. The research record captures protocol/crate versions, worker source fingerprint, actual backend, and fallback reason; a missing worker or failed call falls back to Python. Electron UI and IPC are unchanged.
+
 新 SQLite 接口可存储带公告时点、供应商可见时点、已知时点和修订号的财务版本，以及带有效/已知时点的历史证券池成员变更。旧公告日财务行不会被自动升级；当前 IC Panel 仍未自动读取这些双时钟表，且数据质量标签仍为非 PIT 认证。接口字段存在不代表历史数据已补齐或获得外部认证。
 New SQLite interfaces can store financial vintages with publication, vendor-availability, knowledge timestamps, and revision numbers, plus historical-universe membership changes with effective and knowledge timestamps. Legacy announcement-date rows are not promoted automatically; the current IC Panel does not yet automatically consume these dual-clock tables, and its quality label remains non-PIT-certified. The presence of these fields does not mean historical data have been backfilled or externally certified.
 
@@ -104,6 +114,8 @@ New SQLite interfaces can store financial vintages with publication, vendor-avai
 - Fixed source revision: `6718ac45c202b9e5d4aa918f2563085a1c435cfb` (2026-11-13). Reruns on that checkout on 2026-12-03: Python `pytest tests -q` had **505 passed**; Backtrader emitted **1,594 `datetime.utcnow()` deprecation warnings**. JavaScript `node --test apps/finance-ui/test/*.test.cjs` had **47 passed**. See the [testing and reliability record](testing-and-reliability.md) for environment, commands, and limits.
 - 本轮功能分支 `7a2aece3ac405f71960036ed68a6cf37dbaaf283`：Python **510 passed**、JavaScript **47 passed**；完整计数、环境、质量边界见[分支运行记录](evidence/research-quality-2026-12-03.json)。该提交已推送但尚未合入主线；全 A 因子脚本未在本轮重跑。
 - Feature-branch revision `7a2aece3ac405f71960036ed68a6cf37dbaaf283`: **510 Python tests passed** and **47 JavaScript tests passed**; see the [branch run record](evidence/research-quality-2026-12-03.json) for full counts, environment, and quality boundaries. The commit is pushed but not merged into main; the full-universe factor script was not rerun in this round.
+- `rebuild` commit `f391f3af86bc4abc65f29da307ca3afde43fedb1`：Python **515 passed**（含实际 Rust worker 与 Python 输出对照），Rust **2 passed**，Rustfmt 与 Clippy `-D warnings` 通过。合成基准为 100×5,000 项、3 次：Python 中位 0.7464s、Rust 批处理 0.4453s（1.68×），最大绝对误差 0.0；它只代表 IC 核心合成微基准，不代表真实全 A 研究端到端耗时。见[本轮运行记录](evidence/rebuild-2026-12-03.json)。
+- `rebuild` commit `f391f3af86bc4abc65f29da307ca3afde43fedb1`: **515 Python tests passed** (including an actual Rust-worker/Python output comparison), **2 Rust tests passed**, and Rustfmt plus Clippy `-D warnings` passed. Synthetic benchmark, 100 × 5,000 observations over 3 runs: Python median 0.7464s, Rust batch 0.4453s (1.68×), maximum absolute error 0.0. This is a synthetic IC-kernel microbenchmark, not an end-to-end full-universe research runtime. See the [run record](evidence/rebuild-2026-12-03.json).
 - 全 A 因子记录的输入快照摘要为 `f687033b5ec53bd812a0f68274f4ddcbc046a8efe15a071e255967243b1db0ff`：5,579 只标的、12,881,071 条 bar、60 个月度截面、20 日前瞻期。结果含方向相反、弱信号和子集/全量差异；详细数值及限制见[研究证据](research-evidence.md)。
 - The full-universe factor record uses data snapshot digest `f687033b5ec53bd812a0f68274f4ddcbc046a8efe15a071e255967243b1db0ff`: 5,579 instruments, 12,881,071 bars, 60 monthly cross-sections, and a 20-day forward horizon. It includes opposite directions, weak signals, and subset/full-universe differences; see the [research evidence](research-evidence.md) for values and caveats.
 - 窄屏界面来自 `_evidence/round2/ui/backtests-narrow.png`，显示本地研究回测入口和未填入个人数据的默认参数；它证明界面曾运行，不证明研究结果有效。
@@ -120,7 +132,8 @@ CFE demonstrates trial registration, temporal splits, data/code fingerprints, an
 ## 个人贡献与披露边界
 ## Individual contribution and disclosure boundaries
 
-候选人关于账号项目所有权/交付的陈述，以及 AI agent 仅按人工选定方向编码、枚举可行选择、运行自动化测试的授权边界，汇总于[个人贡献矩阵](../../PERSONAL-CONTRIBUTION-MATRIX.md)。没有 CFE 专属的模块 owner、逐项审阅记录、工时/交付指标或独立作者映射，因此本页不把测试数量、提交数或因子覆盖数换算为个人贡献百分比。源码仓库为私有，页面仅披露必要的脱敏结构和验证摘要。
+候选人关于账号项目所有权/交付的陈述，以及 AI agent 仅按人工选定方向编码、枚举可行选择、运行自动化测试的授权边界，汇总于[个人贡献矩阵](../../PERSONAL-CONTRIBUTION-MATRIX.md)。本轮由人工选择独立进程批处理方案，AI agent 在授权范围内编写代码、测试和基准；作品集审阅与文档整理单独披露。没有 CFE 专属的模块 owner、逐项审阅记录、工时/交付指标或独立作者映射，因此本页不把测试数量、提交数或因子覆盖数换算为候选人个人贡献百分比。源码仓库为私有，页面仅披露必要的脱敏结构和验证摘要。
+The candidate's account-level ownership/delivery statement and the authorization boundary that AI agents only code to human-selected direction, enumerate feasible options, and run automated tests are summarized in the [personal-contribution matrix](../../PERSONAL-CONTRIBUTION-MATRIX.md). For this round, the human selected the separate-process batch design; an AI agent wrote code, tests, and the benchmark within the stated authorization. Portfolio review and documentation are disclosed separately. CFE-specific module owners, itemized reviews, effort/delivery metrics, and independently verified author mapping are unavailable, so this page does not convert tests, commits, or factor coverage into a candidate contribution percentage. The source repository is private; this page publishes only necessary redacted architecture and verification summaries.
 The candidate's account-level ownership/delivery statement and the authorization boundary that AI agents only code to human-selected direction, enumerate feasible options, and run automated tests are summarized in the [personal-contribution matrix](../../PERSONAL-CONTRIBUTION-MATRIX.md). CFE-specific module ownership, itemized review records, effort/delivery metrics, and independently verified author mapping are unavailable, so this page does not convert test counts, commit counts, or factor coverage into a personal-contribution percentage. The source repository is private; this page publishes only necessary redacted architecture and verification summaries.
 
 详见[研究证据](research-evidence.md)、[测试与可靠性](testing-and-reliability.md)和[贡献记录](contribution.md)。

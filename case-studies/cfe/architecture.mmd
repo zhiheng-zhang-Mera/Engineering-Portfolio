@@ -15,6 +15,8 @@ flowchart LR
   VALID --> VERDICT[SUPPORTED / NOT_SUPPORTED / INSUFFICIENT_TRIALS]
   VERDICT --> EXPORT[JSON / CSV / HTML / Markdown]
   PANEL --> IC[逐期 Rank IC / per-period Rank IC]
+  IC -->|显式选择 Rust 批处理 / explicit Rust batch selection| RUST[Rust worker / JSON over stdio]
+  RUST -->|IC 结果与协议版本 / IC results and protocol version| IC
   IC --> BB[循环移动块自助法 / circular moving-block bootstrap]
   BB --> BH[因子族 BH q 值 / factor-family BH q values]
   DB --> QUALITY[PIT/修订/成分覆盖标签 / PIT, revision, membership coverage labels]

@@ -1,0 +1,31 @@
+{
+  "schema": "cfe-rank-ic-benchmark-v1",
+  "python": "3.14.3",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "seed": 1729,
+  "cross_section_size": 5000,
+  "batch_count": 100,
+  "repeats": 3,
+  "python_seconds": [
+    0.7540368000009039,
+    0.7409131999993406,
+    0.7464237999993202
+  ],
+  "rust_batch_seconds": [
+    0.49698029999854043,
+    0.44218820000241976,
+    0.44529639999745996
+  ],
+  "python_median_seconds": 0.7464237999993202,
+  "rust_median_seconds": 0.44529639999745996,
+  "speedup": 1.6762403648526643,
+  "max_abs_error": 0.0,
+  "parity": true,
+  "worker": {
+    "protocol_version": 1,
+    "worker_version": "0.1.0",
+    "source_sha256": "ffbfc8e2e051529eb6acb711daf3b00ca87bece7268f27e2cce2a7a83cceb6e1",
+    "binary_available": true,
+    "binary_location": "repo-target"
+  }
+}

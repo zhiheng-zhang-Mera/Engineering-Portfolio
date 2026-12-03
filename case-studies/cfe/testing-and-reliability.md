@@ -1,6 +1,22 @@
 # 测试与可靠性记录
 # Testing and Reliability Record
 
+## `rebuild` Rust 批处理分支复跑
+## `rebuild` Rust batch branch rerun
+
+- 固定提交：`f391f3af86bc4abc65f29da307ca3afde43fedb1`，分支 `rebuild`；以研究质量提交 `7a2aece3ac405f71960036ed68a6cf37dbaaf283` 为基线。已推送至私有 CFE 仓库，尚未合入 `main`。
+- Pinned revision: `f391f3af86bc4abc65f29da307ca3afde43fedb1`, branch `rebuild`, based on research-quality commit `7a2aece3ac405f71960036ed68a6cf37dbaaf283`. Pushed to the private CFE repository; not merged into `main`.
+- 环境：Windows 11、Python 3.14.3 / pytest 8.3.5、Rust crate 0.1.0、rustc 1.100.1、Cargo 1.100.1。Rustfmt 检查、`cargo test --locked`（2 passed）和 `cargo clippy --locked --all-targets -- -D warnings` 均通过。
+- Environment: Windows 11, Python 3.14.3 / pytest 8.3.5, Rust crate 0.1.0, rustc 1.100.1, and Cargo 1.100.1. Rustfmt, `cargo test --locked` (2 passed), and `cargo clippy --locked --all-targets -- -D warnings` passed.
+- Python 命令：`PYTHONPATH=src python -m pytest tests -q`；**515 passed、0 failed、0 skipped、1,594 warnings，31.41s**。研究因子子集 12 项通过，包括 Rust worker 与 Python 的实际数值对照。
+- Python command: `PYTHONPATH=src python -m pytest tests -q`; **515 passed, 0 failed, 0 skipped, 1,594 warnings, 31.41s**. The 12 research-factor tests passed, including an actual numeric comparison with the Rust worker.
+- JavaScript 测试本轮未运行，因为 UI/IPC 未更改；上一研究质量分支的 47 项结果不作为本次提交的复跑结果。完整 Python 输出见 CFE 仓库的 `docs/evidence/rebuild-python-tests.log`。
+- JavaScript tests were not rerun because UI/IPC were unchanged; the prior 47-test result from the research-quality branch is not presented as a rerun for this commit. Full Python output is in `docs/evidence/rebuild-python-tests.log` in the CFE repository.
+- 合成 Rank IC 批处理基准：100 个 5,000 项截面、3 次、中位 Python `0.7464s` / Rust `0.4453s`、`1.68×`、最大绝对误差 `0.0`；不外推为全流程加速。
+- Synthetic Rank IC batch benchmark: 100 cross-sections of 5,000 observations, 3 runs, medians Python `0.7464s` / Rust `0.4453s`, `1.68×`, maximum absolute error `0.0`; this is not extrapolated to full-pipeline speedup.
+- 脱敏机器可读摘要：[rebuild-2026-12-03.json](evidence/rebuild-2026-12-03.json)。
+- Redacted machine-readable summary: [rebuild-2026-12-03.json](evidence/rebuild-2026-12-03.json).
+
 ## 研究证据增强分支复跑
 ## Research-evidence enhancement branch rerun
 

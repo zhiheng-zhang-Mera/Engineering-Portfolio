@@ -38,8 +38,8 @@ For shared patterns, verification maturity, accessibility, and attribution limit
 | GDPR / Privacy Lens | Privacy engineering |
 | Harness Mega / Alien | 工具集成 |
 | Harness Mega / Alien | Tool integration |
-| [Celestial Finance Engine（CFE）](case-studies/cfe/README.md) | 本地金融数据与研究工作流；研究证据增强分支 510 Python/47 JS 通过，尚未合入主线；源码私有，公开材料为脱敏摘要 |
-| [Celestial Finance Engine (CFE)](case-studies/cfe/README.md) | Local financial-data and research workflows; evidence-enhancement branch passed 510 Python/47 JS tests but is not merged into main; private source, redacted public record |
+| [Celestial Finance Engine（CFE）](case-studies/cfe/README.md) | 本地金融数据与研究工作流；`rebuild` 分支 515 Python/2 Rust 通过，合成 Rank IC 批处理基准 1.68×；源码私有，公开材料为脱敏摘要 |
+| [Celestial Finance Engine (CFE)](case-studies/cfe/README.md) | Local financial-data and research workflows; `rebuild` branch passed 515 Python/2 Rust tests, with a 1.68× synthetic Rank IC batch benchmark; private source, redacted public record |
 | General Logic Engine / Repo Navigator | 开发者工具 |
 | General Logic Engine / Repo Navigator | Developer tooling |
 | CKC / CKF | 知识组织 |

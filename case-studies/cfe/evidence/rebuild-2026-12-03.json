@@ -1,0 +1,62 @@
+{
+  "recorded_on": "2026-12-03",
+  "repository": "zhiheng-zhang-Mera/Celestial-Finance-Engine-CFE",
+  "repository_visibility": "private",
+  "revision": "f391f3af86bc4abc65f29da307ca3afde43fedb1",
+  "branch": "rebuild",
+  "base_revision": "7a2aece3ac405f71960036ed68a6cf37dbaaf283",
+  "remote_branch_verified": true,
+  "merged_to_main": false,
+  "environment": {
+    "os": "Windows 11 10.0.26200",
+    "python": "3.14.3",
+    "pytest": "8.3.5",
+    "rust_crate": "cfe-rank-ic-native 0.1.0",
+    "rustc": "1.100.1 (20ddd0171 2026-11-25)",
+    "cargo": "1.100.1 (3acc79c0c 2026-11-05)"
+  },
+  "python_tests": {
+    "command": "PYTHONPATH=src python -m pytest tests -q",
+    "passed": 515,
+    "failed": 0,
+    "skipped": 0,
+    "warnings": 1594,
+    "warning_class": "DeprecationWarning",
+    "warning_detail": "Backtrader uses datetime.datetime.utcnow()",
+    "duration_seconds": 31.41
+  },
+  "research_factor_tests": {
+    "passed": 12,
+    "includes_real_rust_worker_comparison": true
+  },
+  "rust_checks": {
+    "cargo_test_passed": 2,
+    "cargo_fmt_check": "passed",
+    "cargo_clippy_warnings_denied": "passed"
+  },
+  "rank_ic_benchmark": {
+    "kind": "synthetic_microbenchmark",
+    "seed": 1729,
+    "cross_section_size": 5000,
+    "batch_count": 100,
+    "repeats": 3,
+    "python_median_seconds": 0.7464237999993202,
+    "rust_end_to_end_batch_median_seconds": 0.44529639999745996,
+    "speedup_ratio": 1.6762403648526643,
+    "max_absolute_numeric_error": 0.0,
+    "worker_version": "0.1.0",
+    "worker_protocol_version": 1,
+    "worker_source_sha256": "ffbfc8e2e051529eb6acb711daf3b00ca87bece7268f27e2cce2a7a83cceb6e1"
+  },
+  "interface_changes": {
+    "electron_ui_changed": false,
+    "ipc_changed": false,
+    "javascript_tests_rerun": false
+  },
+  "limits": [
+    "The synthetic benchmark measures Rank IC batching only and is not an end-to-end full-universe runtime claim.",
+    "The full-universe research dataset and historical IC results were not rerun.",
+    "The CFE source repository and raw run logs remain private; this is a redacted summary.",
+    "No new UI screenshot was needed because the UI was unchanged."
+  ]
+}
