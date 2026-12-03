@@ -1,6 +1,14 @@
 # 修订历史
 # Changelog
 
+## v2.5 — CRI-CFE 实际联调与 HTTP 错误分类
+## v2.5 — Live CRI-CFE smoke and HTTP error classification
+
+- 推送 CFE `rebuild` 修复提交 [`bacab34163af6c8f8b11fa96ae4a8dd3bf9263ab`](https://github.com/zhiheng-zhang-Mera/Celestial-Finance-Engine-CFE/commit/bacab34163af6c8f8b11fa96ae4a8dd3bf9263ab)：CRI 的 HTTP 错误现在返回 `E_CRI_HTTP`，真实 loopback 回归测试覆盖 503 与禁止重定向；CFE Python 522 项、Electron 47 项通过。
+- Pushed CFE `rebuild` fix [`bacab34163af6c8f8b11fa96ae4a8dd3bf9263ab`](https://github.com/zhiheng-zhang-Mera/Celestial-Finance-Engine-CFE/commit/bacab34163af6c8f8b11fa96ae4a8dd3bf9263ab): CRI HTTP failures now return `E_CRI_HTTP`; real loopback regression tests cover 503 responses and redirect blocking. CFE passed 522 Python and 47 Electron tests.
+- 真实 API 冒烟使用 CFE 集成提交 `f1d8f4c1d7ab44f4070ffc8fd692058a6bc99bcc` 连接固定 SHA 的隔离 CRI Host，成功提交/查询 `LocalOnly` 任务；当前 HTTP 错误分类修复单独位于 `bacab34163af6c8f8b11fa96ae4a8dd3bf9263ab`。任务因本机 Ollama/model 服务不可用而失败。导出器生成的合成候选文件通过 CFE 导入校验，但不代表研究成功或真实因子。截图/GUI 验收仍待完成；Portfolio 继续保持通用介绍，不将本轮用于岗位特化。
+- A live API smoke using CFE integration commit `f1d8f4c1d7ab44f4070ffc8fd692058a6bc99bcc` connected to an isolated CRI Host at the pinned SHA and submitted/queried a `LocalOnly` task; the current HTTP error-classification fix is separately pinned at `bacab34163af6c8f8b11fa96ae4a8dd3bf9263ab`. The task failed because the local Ollama/model service was unavailable. A synthetic exporter candidate passed CFE import validation, but this is not a successful research run or real factor. Screenshot/GUI acceptance remains pending; the Portfolio remains general-purpose and does not specialize this round toward a role.
+
 ## v2.4 — CRI 与 CFE 因子研究交接
 ## v2.4 — CRI and CFE factor-research handoff
 

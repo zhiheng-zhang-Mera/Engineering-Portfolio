@@ -5,7 +5,7 @@
   "repositories": {
     "cfe": {
       "branch": "rebuild",
-      "commit": "f1d8f4c1d7ab44f4070ffc8fd692058a6bc99bcc",
+      "commit": "bacab34163af6c8f8b11fa96ae4a8dd3bf9263ab",
       "pushed": true,
       "merged_to_main": false
     },
@@ -19,12 +19,19 @@
     {
       "project": "CFE",
       "command": "PYTHONPATH=src PYTHONUTF8=1 python -m pytest -q",
-      "passed": 520,
+      "passed": 522,
       "failed": 0,
       "skipped": 0,
       "warnings": 1594,
       "warning_class": "Backtrader datetime.utcnow deprecation",
-      "duration_seconds": 34.53
+      "duration_seconds": 35.54
+    },
+    {
+      "project": "CFE factor-candidate integration tests",
+      "command": "python -m pytest tests/research/test_factor_candidates.py -q",
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0
     },
     {
       "project": "CFE Electron",
@@ -50,15 +57,31 @@
     }
   ],
   "runtime_validation": {
-    "cri_host_started": "NOT_RUN",
-    "live_cri_cfe_api_and_file_handoff": "NOT_RUN",
+    "cri_host_started": "YES_ISOLATED_LOOPBACK",
+    "cri_host_source_commit": "1b96886cbf2c084ed9af49613429b877e08eaf43",
+    "cri_health": "DEGRADED_LOCAL_MODEL_UNAVAILABLE",
+    "cfe_worker_cri_status": "CONNECTED",
+    "local_only_discovery_submission": "ACCEPTED",
+    "research_run": "FAILED",
+    "research_run_failure_code": "CRI_LOCAL_MODEL_UNAVAILABLE",
+    "research_run_failure_reason": "Ollama/local model service unavailable; no research execution completed",
+    "cri_exporter_to_cfe_import": "PASSED_SYNTHETIC_CONTRACT_FIXTURE",
+    "imported_candidate_status": "PROPOSED",
+    "fixture_sha256": "01959c1b5e546110d97c5240e5d573481ed98197df987d8b59384e201997f871",
     "new_cfe_page_screenshot_or_video": "NOT_CAPTURED",
-    "formal_gui_acceptance": "PENDING"
+    "formal_gui_acceptance": "PENDING",
+    "harness_notes": [
+      "An initial host build carried a stale source SHA and was excluded; the host was rebuilt from the pinned CRI commit before validation.",
+      "The first temporary candidate-import fixture lacked its SQLite state directory; the directory was created and the import rerun passed."
+    ],
+    "cfe_source_commit_used_for_live_smoke": "f1d8f4c1d7ab44f4070ffc8fd692058a6bc99bcc",
+    "http_error_classification_fix_commit": "bacab34163af6c8f8b11fa96ae4a8dd3bf9263ab"
   },
   "limits": [
-    "The CRI exporter requires a human to curate the candidate and public citation.",
-    "Candidate JSON import and optional loopback endpoints have not been exercised against a live CRI Host.",
-    "The repositories are private; this public record does not include source, raw logs, user data, or machine-specific paths.",
-    "Test counts do not establish statistical validity, investment performance, or individual contribution percentages."
+    "CRI discovery task submission and status retrieval worked, but the task failed before research execution because the local Ollama/model service was unavailable.",
+    "The CRI exporter-to-CFE import check used a synthetic fixture; it does not establish a real scientific factor or completed research result.",
+    "The CRI exporter requires a human to curate each candidate and public citation.",
+    "The repositories are private; this public record excludes source, raw logs, user data, and machine-specific paths.",
+    "GUI screenshot/video acceptance is pending. Test counts and integration smoke checks do not establish statistical validity, investment performance, or individual contribution percentages."
   ]
 }

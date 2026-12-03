@@ -8,8 +8,8 @@
 - Pinned revision: [`1b96886cbf2c084ed9af49613429b877e08eaf43`](https://github.com/zhiheng-zhang-Mera/Celestial-Research-Intelligence-CRI/commit/1b96886cbf2c084ed9af49613429b877e08eaf43) on branch `V4`; this commit has been pushed. It contains research-failure grouping/human-handoff UI and the `factor-candidates.v1` export contract.
 - 本地官方 `scripts/Test-All.ps1`：四个测试程序集共 **165 passed、0 failed、0 skipped**；`node --test tests/cri-factor-candidates.test.cjs`：**2 passed、0 failed**；新增 JavaScript 文件通过 `node --check`。
 - Local official `scripts/Test-All.ps1`: **165 passed, 0 failed, 0 skipped** across four test assemblies; `node --test tests/cri-factor-candidates.test.cjs`: **2 passed, 0 failed**; new JavaScript files passed `node --check`.
-- 本轮没有启动 CRI Host 执行真实研究任务，也没有测试与 CFE 的实际 API/文件往返；该联调状态为 `NOT_RUN`。本轮没有为新增 CRI 界面留存独立截图或视频验收材料。
-- No CRI Host was started for a real research task, and no actual API/file round trip with CFE was tested; live integration is `NOT_RUN`. No separate screenshot or video acceptance evidence was retained for the new CRI UI.
+- 固定 SHA 的隔离 CRI Host 已启动并由 CFE Worker 实际调用：状态连接成功，`LocalOnly` 发现任务被接受且状态可读；研究任务以 `FAILED / CRI_LOCAL_MODEL_UNAVAILABLE` 结束（本机 Ollama/model 服务不可用），没有完成研究执行。CRI exporter 生成的合成候选由 CFE 导入器校验通过。没有为新增 CRI/CFE 界面留存独立截图或视频，GUI 验收仍待完成。
+- An isolated CRI Host at the pinned SHA was started and called by the CFE Worker: status connected, a `LocalOnly` discovery task was accepted and its status was readable; the research task ended `FAILED / CRI_LOCAL_MODEL_UNAVAILABLE` because Ollama/the local model service was unavailable, so research did not execute. The CFE importer validated a synthetic candidate produced by the CRI exporter. No separate screenshots/videos were retained for the new CRI/CFE interfaces, so GUI acceptance remains pending.
 
 ## 固定版本与环境
 ## Pinned version and environment

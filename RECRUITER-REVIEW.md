@@ -574,3 +574,31 @@ CFE's feature branch adds per-period factor IC, moving-block-bootstrap intervals
 
 **迭代结论：** 通用型免面试主观意愿从 54% 调整至 55%；培养路径 offer 意愿维持 100%。新增方向是更可信的研究实现能力，而不是盈利或岗位胜任证明。内部推荐不是评估标准。
 **Iteration decision:** General interview-free subjective willingness moves from 54% to 55%; training-path offer willingness remains 100%. The new evidence supports stronger research implementation, not profitability or proven role performance. Internal referrals are not an evaluation criterion.
+
+## 第 24 轮：CRI-CFE 运行时交接验证
+## Iteration 24: CRI-CFE runtime handoff validation
+
+### 本轮改进
+### Changes this round
+
+在固定 CRI SHA 的隔离 Host 上，CFE Worker 实际完成状态连接、`LocalOnly` 发现任务提交与状态读取；任务因本机 Ollama/model 服务不可用而失败。另以 CRI 导出器产出的合成候选验证 CFE 文件导入。CFE 新增 HTTP 503/重定向真实 loopback 回归测试，并在 522 项 Python 测试、47 项 Electron 测试中通过。成果增强的是交接和错误可观察性，没有证明研究任务成功、量化因子有效或投资收益。
+Against an isolated Host at the pinned CRI SHA, the CFE Worker connected, submitted a `LocalOnly` discovery task, and read its status; the task failed because the local Ollama/model service was unavailable. A synthetic candidate produced by the CRI exporter also exercised CFE file import. CFE added real loopback regression tests for HTTP 503 and redirects; 522 Python and 47 Electron tests passed. This strengthens handoff and error observability but does not prove successful research, valid quantitative factors, or investment returns.
+
+### 第 24 轮复核
+### Iteration 24 review
+
+| 核心问题 | 本轮判断 |
+|---|---|
+| 1. 3 分钟扫视后愿意继续看吗？ | **是，约 98%。** 读者能看到实际 API 连接/任务回执，也能看到失败原因；运行记录没有把失败包装成成功。 |
+| 1. Would I continue after a three-minute scan? | **Yes, about 98%.** Readers can see an actual API connection/task receipt and its failure reason; the run record does not present failure as success. |
+| 2. 5–7 分钟后档案是否足够吸引？ | **是，约 96%（愿意继续沟通）。** 运行时交接、HTTP 边界测试和明确失败代码增加了讨论深度；研究没有执行完成、GUI 证据缺失、源码私有且个人模块归属未审计，仍限制独立核验。 |
+| 2. Is the portfolio compelling after 5–7 minutes? | **Yes, about 96% (would continue the discussion).** Runtime handoff, HTTP boundary tests, and an explicit failure code add discussion depth; incomplete research execution, missing GUI evidence, private source, and unaudited module attribution still limit independent verification. |
+| 3. FAQ 能否回答我会问的问题？ | **约 99%。** 本轮把“接口连接成功”“任务提交成功”和“研究运行失败”分别记录；候选内容为合成夹具、GUI 未验收的事实也已说明。 |
+| 3. Can the FAQ answer my questions? | **About 99%.** This round distinguishes successful connection, accepted task submission, and failed research execution; it also identifies the candidate as a synthetic fixture and GUI acceptance as pending. |
+| 4A. 是否愿意跳过面试直接发 offer？ | **约 55% 主观意愿，维持不变。** 实际 API 冒烟和 HTTP 回归测试是有用的新工程证据，但研究任务没有完成，也没有增加可独立核验的研究结果、GUI 验收或个人贡献审计；不足以再提高免试直接发 offer 的意愿。该数字不是录用概率。 |
+| 4A. Would I make an offer without an interview? | **About 55% subjective willingness, unchanged.** The live API smoke and HTTP regression tests are useful engineering evidence, but no research task completed and no independently verifiable research result, GUI acceptance, or personal-contribution audit was added; that is insufficient to further raise interview-free offer willingness. This is not a hiring probability. |
+| 4B. 是否愿意在无需预先岗位专精的前提下按培养路径发 offer？ | **是，100% 主观意愿，维持不变。** 新增材料适合深入讨论系统集成与故障处理；实际职责、指导资源、常规双向沟通及资格仍按正常录用流程确认。 |
+| 4B. Would I make a training-oriented offer without prior specialization? | **Yes, 100% subjective willingness, unchanged.** The new material supports deeper discussion of system integration and failure handling; responsibilities, mentorship, ordinary two-way communication, and eligibility still follow the regular hiring process. |
+
+**迭代结论：** 通用型免试 offer 主观意愿保持 55%，培养型 offer 主观意愿保持 100%。这次运行只提升了集成路径的可核验性，不改变通用型档案定位；内部推荐不作为评估标准。
+**Iteration decision:** General interview-free offer willingness remains 55%, and training-path offer willingness remains 100%. This run improves the verifiability of the integration path without changing the general-purpose profile; internal referral is not an evaluation criterion.
