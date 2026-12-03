@@ -60,3 +60,11 @@
 - Authenticated GitHub repository metadata confirms Throne/CRI are private and Drug Simulator is public; the prior “public main” wording for CRI was corrected, and access limits are shown in the cases, series guide, home page, and FAQ.
 - 第六轮 HR 自审：扫读 94%、深入沟通 85%、FAQ 97%、免面试录用 8%（否）；低于 80% 门槛，继续迭代。
 - Sixth recruiter review: 94% quick-scan continuation, 85% deeper-discussion interest, 97% FAQ coverage, and 8% interview-free hire intent (no); below the 80% threshold, so iteration continues.
+
+## v0.7 — DS-Hns 深入案例补充
+## v0.7 — DS-Hns case-study expansion
+
+- 为 DS-Hns 增加系统设计、设计决策、测试/可靠性、安全/限制、贡献记录和 12 项实质技术问答；将 Node 22 CI 与 Node 24 本机失败、依赖公告、旧截图及源码未直接可读的边界并列说明。
+- Added DS-Hns system design, decision records, testing/reliability, security/limitations, contribution, and 12 substantive technical answers; documented Node 22 CI versus local Node 24 failure, dependency advisories, the older screenshot, and the limit that source was not directly readable this round.
+- 对齐现行 Agent 授权范围：旧项目说明中的“自验收/匿名视角审查”列为历史归属待核项；当前作品集 HR/匿名审阅明确归入文档维护，不伪装成产品开发贡献。
+- Aligned the current Agent authorization boundary: earlier project notes listing self-acceptance/anonymous review are marked as an unresolved historical-attribution item; current portfolio recruiter/anonymous reviews are classified as documentation maintenance, not product-development contribution.

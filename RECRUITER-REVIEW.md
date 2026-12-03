@@ -145,3 +145,25 @@ Authenticated GitHub repository metadata confirms that Celestial Throne and CRI 
 
 **迭代结论：继续。** 第 4 项低于 80%。继续可独立改善的工作是把有授权的源代码/原始日志做成可公开审阅的脱敏证据，或经所有者授权开放只读访问；提升候选人级录用判断还需本人确认的岗位、经历、负责交付、量化影响、推荐/资格和联系方式。
 **Iteration decision: continue.** Item 4 remains below 80%. Independent next work is to publish redacted source/log evidence with authorization or arrange owner-authorized read-only access. A candidate-level hiring assessment also needs a confirmed target role, experience, owned deliverables, quantified impact, references/eligibility, and contact details.
+
+## 第 7 轮：DS-Hns 可靠性与贡献边界
+## Iteration 7: DS-Hns reliability and attribution boundaries
+
+### 本轮改进
+### Changes this round
+
+补足 DS-Hns 的系统设计、四项决策记录、测试与故障验证计划、安全边界、贡献限制及 12 个实质技术问答。固定 SHA 仍是远程 `main`；保留 Node 24 两次相同契约测试失败与 Node 22 CI 通过的环境差异、14 项（含 3 项 Critical）依赖审计快照、旧资格截图与未完成 clean-room 验收。当前本机源码 checkout 不可用，因此本轮重组现有固定版本证据，不声称新做逐行源码复核或重新运行测试。
+Added DS-Hns system design, four decision records, testing and fault-verification plan, security boundaries, attribution limits, and 12 substantive technical answers. The pinned SHA remains remote `main`; the record preserves the environment difference between two identical Node 24 contract-test failures and Node 22 CI passing, the dependency-audit snapshot of 14 advisories (including 3 Critical), the earlier qualification screenshot, and incomplete clean-room acceptance. The local source checkout was unavailable, so this round reorganizes existing pinned-revision evidence and does not claim a new line-by-line source review or test run.
+
+### 第 7 轮 HR 复核
+### Iteration 7 recruiter re-review
+
+| 核心问题 | 复核结果 |
+|---|---|
+| 1. 3 分钟扫视后愿意继续看吗？ | **是，约 95%。** DS-Hns 首页现在可直达系统设计、决策、验证、安全和问答，证据状态入口更完整。 |
+| 2. 5–7 分钟后档案是否足够吸引？ | **是，约 87%（愿意进一步技术沟通）。** Runtime/重启职责与风险解释更清楚；Node 24 失败、依赖公告、扩展沙箱和 clean-room 验收缺口均未掩盖。但来源 checkout 不在当前环境，新增内容是基于既有固定版本摘要，低于本轮新鲜源码审计的强度。 |
+| 3. FAQ 能否回答我想问的问题？ | **关于 DS-Hns 架构和验证边界大多可答，约 97%。** 新增问答覆盖流程、恢复、UI/插件边界、测试差异与未验证项；仍缺实际职位和候选人履历类答案。 |
+| 4. 是否愿意跳过面试直接录用？ | **否，约 8%。** 没有候选人级岗位匹配、经历、经审计个人交付和影响、推荐/资格/联系方式；DS-Hns 仍有重复测试失败、依赖公告和恢复验证缺口。 |
+
+**迭代结论：继续。** 第 4 项低于 80%。下一步应重新取得固定 SHA 源码进行逐行复核，或用授权记录澄清历史 Agent 活动；工程上优先查明 Node 24 请求终止契约失败并补重启/恢复故障注入。候选人信息仍需本人确认。
+**Iteration decision: continue.** Item 4 remains below 80%. Next, reacquire source at the pinned SHA for line-by-line review or clarify historical Agent activity with authorization records; engineering priorities are the Node 24 request-termination contract failure and restart/recovery fault injection. Candidate information still requires owner confirmation.
