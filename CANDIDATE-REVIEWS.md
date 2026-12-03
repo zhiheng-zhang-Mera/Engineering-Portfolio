@@ -1,6 +1,9 @@
 # 候选仓库审阅矩阵
 # Candidate repository review matrix
 
+候选人于 2026-12-03 声明，其 GitHub 账号下全部仓库和项目均由本人所有并交付，例外为 `machine-learning-health` 与 `310database`。本清单中的 `Machine-Learning-for-Health-Group-Project` 与前一例外相符；`310database` 是否对应 `301DataBaseProject` 尚未确认。此为账号级自述，并非对每项提交、贡献比例或结果的独立核验。
+On 2026-12-03, the candidate stated that they personally own and delivered all repositories and projects under their GitHub account, except `machine-learning-health` and `310database`. `Machine-Learning-for-Health-Group-Project` in this inventory matches the first exception; whether `310database` refers to `301DataBaseProject` remains unconfirmed. This is an account-level self-report, not independent verification of each commit, contribution share, or outcome.
+
 | 项目<br>Project | 版本<br>Revision | 分类<br>Classification | 测试 / 运行证据<br>Tests / run evidence |
 |---|---|---|---|
 | [Digital-City](https://github.com/zhiheng-zhang-Mera/Digital-City/tree/47a08568f291da82e9610fdf65ff36f62a408a8e) | `47a08568f291da82e9610fdf65ff36f62a408a8e` | 架构/契约资料集 | 能力注册表连接任务手册/证据、实现仓库链接与 CI 状态；域分区定义 trust、设备、服务、治理、身份/隐私、健康、金融、嵌入式和自动化的职责。[此 SHA 的定时同步工作流通过](https://github.com/zhiheng-zhang-Mera/Digital-City/actions/runs/46851012319)；没有产品运行测试。递归文件树含 4,407 个路径。 |

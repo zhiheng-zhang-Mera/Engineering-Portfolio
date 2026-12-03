@@ -4,8 +4,14 @@ Engineering Profile
 ## 概览
 ## Summary
 
-计算机科学背景，曾在英属哥伦比亚大学完成计算机科学学士阶段学习，并在墨尔本大学进行计算机科学研究生阶段学习。作品集主题集中于本地优先软件、桌面平台与运行时边界、AI/Agent 系统、研究工程和科学软件。
-Computer Science background, with undergraduate study at the University of British Columbia and postgraduate Computer Science study at the University of Melbourne. The portfolio focuses on local-first software, desktop platforms and runtime boundaries, AI/agent systems, research engineering, and scientific software.
+计算机科学背景，曾在英属哥伦比亚大学完成计算机科学学士阶段学习，并在墨尔本大学进行计算机科学研究生阶段学习。这是通用型个人信息与工程作品集，不针对单一职位；内容覆盖本机优先软件、桌面平台与运行时边界、AI/Agent 系统、研究工程和科学软件，适合从可迁移基础和培养潜力理解。
+Computer Science background, with undergraduate study at the University of British Columbia and postgraduate Computer Science study at the University of Melbourne. This is a general personal-information and engineering portfolio, not tailored to a single role. It covers local-first software, desktop platforms and runtime boundaries, AI/agent systems, research engineering, and scientific software, and is intended to be read for transferable foundations and development potential.
+
+## 项目所有权与交付声明
+## Project ownership and delivery statement
+
+候选人于 2026-12-03 声明：其 GitHub 账号下所有仓库和项目均由本人所有并交付，唯 `machine-learning-health` 与 `310database` 两项例外。作品集当前对应的公开项目名为 [`Machine-Learning-for-Health-Group-Project`](https://github.com/zhiheng-zhang-Mera/Machine-Learning-for-Health-Group-Project) 和 [`301DataBaseProject`](https://github.com/zhiheng-zhang-Mera/301DataBaseProject)；第一个名称与例外描述相符，`310database` 与现有 `301DataBaseProject` 的对应关系尚未确认。以上为候选人自述，不是对每项提交、逐行代码、外部依赖或项目结果的独立审计；作品集也不据此估算工时、代码份额或业务影响。
+On 2026-12-03, the candidate stated that they personally own and delivered every repository and project under their GitHub account, except `machine-learning-health` and `310database`. The portfolio currently lists [`Machine-Learning-for-Health-Group-Project`](https://github.com/zhiheng-zhang-Mera/Machine-Learning-for-Health-Group-Project) and [`301DataBaseProject`](https://github.com/zhiheng-zhang-Mera/301DataBaseProject); the first name matches the stated exception, while the mapping between `310database` and the existing `301DataBaseProject` is unconfirmed. This is a candidate statement, not an independent audit of every commit, code line, external dependency, or project outcome; the portfolio does not infer effort, code share, or business impact from it.
 
 ## 可从案例核验的工程主题
 ## Engineering themes evidenced by the case studies
@@ -31,5 +37,5 @@ Project statements, AI authorization boundaries, historical discrepancies, exter
 ## 履历资料边界
 ## Resume information boundary
 
-当前公开材料未给出姓名/称谓、工作或实习经历、毕业/学习日期、目标岗位、所在地区与工作资格、个人邮箱/电话，也没有经过核验的个人成果量化数据。仓库链接的公开 GitHub 账号 [@zhiheng-zhang-Mera](https://github.com/zhiheng-zhang-Mera) 可用于定位公开账号和浏览项目；该账号入口不构成法律身份核验，也不保证可直接私信。此页只陈述可由现有作品集支持的教育背景和项目主题，不将缺失信息补写成事实。
-The public materials do not provide a name/pronouns, employment or internship history, graduation/study dates, target role, location/work eligibility, personal email/phone, or verified quantitative outcomes. The public GitHub account linked to the repositories, [@zhiheng-zhang-Mera](https://github.com/zhiheng-zhang-Mera), can be used to locate the public account and browse projects; it is not legal-identity verification and does not guarantee direct messaging. This page states only educational background and project themes supported by the portfolio; missing information is not invented.
+当前公开材料未给出姓名/称谓、工作或实习经历、毕业/学习日期、所在地区与工作资格、个人邮箱/电话，也没有经过核验的个人成果量化数据。作品集刻意不指定目标岗位。公开 GitHub 账号 [@zhiheng-zhang-Mera](https://github.com/zhiheng-zhang-Mera) 可用于定位账号和浏览项目，但不构成法律身份核验，也不保证可直接私信。除上方明确标注的候选人自述外，本页不把缺失信息补写成事实。
+The public materials do not provide a name/pronouns, employment or internship history, graduation/study dates, location/work eligibility, personal email/phone, or independently verified quantitative outcomes. The portfolio intentionally does not specify a target role. The public GitHub account [@zhiheng-zhang-Mera](https://github.com/zhiheng-zhang-Mera) helps locate the account and browse projects, but it is not legal-identity verification and does not guarantee direct messaging. Except for the candidate statement clearly labeled above, missing information is not invented.

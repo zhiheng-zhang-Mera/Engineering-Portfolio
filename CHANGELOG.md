@@ -1,6 +1,16 @@
 # 修订历史
 # Changelog
 
+## v1.9 — 通用型个人介绍与培养型录用评估
+## v1.9 — General personal introduction and training-oriented offer review
+
+- 明确作品集面向通用个人介绍，不要求目标职位；增加候选人关于账号下项目所有权与交付的自述，并显式标注两项例外及 `310database`/`301DataBaseProject` 映射待确认。
+- Clarified that the portfolio is a general personal introduction with no target-role requirement; added the candidate's account-level project ownership/delivery statement, its two exceptions, and the unresolved `310database`/`301DataBaseProject` mapping.
+- 将模拟评估拆分为免面试立即录用与无岗位专精前提的培养型 offer；后者意愿约 82%，前者约 35%。评分是主观估计，内部推荐不作为评估标准。
+- Split simulated review into immediate interview-free hire and a training-oriented offer without prior role specialization; subjective willingness is about 82% for the latter and 35% for the former. Internal referral is not an evaluation criterion.
+- 修复招聘复核文档重复的第 16 轮尾段；第 1–18 轮保留为旧口径历史记录。
+- Removed the duplicated trailing iteration 16 section from recruiter review; iterations 1–18 remain as historical records under the prior framing.
+
 ## v1.8 — Drug Simulator 来源刷新与 PGx 适用域
 ## v1.8 — Drug Simulator source refresh and PGx domain
 

@@ -7,6 +7,12 @@
 本表只汇总项目资料中的职责陈述和作品集现存证据；它不是经本人、团队或 Git 会话记录独立审计的贡献比例。用户当前对 AI agent 的授权边界是：**按人工决定编码、枚举可行选择、执行自动化测试**。人工拥有目标/约束、设计与产品选择、审阅验收及发布决定。任何历史记录中超出该范围的工作都标为差异待核，不自动归因给 AI 或个人。
 This matrix summarizes role statements in project materials and evidence already present in the portfolio; it is not an independently audited contribution share based on candidate, team, or Git-session records. The user's current AI-agent authorization boundary is: **code to human-selected direction, enumerate feasible choices, and run automated tests**. Humans own goals/constraints, design/product choices, review/acceptance, and release decisions. Historical activity outside that boundary is marked as an unresolved discrepancy and is not automatically attributed to AI or an individual.
 
+## 账号级所有权与交付自述
+## Account-level ownership and delivery statement
+
+候选人声明其 GitHub 账号下所有仓库和项目均由本人所有并交付，`machine-learning-health` 与 `310database` 除外。作品集现有清单将前者对应到 `Machine-Learning-for-Health-Group-Project`，但 `310database` 与 `301DataBaseProject` 的映射尚未确认。该声明覆盖账号级所有权/交付主张，不等于逐提交、逐模块、外部协作者、投入或结果影响的独立审计；存在具体团队项目或历史作者冲突时仍按项目证据逐案说明。
+The candidate states that they personally own and delivered every repository and project under their GitHub account, except `machine-learning-health` and `310database`. The portfolio maps the former to `Machine-Learning-for-Health-Group-Project`, but has not confirmed whether `310database` maps to `301DataBaseProject`. This is an account-level ownership/delivery claim, not an independent audit of commits, modules, collaborators, effort, or outcomes; specific team projects and historical authorship conflicts remain documented case by case.
+
 作品集中的源码阅读、技术解释、图表、测试摘要整理和招聘方模拟审阅属于当前文档维护，不计入原产品开发贡献。仓库 author 字段、提交量、测试数或代码行数都不能替代任务级所有权、劳动投入和结果影响审计。
 Source reading, technical explanation, diagrams, test-summary curation, and simulated recruiter review in this portfolio are current documentation maintenance, not original product-development contribution. Git author fields, commit/test counts, and lines of code do not replace an audit of task ownership, effort, and outcome impact.
 
@@ -34,5 +40,5 @@ Source reading, technical explanation, diagrams, test-summary curation, and simu
 ## 归属证据提升路径
 ## How to improve attribution evidence
 
-要提高候选人个人成果可信度，应由本人确认目标职位和时间线，再为每个案例提供：功能/模块 owner 清单、关键决策记录、代表性提交及 review/验收链接、Agent 授权与使用记录、团队/外部贡献者说明、实际用户或业务指标及其测量口径。可公开字段需经过本人披露审查；无法提供的部分继续标未知。不能用等权类别、作者字段比例、代码行数或测试通过数替代这些记录。
-To strengthen personal-outcome evidence, the candidate should confirm target role and timeline, then provide for each case: feature/module ownership, key decision records, representative commits and review/acceptance links, Agent authorization/use records, team/external-contributor notes, and actual user/business metrics with measurement definitions. Public fields need the candidate's disclosure review; unavailable items remain unknown. Equal-weight categories, author-field shares, lines of code, or test passes cannot substitute for these records.
+通用型个人介绍不要求指定目标职位。若需进一步细化个人成果，可按案例补充功能/模块 owner、关键决策记录、代表性提交及 review/验收链接、Agent 授权与使用记录、团队/外部贡献者说明、实际用户或业务指标及其测量口径。可公开字段需经过本人披露审查；无法提供的部分继续标未知。不能用等权类别、作者字段比例、代码行数或测试通过数替代这些记录。
+A general personal introduction does not require a target role. If more granular personal-outcome evidence is desired, each case can add feature/module ownership, key decision records, representative commits and review/acceptance links, Agent authorization/use records, team/external-contributor notes, and actual user/business metrics with measurement definitions. Public fields need the candidate's disclosure review; unavailable items remain unknown. Equal-weight categories, author-field shares, lines of code, or test passes cannot substitute for these records.

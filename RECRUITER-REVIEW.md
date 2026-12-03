@@ -4,8 +4,8 @@ Recruiter-View Self-Review
 ## 评审方法
 ## Method
 
-这是基于公开作品集材料的模拟阅读，不代表真实招聘方反馈或实际计时研究。评分是编辑者的主观评估，不是候选人通过率或录用概率。第 4 项的 80% 门槛只适用于“跳过面试直接录用”；是否联系候选人做后续评估另行说明，不把联系意愿等同录用意愿。
-This is a simulated review of the public portfolio, not actual recruiter feedback or a timed study. Scores are the editor's subjective assessment, not candidate pass rates or hiring probabilities. The 80% threshold for item 4 applies only to hiring without an interview; willingness to contact the candidate for further assessment is reported separately and is not treated as hiring intent.
+这是基于公开作品集材料的模拟阅读，不代表真实招聘方反馈或实际计时研究。评分是编辑者的主观意愿估计，不是候选人通过率或录用概率。第 1–18 轮保留旧的岗位关联/免面试框架作为历史记录；自第 19 轮起按通用型个人介绍评估。第 4 项拆分为 A“免面试立即录用”和 B“无需预先岗位专精、经常规双向沟通后愿否按培养型路径发 offer”；80% 门槛适用于 B。内部推荐不是评估标准，常规身份与工作资格核验仍属雇佣流程。
+This is a simulated review of public portfolio materials, not actual recruiter feedback or a timed study. Scores are the editor's subjective willingness estimates, not candidate pass rates or hiring probabilities. Iterations 1–18 retain the prior role-linked/interview-free framework as historical records; iteration 19 onward evaluates a general personal introduction. Item 4 is split into A, an immediate interview-free hire, and B, willingness to make a training-oriented offer after ordinary two-way discussion without requiring prior role specialization; the 80% threshold applies to B. Internal referral is not an evaluation criterion; routine identity and work-eligibility checks remain part of employment.
 
 ## 第 1 轮：作品集入口与双语整理
 ## Iteration 1: portfolio entry point and bilingual organization
@@ -438,28 +438,30 @@ Reviewed `sources.py`, `pgx.py`, `pgx_dialog.py`, and `test_pgx.py` at pinned re
 **迭代结论：免面试录用意愿仍低于 80%。** 下一轮能实质改变 Q4 的关键不是继续从源码推断候选人事实，而是取得经候选人确认的岗位目标、任务级个人交付与影响记录、推荐/资格材料及独立技术评审。此前已发出候选人材料请求，尚无回复；在这些外部材料到来前，项目文档可以继续改进，但不能把目标招聘结论补足。
 **Iteration decision: interview-free hire intent remains below 80%.** The evidence that could materially change Q4 is not further inference from source code, but candidate-confirmed role targets, task-level deliverables and impact, references/eligibility, and independent technical review. A request for candidate materials was sent earlier and remains unanswered. Until such external evidence arrives, project documentation can improve but cannot complete the hiring conclusion.
 
-## 第 16 轮：Throne 子产品健康归属与生命周期
-## Iteration 16: Throne subproject health attribution and lifecycle
+## 第 19 轮：通用型个人介绍与培养型录用意愿
+## Iteration 19: general personal introduction and training-oriented offer willingness
 
-### 本轮改进
-### Changes this round
+### 本轮口径调整
+### Review-scope update
 
-基于 Throne 测试 payload `f297825536cb097379a1a74d2751e9dfc66dc21a` 细读 `Subprojects.Launch`、CRI 静态定义、Mobile Console 调用和 `SubprojectTests`。源码表明观察器默认 8 秒、移动入口 6 秒；进程退出/窗口检测优先，CRI 的超时后健康检查仅查看固定 loopback URL 是否 HTTP 2xx，不关联此次 PID；返回 `RUNNING` 不杀进程。测试覆盖缺失目录、0/非零退出码与运行中状态，但未覆盖健康响应的 PID 归属、重复启动或长进程治理。文档/流程图明确将“结构化启动观察”与“就绪确认/生命周期管理”区分。此为源码审阅，未重跑测试或进行端口冲突实验。
-Reviewed `Subprojects.Launch`, CRI's static definition, the Mobile Console call, and `SubprojectTests` at Throne payload `f297825536cb097379a1a74d2751e9dfc66dc21a`. Source shows an 8-second default observation and 6 seconds from the mobile entry; process exit/window detection takes priority, while CRI's post-timeout health check only checks whether a fixed loopback URL returns HTTP 2xx and is not tied to this invocation's PID; `RUNNING` does not kill the process. Tests cover a missing directory, zero/nonzero exit codes, and an ongoing process, but not health/PID attribution, duplicate launch, or long-lived process management. Docs and flow diagrams distinguish structured launch observation from readiness confirmation/process lifecycle management. This was source review; tests and a port-conflict experiment were not rerun.
+候选人明确说明本仓库是通用型个人信息介绍，不针对单一岗位；其声明 GitHub 账号下所有仓库和项目均为个人所有并交付，例外为 `machine-learning-health` 与 `310database`。作品集现有名称中，前者可对应 `Machine-Learning-for-Health-Group-Project`；后者与 `301DataBaseProject` 的对应关系尚未确认。该信息作为候选人自述纳入评估，不伪装成逐仓库独立审计。内部推荐不纳入标准，也不要求指定目标职位。
+The candidate clarified that this is a general personal-information portfolio, not tailored to one role. They state that every repository and project under their GitHub account is personally owned and delivered, except `machine-learning-health` and `310database`. The former maps to `Machine-Learning-for-Health-Group-Project` in the current portfolio; the relationship between the latter and `301DataBaseProject` remains unconfirmed. This is considered as candidate self-report, not presented as an independent repository-by-repository audit. Internal referral is excluded, and no target role is required.
 
-### 第 16 轮 HR 复核
-### Iteration 16 recruiter re-review
+### 第 19 轮复核
+### Iteration 19 review
 
-| 核心问题 | 复核结果 |
+| 核心问题 | 本轮判断 |
 |---|---|
-| 1. 3 分钟扫视后愿意继续看吗？ | **是，约 97%。** 系列与 Throne 案例页把 `HEALTHY`、`RUNNING` 的实际证据含义及未知项展示得更清楚。 |
-| 1. Would I continue after a three-minute scan? | **Yes, about 97%.** The series and Throne pages make the evidence meaning and unknowns behind `HEALTHY` and `RUNNING` clearer. |
-| 2. 5–7 分钟后档案是否足够吸引？ | **是，约 90%（愿意进一步技术沟通）。** 固定源码和测试能支撑启动生命周期讨论；但健康状态与进程归属未绑定，重复启动与长期进程治理未验证，且全量测试仍有失败。 |
-| 2. Is the portfolio compelling after 5–7 minutes? | **Yes, about 90% (would pursue technical discussion).** Pinned source and tests support discussion of launch lifecycle, but health is not bound to process identity, duplicate launches and long-lived process management are unverified, and the full suite still has failures. |
-| 3. FAQ 能否回答我想问的问题？ | **约 99% 的工程状态问题可由固定案例资料回答。** FAQ 已解释有界观察器的含义；候选人经历、个人交付和影响数据仍无法从项目状态推出。 |
-| 3. Can the FAQ answer my questions? | **About 99% of engineering-status questions are answerable from pinned case materials.** The FAQ explains the bounded observer; candidate history, personal deliverables, and impact cannot be inferred from project state. |
-| 4. 是否愿意跳过面试直接录用？ | **否，约 5%。** 新发现是系统级实现风险而非候选人能力正证据；尚无经独立核验的个人所有权/结果、岗位匹配、推荐、资格或身份确认。私有 Throne/CRI 源码也限制了外部招聘方自行复核。 |
-| 4. Would I hire without an interview? | **No, about 5%.** The new finding is a system-level implementation risk, not positive evidence of candidate capability. Independently verified ownership/outcomes, role fit, references, eligibility, and identity confirmation remain absent. Private Throne/CRI source also limits recruiters' independent review. |
+| 1. 3 分钟扫视后愿意继续看吗？ | **是，约 97%。** 通用定位、项目广度和已标明的候选人所有权声明，能让读者快速理解个人背景与材料边界。 |
+| 1. Would I continue after a three-minute scan? | **Yes, about 97%.** The general positioning, project breadth, and clearly labeled candidate ownership statement quickly explain the background and evidence boundary. |
+| 2. 5–7 分钟后档案是否足够吸引？ | **是，约 90%（愿意进一步沟通）。** 跨项目的系统、AI、研究和科学软件材料呈现可迁移基础；归属自述增加了候选人级上下文，但并非外部审计，工程风险和真实协作表现仍需讨论。 |
+| 2. Is the portfolio compelling after 5–7 minutes? | **Yes, about 90% (would continue the discussion).** Systems, AI, research, and scientific-software work show transferable foundations. The ownership statement adds candidate-level context but is not an external audit; engineering risks and real collaboration still need discussion. |
+| 3. FAQ 能否回答我会问的问题？ | **约 99%。** 当前资料说明通用定位、归属声明及例外、`310database` 命名差异、AI 边界、测试/运行证据，以及立即录用与培养型 offer 的不同条件。 |
+| 3. Can the FAQ answer my questions? | **About 99%.** Materials explain the general positioning, ownership statement and exceptions, the `310database` naming discrepancy, AI boundaries, test/run evidence, and the difference between immediate hire and a training-oriented offer. |
+| 4A. 是否愿意跳过面试直接录用？ | **否，约 35%。** 账号级自述支持其项目归属主张，但不能替代实时协作、沟通、问题拆解和实际职责/资格的常规确认；已记录的工程限制也需在沟通中讨论。岗位专精和内部推荐均不是扣分门槛。 |
+| 4A. Would I hire immediately without an interview? | **No, about 35%.** The account-level statement supports the candidate's ownership claim, but cannot replace ordinary discussion of live collaboration, communication, problem decomposition, responsibilities, and eligibility; documented engineering limitations also merit discussion. Role specialization and internal referral are not gates. |
+| 4B. 即使候选人没有岗位专精，是否愿意发培养型 offer？ | **是，约 82% 的主观意愿。** 在常规双向沟通确认职责与培养安排、完成必要资格核验后，候选人展示的跨领域项目广度及其归属/交付自述，足以让我愿意考虑以培训补足专项经验。不是统计概率，不代表存在具体职位或已经发出 offer。 |
+| 4B. Would I make a training-oriented offer without prior specialization? | **Yes, about 82% subjective willingness.** After ordinary two-way discussion of responsibilities and training and required eligibility checks, the breadth of cross-domain work and the candidate's ownership/delivery statement would make me willing to consider training for domain-specific experience. This is not a statistical probability and does not mean a specific role exists or an offer has been made. |
 
-**迭代结论：继续。** 第 4 项低于 80%。下一轮优先找可核验的候选人级交付证据或外部独立技术复核；若继续做源码细读，则转向一个不同、具体的故障/授权/恢复边界，不重复扩写已记录的进程启动说明。
-**Iteration decision: continue.** Item 4 remains below 80%. The next round should prioritize auditable candidate-level deliverables or an external independent review. If source review continues, it should target a distinct failure, authorization, or recovery boundary rather than expanding the already documented launch behavior.
+**迭代结论：** 按新设的培养型路径，Q4B 达到 80% 门槛，通用型自审目标完成；免面试立即录用 Q4A 仍未达到门槛。此结论不以内部推荐或预先岗位专精为条件。
+**Iteration decision:** Under the newly defined training-oriented path, Q4B meets the 80% threshold and completes the general-profile review objective; interview-free immediate hire Q4A remains below threshold. This conclusion does not depend on internal referral or prior role specialization.

@@ -4,8 +4,8 @@ Recruiter FAQ
 ## 候选人的教育与技术方向是什么？
 ## What is the candidate's educational background and technical focus?
 
-作品集可核验的教育背景为英属哥伦比亚大学计算机科学学士，以及墨尔本大学计算机科学研究生阶段学习。项目主题包括桌面平台、运行时/进程边界、本地 AI 系统、Agent 工具、研究工程与科学软件。作品集没有说明毕业日期或目标职位。
-The portfolio states a BSc in Computer Science from the University of British Columbia and postgraduate Computer Science study at the University of Melbourne. Project themes include desktop platforms, runtime/process boundaries, local AI systems, agent tooling, research engineering, and scientific software. Graduation dates and target role are not stated.
+作品集可核验的教育背景为英属哥伦比亚大学计算机科学学士，以及墨尔本大学计算机科学研究生阶段学习。项目主题包括桌面平台、运行时/进程边界、本地 AI 系统、Agent 工具、研究工程与科学软件。该仓库是通用型个人介绍，不以单一目标职位筛选。
+The portfolio states a BSc in Computer Science from the University of British Columbia and postgraduate Computer Science study at the University of Melbourne. Project themes include desktop platforms, runtime/process boundaries, local AI systems, agent tooling, research engineering, and scientific software. This is a general personal introduction, not filtered for one target role.
 
 ## 3 分钟内应先看哪些材料？
 ## What should I read first in three minutes?
@@ -22,8 +22,8 @@ Each featured case links to a pinned source SHA, verification record, and eviden
 ## 哪些成果可归于候选人本人？
 ## Which outcomes are attributable to the candidate?
 
-当前资料没有可支持个人代码份额或量化业务影响的项目级审计记录。Throne 固定历史的 Git author 字段有 169 次提交记录，其中 166 次使用公开仓库所有者账号名；此为提交记录比例，不等同于工作量、代码量或成果归属。Throne 还存在一条 `Celestial Agent` 本地标签的文档提交，与“AI 只编码、枚举可行选项、自动化测试”的协作说明存在待核实差异。各案例贡献页披露可证范围和未知项，不能把测试/提交数字当作个人成果。详见[Throne 贡献记录](case-studies/celestial/contribution.md)。
-The available materials do not include project-level audit records that support individual code share or quantified business impact. Throne's pinned history has 169 Git author-field commit records, 166 using the public repository owner's handle; this is a commit-record proportion, not a measure of effort, code, or outcome ownership. Throne also has one documentation commit under a local `Celestial Agent` label, an unresolved discrepancy with the stated AI scope of coding, feasible-option enumeration, and automated testing only. Case contribution pages disclose verifiable scope and unknowns; test/commit counts are not personal outcomes. See the [Throne contribution record](case-studies/celestial/contribution.md).
+候选人于 2026-12-03 声明，其 GitHub 账号下所有仓库和项目均由本人所有并交付，例外为 `machine-learning-health` 与 `310database`。当前索引中前者对应 [Machine-Learning-for-Health-Group-Project](https://github.com/zhiheng-zhang-Mera/Machine-Learning-for-Health-Group-Project)；`310database` 与现有 [301DataBaseProject](https://github.com/zhiheng-zhang-Mera/301DataBaseProject) 是否为同一项目尚待确认。此为候选人自述，不等于逐项提交/工时/影响独立审计。Throne Git author 字段有 169 次记录，其中 166 次使用公开仓库账号名；该比例仍不等于工作量、代码量或成果影响。Throne 还有一条 `Celestial Agent` 标签的文档提交，与 AI 授权说明的关系待核。详见[个人贡献矩阵](PERSONAL-CONTRIBUTION-MATRIX.md)。
+On 2026-12-03, the candidate stated that they personally own and delivered every repository/project under their GitHub account, except `machine-learning-health` and `310database`. The first currently maps to [Machine-Learning-for-Health-Group-Project](https://github.com/zhiheng-zhang-Mera/Machine-Learning-for-Health-Group-Project); whether `310database` is the same as the existing [301DataBaseProject](https://github.com/zhiheng-zhang-Mera/301DataBaseProject) remains unconfirmed. This is a candidate self-report, not an independent audit of individual commits, effort, or impact. Throne's Git author field has 169 records, 166 using the public account handle; this still does not measure effort, code share, or outcome impact. One Throne documentation commit uses a `Celestial Agent` label whose relationship to the stated AI authorization remains unresolved. See the [personal contribution matrix](PERSONAL-CONTRIBUTION-MATRIX.md).
 
 六案中人工/Agent 角色陈述、旧材料冲突和外部贡献未知项集中见[个人贡献矩阵](PERSONAL-CONTRIBUTION-MATRIX.md)。特别是 Boss 与 DS-Hns 的旧文档曾把自验收/匿名审查归给 Agent，与后来明确的 Agent 授权范围不一致；Throne 另有一条 Agent author 标签文档提交。它们均保留为待核历史差异，而不是强行归类。
 See the [personal contribution matrix](PERSONAL-CONTRIBUTION-MATRIX.md) for human/Agent role statements, conflicts in older materials, and unknown external contributions across the six cases. In particular, older Boss and DS-Hns documents assigned self-acceptance/anonymous review to Agents, outside the later explicit Agent authorization; Throne also has one Agent-author-labeled documentation commit. These remain unresolved historical discrepancies rather than being forced into an attribution category.
@@ -82,11 +82,23 @@ They are results from a bounded post-launch observer. CRI's `HEALTHY` means a fi
 不能。核查于 2026-12-03，Celestial Throne 与 CRI 源仓库为私有，需所有者授权；Celestial Drug Simulator 源仓库为公开。作品集公开脱敏架构、结果和截图摘要，不包含 Throne/CRI 原始测试日志。请勿把私有仓库的 SHA 链接理解为公开可访问。
 No. As checked on 2026-12-03, the Celestial Throne and CRI source repositories are private and require owner-granted access; the Celestial Drug Simulator repository is public. The portfolio publishes redacted architecture, result, and screenshot summaries, not raw Throne/CRI test logs. SHA links to private repositories should not be mistaken for public access.
 
-## 作品集是否足以支持跳过面试直接录用？
-## Is the portfolio sufficient to support a direct hire without interviews?
+## 会跳过面试立刻录用吗？
+## Would I hire immediately without an interview?
 
-否。资料缺少目标职位、相关正式工作经历、经审计的个人交付归属、可量化业务成果、推荐人/身份核验信息和工作资格；作品集本身也记录若干未解决测试/安全问题。仓库关联一个公开 GitHub 账号，但没有个人邮箱/电话或保证可用的私信渠道。它可以支持是否邀请候选人进入进一步评估的判断，不能独立支撑跳过面试录用。
-No. The materials lack a target role, relevant formal employment history, audited individual attribution, quantified business outcomes, references/identity verification, and work eligibility; the portfolio also records unresolved test/security issues. A public GitHub account is linked to the repositories, but no personal email/phone or guaranteed private-messaging channel is provided. The portfolio can inform whether to invite the candidate to further evaluation, but cannot independently support a hire that skips interviews.
+目前倾向否，约 35%。通用介绍不要求候选人预先证明某一岗位专精，所有权与交付也已有候选人自述；但仅凭仓库无法直接判断实时协作、问题拆解和沟通表现，若干案例还记录了测试失败、安全边界及科学效度未验证。这个判断不以岗位特化或内部推荐为门槛，而是区分“材料足以发 offer”与“材料值得进入培养型 offer 流程”。
+For now, probably not, about 35%. A general introduction does not require prior proof of specialization in one role, and ownership/delivery has a candidate statement; however, repositories alone do not show live collaboration, problem decomposition, or communication, while several cases record test failures, security-boundary gaps, and unvalidated scientific validity. This judgment does not use role specialization or internal referral as a gate; it distinguishes immediate offer readiness from entry into a training-oriented offer path.
+
+## 即使没有岗位专精，是否愿意按培养型岗位发 offer？
+## Would I offer a training-oriented role without requiring prior specialization?
+
+愿意倾向较高，约 82%，前提是候选人完成常规的双向沟通、职责/培养安排与法定资格核验。跨领域项目组合显示出较强的学习广度，候选人也明确承担其账号下项目（两项例外除外）；这些信号适合通过岗前培训补足专项经验。内部推荐不纳入评估。82% 是本作品集编辑者的主观意愿估计，不是统计录用概率，也不代表已存在具体职位或已发 offer。
+Yes, with relatively high willingness, about 82%, provided there is ordinary two-way discussion, agreement on responsibilities/training, and required eligibility checks. The cross-domain portfolio suggests breadth for learning, and the candidate explicitly claims ownership/delivery of account projects (with two exceptions); these signals can support onboarding to fill domain-specific experience. Internal referral is not part of the assessment. The 82% is the portfolio editor's subjective willingness estimate, not a statistical hiring probability, and it does not imply that a specific job exists or an offer has been made.
+
+## 内部推荐会影响这项评估吗？
+## Does an internal referral affect this assessment?
+
+不会。是否愿意进入培养型 offer 流程根据公开项目、候选人自述和培养可行性判断；内部推荐不是评估标准。身份与工作资格仍属于实际雇佣流程中的常规核验。
+No. Willingness to consider a training-oriented offer is based on public projects, the candidate's statement, and training feasibility; internal referral is not an evaluation criterion. Identity and work eligibility remain routine employment checks.
 
 ## 如何联系候选人或索取补充材料？
 ## How can I contact the candidate or request additional material?
