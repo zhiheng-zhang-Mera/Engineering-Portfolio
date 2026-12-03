@@ -4,8 +4,10 @@
 ## 固定源码
 ## Pinned source
 
-- [公开仓库固定提交](https://github.com/zhiheng-zhang-Mera/Celestial-Research-Intelligence-CRI/tree/7ceeeb6c0862d3285839a0a17e4dad6d4081875f)
-- [Public repository at the pinned revision](https://github.com/zhiheng-zhang-Mera/Celestial-Research-Intelligence-CRI/tree/7ceeeb6c0862d3285839a0a17e4dad6d4081875f)
+- 源仓库 [Celestial-Research-Intelligence-CRI](https://github.com/zhiheng-zhang-Mera/Celestial-Research-Intelligence-CRI) 于 2026-12-03 核查为私有；公开招聘方需所有者授权，无法从公开网络检查该固定版本。
+- Source repository [Celestial-Research-Intelligence-CRI](https://github.com/zhiheng-zhang-Mera/Celestial-Research-Intelligence-CRI) was checked as private on 2026-12-03; public recruiters need owner-granted access and cannot inspect this revision from the public web.
+- 固定 SHA：`7ceeeb6c0862d3285839a0a17e4dad6d4081875f`。
+- Pinned SHA: `7ceeeb6c0862d3285839a0a17e4dad6d4081875f`.
 - Host 版本 `3.0.0`；策略 `cel-policy-20261009-v1`；脱敏 `cri.sanitize.v1`；提示模板 `cri.prompt.20261112.1`。
 - Host version `3.0.0`; policy `cel-policy-20261009-v1`; sanitization `cri.sanitize.v1`; prompt template `cri.prompt.20261112.1`.
 - 工具链：SDK 10.0.401；`net10.0`；`win-x64`。

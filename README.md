@@ -19,9 +19,12 @@ Engineering Portfolio
 ## 重点案例
 ## Featured case studies
 
+Celestial Throne、CRI 与 Drug Simulator 的关系和独立证据边界见[Celestial 系列导览](case-studies/celestial/series-overview.md)。
+See the [Celestial Series Overview](case-studies/celestial/series-overview.md) for how Throne, CRI, and Drug Simulator relate and where their evidence remains independent.
+
 | 案例 | 核验结果摘要 | Case | Verification snapshot |
 |---|---|---|---|
-| [Celestial Throne](case-studies/celestial/README.md) | 固定版本 537 项通过、7 项跳过；Release 构建无警告/错误；隔离桌面与 Runtime 启动。 | [Celestial Throne](case-studies/celestial/README.md) | 537 passed, 7 skipped at the pinned revision; Release build had no warnings/errors; isolated Desktop/Runtime startup. |
+| [Celestial Throne](case-studies/celestial/README.md) | 固定 payload：544 项中 535 通过、2 失败、7 跳过；Debug 构建 0 警告/错误；五个子产品实启，Android API 31 回环 Console 实机显示。 | [Celestial Throne](case-studies/celestial/README.md) | Pinned payload: 535 passed, 2 failed, 7 skipped of 544; Debug build had 0 warnings/errors; five subproducts launched and the loopback Console was shown on physical Android API 31. |
 | [Celestial Research Intelligence](case-studies/cri/README.md) | 固定版本 165 项通过、Release 构建无警告/错误；服务健康检查为 degraded（本机模型缺失）。 | [Celestial Research Intelligence](case-studies/cri/README.md) | 165 passed and Release build had no warnings/errors; health check was degraded because the local model was unavailable. |
 | [Celestial Drug Simulator](case-studies/drug-simulator/README.md) | 固定版本 109 项 Python 测试通过，并记录 UI 运行；不构成临床验证。 | [Celestial Drug Simulator](case-studies/drug-simulator/README.md) | 109 Python tests passed and a UI run was recorded; this is not clinical validation. |
 | [Codex Boss](case-studies/boss/README.md) | 类型检查、构建与原生冒烟通过；测试 3,673 通过、5 失败；执行授权门仍有风险。 | [Codex Boss](case-studies/boss/README.md) | Typecheck, build, and native smoke passed; 3,673 tests passed and 5 failed; the execution authorization gate remains a risk. |
@@ -46,6 +49,9 @@ These are existing records at each case's pinned revision, not claims about the 
 
 作品集不提供候选人的工作经历年限、正式雇佣记录、目标职位、所在地/工作授权或直接联系渠道；这些信息不能从项目仓库推断。AI agent 仅限编码、可行选择枚举和自动化测试，方案决策由人工完成。请先阅读 [FAQ](FAQ.md) 与 [各案例贡献记录](PROJECT-INDEX.md)；作品集证据不替代身份、推荐人或雇佣资格核验。
 This portfolio does not provide years of employment, formal employment history, a target role, location/work authorization, or a direct contact channel; these cannot be inferred from repositories. AI agents are limited to coding, enumerating feasible options, and automated testing; humans make solution decisions. Start with the [FAQ](FAQ.md) and [case contribution records](PROJECT-INDEX.md); portfolio evidence does not replace identity, reference, or employment-eligibility checks.
+
+**源码可访问性：** 核查于 2026-12-03，Celestial Throne 与 CRI 原始仓库为私有，Drug Simulator 为公开。前两案源码复核需仓库所有者授权；公开作品集中的架构、截图和结果摘要不含原始日志。
+**Source accessibility:** As checked on 2026-12-03, the original Celestial Throne and CRI repositories are private, while Drug Simulator is public. Source review for the first two cases requires owner-granted access; the public portfolio's architecture, screenshots, and result summaries do not include raw logs.
 
 本资料适合用于决定是否开展后续技术沟通；在缺少上述候选人信息与归属证据时，不足以支持跳过面试直接录用。
 This material can inform whether to begin further technical discussions. Without the missing candidate information and attribution evidence, it is insufficient to support a direct hire that skips interviews.

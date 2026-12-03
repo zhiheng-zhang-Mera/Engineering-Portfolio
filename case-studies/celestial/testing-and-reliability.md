@@ -1,35 +1,50 @@
 # 测试与可靠性记录
-# Testing and reliability record
+Testing and Reliability Record
 
-## 固定版本
-## Pinned version
+## 被测版本与环境
+## Tested revision and environment
 
-- 源码：`5f167c200778fd83dcf39cede80d98fa2079abb1`
-- Source revision: `5f167c200778fd83dcf39cede80d98fa2079abb1`.
-- .NET SDK 10.0.401，目标 `net10.0` / `win-x64`
-- .NET SDK 10.0.401; targets `net10.0` / `win-x64`.
-- 源码 README 标注为开发候选。
-- The source README labels this a development candidate.
+全量测试与发布 payload 绑定源码 SHA `f297825536cb097379a1a74d2751e9dfc66dc21a`；Windows x64、.NET SDK 10.0.401、目标 `net10.0`。2026-11-13 后的代码 HEAD `d11e7cb…` 有一个未纳入此全量结果的设备历史页帮助浮标，见[证据登记](evidence.md)。
+The full suite and published payload are bound to source SHA `f297825536cb097379a1a74d2751e9dfc66dc21a`; Windows x64, .NET SDK 10.0.401, target `net10.0`. The later code HEAD `d11e7cb…` adds one device-history help bubble that is not covered by this full-suite result; see the [evidence register](evidence.md).
 
-## 验证命令与结果
-## Verification commands and results
+## 自动化检查
+## Automated checks
 
-| 验证<br>Check | 环境/命令<br>Environment/command | 结果<br>Result |
+| 层级 | 命令/日志 | 结果 |
 |---|---|---|
-| 全量 .NET 测试 | 设置 `CELESTIAL_TEST_NODE=D:\Node_JS\node.exe`；`dotnet test tests\Celestial.Tests\Celestial.Tests.csproj -c Debug --no-restore -p:CelestialSourceSha=5f167c200778fd83dcf39cede80d98fa2079abb1 --nologo` | **537 通过、0 失败、7 跳过，544 总计**，退出码 0 |
-| Full .NET test suite | Set `CELESTIAL_TEST_NODE=D:\Node_JS\node.exe`; run `dotnet test tests\Celestial.Tests\Celestial.Tests.csproj -c Debug --no-restore -p:CelestialSourceSha=5f167c200778fd83dcf39cede80d98fa2079abb1 --nologo` | **537 passed, 0 failed, 7 skipped, 544 total**; exit code 0 |
-| Desktop Release 构建 | `dotnet build src\Celestial.Desktop\Celestial.Desktop.csproj -c Release --no-restore -p:CelestialSourceSha=5f167c200778fd83dcf39cede80d98fa2079abb1 --nologo` | 0 警告、0 错误 |
-| Desktop Release build | `dotnet build src\Celestial.Desktop\Celestial.Desktop.csproj -c Release --no-restore -p:CelestialSourceSha=5f167c200778fd83dcf39cede80d98fa2079abb1 --nologo` | 0 warnings, 0 errors |
-| 隔离 UI + Runtime | 独立 state scope、演示目录、回环 Mobile Console | `/api/status` 报告 `ONLINE`、固定 SHA、`loopbackOnly=true` |
-| Isolated UI + Runtime | Separate state scope, demo directory, loopback Mobile Console | `/api/status` reported `ONLINE`, the pinned SHA, and `loopbackOnly=true` |
-| 截屏 | 真实桌面窗口捕获 | [screenshot-runtime.png](screenshot-runtime.png)，总览页运行中、任务为空 |
-| Screenshot | Captured actual desktop window | [screenshot-runtime.png](screenshot-runtime.png), overview page running with no tasks |
+| Build | `dotnet build tests/Celestial.Tests/Celestial.Tests.csproj`；`_evidence/round2/dotnet-build.log` | Debug 构建成功，0 warning、0 error。 |
+| Build | `dotnet build tests/Celestial.Tests/Celestial.Tests.csproj`; `_evidence/round2/dotnet-build.log` | Debug build succeeded with 0 warnings and 0 errors. |
+| 全量自动测试 | `dotnet test ... -p:CelestialSourceSha=<payload SHA>`；`dotnet-test-full-final.log` | 544 项：535 通过、2 失败、7 跳过；7m20s，exit 1。 |
+| Full automated suite | `dotnet test ... -p:CelestialSourceSha=<payload SHA>`; `dotnet-test-full-final.log` | 544 total: 535 passed, 2 failed, 7 skipped; 7m20s, exit 1. |
+| 新功能聚焦测试 | `dotnet-test-new-features.log` | 原始输出 18/18 通过。证据 README 另报 24/24；原始日志没有命令/筛选条件，故暂时无法确认两次计数的测试范围是否一致。后续应保存命令、筛选条件与测试清单。 |
+| Focused new-feature tests | `dotnet-test-new-features.log` | Raw output shows 18/18 passed. The evidence README separately reports 24/24; without the command/filter in the raw log, it is not possible to tell whether both counts cover the same tests. Preserve the command, filter, and test list in future runs. |
 
-测试最初一次 Release 配置使用了测试辅助代码的 Debug Runtime 路径；另一次未设置仓库要求的 `CELESTIAL_TEST_NODE`。上述不是最终有效结果；最终报告的是依照仓库构建约束在 Debug 配置并设置变量后的运行。7 项为测试框架明确跳过，未计入通过数。
-An initial Release-config test used the test helper’s Debug Runtime path; another attempt omitted the repository-required `CELESTIAL_TEST_NODE`. Neither is the final result. The reported run used Debug configuration and set the required variable according to repository build constraints. Seven tests were explicitly skipped by the test framework and are not counted as passed.
+两项失败没有在本轮被修复。其一是测试 fixture 清理时目录仍被进程占用；其二是子进程测试固定 3 秒 timeout 与本机嵌套 PowerShell 启动耗时冲突。它们当前是测试可靠性/环境敏感失败，仍需在可重复环境修复或确认，不应简单归为“环境问题”后忽略。
+Neither failure was fixed in this round. One is a process retaining a directory during test-fixture cleanup; the other is a conflict between a fixed 3-second subprocess-test timeout and local nested PowerShell startup latency. These remain test-reliability/environment-sensitive failures to fix or reproduce in a controlled environment, not issues to dismiss as “environment-only.”
 
-## 可靠性实现观察和未测事项
-## Reliability observations and untested areas
+7 项 Skip 包含 Linux 原生能力、真实组播和需物理设备的 Peer 场景。跳过项不证明这些平台/场景可用。
+The seven skips include Linux-native capabilities, real multicast, and peer scenarios requiring physical devices. A skipped test does not establish platform/scenario support.
 
-源码有 Runtime 单实例互斥、状态目录锁、串行任务门、校验失败拒绝策略、审计 JSONL、独立 worker 和协议/哈希握手。此次未执行真实子项目任务、远程配对、断电恢复、压力、渗透或多设备兼容性测试。其他提交上的 CI/evidence 记录保留在[证据登记](evidence.md)，不并入固定 SHA 结果。
-The source includes Runtime single-instance mutexing, state-directory locks, a serial task gate, rejection of invalid state, JSONL auditing, isolated workers, and protocol/hash handshakes. This review did not run real subproject tasks, remote pairing, power-loss recovery, stress tests, penetration tests, or multi-device compatibility tests. CI/evidence records from other revisions are kept in the [evidence register](evidence.md) and are not included in the pinned-SHA results.
+## 本机运行验证
+## Local runtime verification
+
+- 桌面 Runtime 与移动 Console：状态接口为 `ONLINE`；Console `loopbackOnly=true`。
+- Desktop Runtime and mobile Console: status endpoint reported `ONLINE`; Console reported `loopbackOnly=true`.
+- 静态子项目目录发现五个已安装产品并成功启动；CRI `127.0.0.1:5381` 返回 HTTP 200/HEALTHY；另外四个通过真实窗口/运行进程观察。
+- Static subproject registry found five installed products and launched them; CRI returned HTTP 200/HEALTHY at `127.0.0.1:5381`; the other four were observed through actual windows/running processes.
+- 390×844 浏览器视口和 API 有命令/截图记录；Android API 31 真机通过 USB `adb reverse tcp:5390 tcp:5390` 显示同一回环 Console。后者不是 LAN/远程验证。
+- The 390×844 browser viewport and API have command/screenshot records; a physical Android API 31 device displayed the same loopback Console through USB `adb reverse tcp:5390 tcp:5390`. This is not LAN/remote verification.
+- 安装器在隔离临时根完成 CheckOnly、真实文件安装、快捷方式回读和卸载；payload 声明 self-contained。
+- Installer CheckOnly, file installation, shortcut read-back, and uninstall completed under an isolated temporary root; the payload is marked self-contained.
+
+## 截图与复现材料
+## Screenshots and reproduction artifacts
+
+作品集内只发布已遮蔽实例 UUID 的[移动 Console 截图](screenshot-mobile-console.png)。原始测试/安装/Android 日志、子进程 JSON 与其他截图保留在源项目 `_evidence/round2/`，本作品集不复制含本机路径、浏览器身份或调试数据的原始文件。应在具备同等环境时以固定 SHA 重跑；该建议不是已完成的第二机复现。
+Only the [mobile Console screenshot](screenshot-mobile-console.png) with its instance UUID redacted is published in this portfolio. Raw test/install/Android logs, subprocess JSON, and other screenshots remain in the source project's `_evidence/round2/`; this portfolio does not copy raw files containing local paths, browser identity, or debug data. Re-run at the pinned SHA in an equivalent environment; this recommendation is not evidence of a second-host reproduction.
+
+## 可靠性边界与后续验证
+## Reliability boundaries and follow-up verification
+
+源码包含串行任务调度、状态目录锁、JSONL 审计、子进程边界、产品进程真实退出/健康结果和移动 Console 的 loopback/Host/请求头检查。尚无本轮压力测试、断电/磁盘损坏恢复、完整故障注入、安全渗透、外部 Provider 调用、LAN Peer、多机 TLS 或签名发行验证。单机冒烟与自动化通过不能替代这些证据。
+The source includes serial task scheduling, state-directory locks, JSONL audit, subprocess boundaries, actual product-process exit/health results, and loopback/Host/request-header checks for the mobile Console. This round has no load tests, power-loss/disk-corruption recovery, full fault injection, penetration tests, external-provider calls, LAN peers, multi-host TLS, or signed-release verification. A local smoke test and automated passes do not replace those forms of evidence.

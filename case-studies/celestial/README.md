@@ -1,45 +1,139 @@
 # Celestial Throne
-# Celestial Throne
+Celestial Throne
 
-**领域：** 桌面工作台、运行时权威、设备与子项目协调
-**Focus:** Desktop workbench, runtime authority, and coordination of devices and subprojects
-**审阅源码：** [`5f167c200778fd83dcf39cede80d98fa2079abb1`](https://github.com/zhiheng-zhang-Mera/Celestial-Throne/tree/5f167c200778fd83dcf39cede80d98fa2079abb1)
-**Reviewed source:** [`5f167c200778fd83dcf39cede80d98fa2079abb1`](https://github.com/zhiheng-zhang-Mera/Celestial-Throne/tree/5f167c200778fd83dcf39cede80d98fa2079abb1)
+**领域：** Windows 桌面工作台、本机 Runtime、Celestial 子产品编排与移动控制台。
+**Focus:** Windows desktop workbench, local Runtime, Celestial subproduct orchestration, and a mobile console.
 
-## 项目概述
-## Overview
+**源码访问：** GitHub 将 [Celestial-Throne 仓库](https://github.com/zhiheng-zhang-Mera/Celestial-Throne)标记为私有（2026-12-03 核验）；外部招聘者需要仓库所有者授予权限。验证 payload 的源码 SHA 为 `f297825536cb097379a1a74d2751e9dfc66dc21a`。代码提交 [`d11e7cb2e12bc5c1c242c2d0e6618a1905b03212`](https://github.com/zhiheng-zhang-Mera/Celestial-Throne/commit/d11e7cb2e12bc5c1c242c2d0e6618a1905b03212)仅在 payload 后增加设备历史页标题帮助浮标；全量测试绑定 `f297…`，未声称在 `d11e…` 上重跑。第二轮证据提交为 [`77306834c6f2b7f0d20febf4b6e57d1753341289`](https://github.com/zhiheng-zhang-Mera/Celestial-Throne/commit/77306834c6f2b7f0d20febf4b6e57d1753341289)。GitHub `main` 后续在 2026-11-29 有仅修改根 README 的提交 [`5f167c200778fd83dcf39cede80d98fa2079abb1`](https://github.com/zhiheng-zhang-Mera/Celestial-Throne/commit/5f167c200778fd83dcf39cede80d98fa2079abb1)。本页只公开脱敏摘要，不公开源代码或原始私人运行日志。
+**Source access:** GitHub marks the [Celestial-Throne repository](https://github.com/zhiheng-zhang-Mera/Celestial-Throne) private (checked 2026-12-03); external recruiters need access granted by the owner. The source SHA for the verified payload is `f297825536cb097379a1a74d2751e9dfc66dc21a`. Code commit [`d11e7cb2e12bc5c1c242c2d0e6618a1905b03212`](https://github.com/zhiheng-zhang-Mera/Celestial-Throne/commit/d11e7cb2e12bc5c1c242c2d0e6618a1905b03212) adds only a device-history heading help bubble beyond the payload; full-suite results are bound to `f297…` and were not claimed as rerun on `d11e…`. The round-two evidence commit is [`77306834c6f2b7f0d20febf4b6e57d1753341289`](https://github.com/zhiheng-zhang-Mera/Celestial-Throne/commit/77306834c6f2b7f0d20febf4b6e57d1753341289). GitHub `main` later received a README-only commit on 2026-11-29, [`5f167c200778fd83dcf39cede80d98fa2079abb1`](https://github.com/zhiheng-zhang-Mera/Celestial-Throne/commit/5f167c200778fd83dcf39cede80d98fa2079abb1). This page publishes only a redacted summary, not source code or raw private run logs.
 
-Throne 是一套桌面工作台和本机运行时，不是会加载任意插件程序集的通用插件宿主。Avalonia 桌面壳、Presentation 客户端、Platform 服务、Runtime 执行权威和 Contracts 协议分层。桌面端经具名管道连接 Runtime，并校验产品/协议/安装/设备/工作区/source SHA 与产物哈希；Runtime 通过全局互斥和状态文件锁约束单实例。
-Throne is a desktop workbench with a local runtime, not a generic plugin host that loads arbitrary plugin assemblies. The Avalonia desktop shell, Presentation client, Platform services, Runtime execution authority, and Contracts protocol are separated. Desktop connects to Runtime over named pipes and checks product/protocol/installation/device/workspace/source SHA and artifact hashes; Runtime enforces a single instance with a global mutex and state-file lock.
+## 问题与设计
+## Problem and design
 
-本地任务由 Runtime 持久化输入、状态、尝试和回复，按串行调度门执行；损坏或不兼容状态会拒绝而非静默伪造。跨产品入口来自静态子项目定义表：对安装的独立产品检查并启动独立 OS 进程，显式传入参数并如实回报缺失、失败或退出状态。它不是动态模块扫描。Mobile Console 是回环绑定的只读状态 API 加受令牌保护的启动命令。
-Runtime persists local task input, state, attempts, and replies, and executes them through a serial scheduling gate; corrupt or incompatible state is rejected rather than silently fabricated. Cross-product entry points come from a static subproject-definition table: installed standalone products are checked and launched as separate OS processes with explicit arguments, and missing, failed, or exited states are reported truthfully. This is not dynamic module scanning. Mobile Console combines a loopback-bound read-only status API with a token-protected launch command.
+Throne 把本机 AI/工程工具与多个独立 Celestial 产品放进一个可观测的桌面入口，同时让持久任务状态归属于后台 Runtime。它不是动态插件宿主：Avalonia Desktop 通过 Presentation/Platform 客户端和具名管道请求唯一 Runtime；静态产品表只启动安装目录中各自独立的 OS 进程，并返回实际缺失、失败、窗口或健康状态。
+Throne brings local AI/engineering tools and multiple independent Celestial products into one observable desktop entry point while keeping durable task state in a background Runtime. It is not a dynamic plugin host: the Avalonia Desktop uses Presentation/Platform clients and named pipes to reach the single Runtime; a static product table launches separate OS processes from their install directories and reports actual missing, failed, window, or health states.
 
-## 架构与设计
-## Architecture and design
+Celestial 项目仓库将它定位为冻结项目 Utopia 的独立后继重构与迭代，面向连接多设备、服务、Agent 和外部应用的个人工作台；当前仍标记为开发候选，独立 GUI 验收和其它发布门槛没有闭合。此关系说明项目背景，不代表 Utopia 已整体迁入或产品达到正式发布状态。
+The Celestial repository describes this as an independent successor refactor/iteration of frozen project Utopia, intended as a personal workbench connecting devices, services, agents, and external applications. It remains a development candidate, with independent GUI acceptance and other release gates incomplete. This explains project context; it does not claim that Utopia was fully migrated or that the product is release-ready.
 
-见[系统设计](system-design.md)、[关键决策](design-decisions.md)、[架构图](architecture.mmd)和[系统流程](system-flow.mmd)。运行时负责持久任务和设备执行，桌面负责交互与请求；托盘关闭窗口只隐藏窗口，不停止后台工作。子项目、任务 worker 与 Runtime 以进程/协议边界隔离。
-See [system design](system-design.md), [key decisions](design-decisions.md), the [architecture diagram](architecture.mmd), and the [system flow](system-flow.mmd). Runtime owns durable tasks and device execution, while desktop handles interaction and requests; closing the tray window hides it without stopping background work. Subprojects and task workers are isolated from Runtime by process/protocol boundaries.
+2026-11 的本轮扩展还包括 79 条静态帮助浮标、只绑定 `127.0.0.1:5390` 的移动控制台，以及通过 Android WebView 访问该回环控制台的入口。移动控制台能读运行/安装状态、读取金融账本文件元数据，并启动已安装子产品；不会返回账户/交易内容，也不开放 LAN/公网管理。实机 Android 路径经 `adb reverse`，不代表无线局域网可达。
+The November 2026 round also added 79 static help bubbles, a mobile console bound only to `127.0.0.1:5390`, and an Android WebView entry to that loopback console. The console reads runtime/install status, reads local finance-ledger file metadata, and launches installed subproducts; it does not return account/transaction contents or expose LAN/public management. Android was connected through `adb reverse`, which does not establish wireless-LAN reachability.
 
-## 验证摘要
-## Verification summary
+## 架构图
+## Architecture diagram
 
-- 固定提交：`5f167c200778fd83dcf39cede80d98fa2079abb1`；SDK 10.0.401；目标 `net10.0`；平台 `win-x64`；源码 README 将其标为开发候选。
-- Pinned revision: `5f167c200778fd83dcf39cede80d98fa2079abb1`; SDK 10.0.401; target `net10.0`; platform `win-x64`; the source README labels it a development candidate.
-- 按仓库约束设置 `CELESTIAL_TEST_NODE=D:\Node_JS\node.exe` 后执行 Debug 测试：**537 通过、0 失败、7 跳过（544 项）**。
-- Debug tests were run after setting the repository-required `CELESTIAL_TEST_NODE=D:\Node_JS\node.exe`: **537 passed, 0 failed, 7 skipped (544 total)**.
-- Desktop Release 构建：**0 警告、0 错误**。
-- Desktop Release build: **0 warnings, 0 errors**.
-- 隔离启动桌面与 Runtime，Mobile Console `/api/status` 报告 `ONLINE`、固定 SHA、`loopbackOnly=true`。
-- In an isolated desktop and Runtime launch, Mobile Console `/api/status` reported `ONLINE`, the pinned SHA, and `loopbackOnly=true`.
-- [运行截图](screenshot-runtime.png)为当前固定版本桌面总览，显示运行中和空任务列表，不含个人路径或设备标识。
-- The [runtime screenshot](screenshot-runtime.png) shows the desktop overview at this pinned revision, running with an empty task list and no personal paths or device identifiers.
+```mermaid
+flowchart LR
+  U[用户 / User] --> D[Desktop<br/>Avalonia 窗口与托盘 / window and tray]
+  D --> P[Presentation<br/>ViewModels 与客户端 / ViewModels and clients]
+  P -->|具名管道 / Named Pipes| R[Runtime<br/>持久任务与设备执行权威 / durable task and device authority]
+  P --> L[Platform 服务 / Platform services]
+  L --> R
+  R --> S[(工作区状态 / workspace state)]
+  R --> A[(JSONL 审计 / JSONL audit)]
+  R --> W[隔离 Worker / isolated worker]
+  W --> X[已授权 Provider / configured provider]
+  D --> H[HelpCatalog<br/>79 条静态帮助 / static help]
+  D --> SP[静态子产品目录 / static product registry]
+  SP -->|显式 argv，独立 OS 进程 / explicit argv, separate OS process| C[CRI · Butler · Finance · CFE · Drug Simulator]
+  L --> M[MobileConsoleServer<br/>127.0.0.1:5390]
+  M -->|GET 状态/目录；受保护 POST 启动 / GET status/catalog; guarded POST launch| SP
+  M --> F[只读金融文件元数据 / read-only finance file metadata]
+  A11Y[Android WebView] -->|本机 adb reverse 验证 / locally verified via adb reverse| M
+```
 
-## 贡献、限制与证据
-## Contribution, limitations, and evidence
+节点和边界来自固定源码；这张图描述代码结构，不表示外部 Provider、LAN peer 或所有子产品在同一轮均被验证。
+Nodes and boundaries come from the pinned source. The diagram describes code structure; it does not imply that external providers, LAN peers, or all subproducts were verified in the same run.
 
-本次在固定 SHA 上执行验证；较新提交的仓库报告不混入此处结论。见[证据登记](evidence.md)、[验证记录](testing-and-reliability.md)、[贡献记录](contribution.md)及[安全与限制](security-and-limitations.md)。AI agent 的范围为编码实现、可行选择枚举、自动化测试；方案选择和最终决策由人工完成。未提供可核验工时或代码归属数据，因此不估算贡献百分比。
-Verification was performed at the pinned SHA; reports for newer commits are not mixed into these conclusions. See the [evidence register](evidence.md), [verification record](testing-and-reliability.md), [contribution record](contribution.md), and [security and limitations](security-and-limitations.md). The AI agent’s scope is coding, enumerating feasible choices, and automated testing; humans make the solution and final decisions. Auditable time or code-attribution data is unavailable, so no contribution percentage is estimated.
+## 系统运行流程
+## System runtime flow
 
-12 个源码级技术问答见[技术问答](technical-qa.md)。本次没有执行外部子项目、远端设备配对、网络暴露或性能测试；7 项跳过测试应按仓库测试条件理解，不折算为通过。
-See [technical Q&A](technical-qa.md) for 12 source-level questions. This review did not run external subprojects, pair remote devices, expose the network, or test performance. The 7 skipped tests are reported according to the test runner and are not counted as passes.
+下图呈现持久任务调用与 Android 移动控制台启动子产品两条路径。可下载的 Mermaid 源文件：[system-flow.mmd](system-flow.mmd)。
+The diagram below shows the durable-task path and the Android mobile-console subproject-launch path. Mermaid source: [system-flow.mmd](system-flow.mmd).
+
+```mermaid
+sequenceDiagram
+  participant U as 用户 / User
+  participant D as Desktop 桌面端 / Desktop
+  participant R as Runtime 运行时 / Runtime
+  participant S as 状态与审计 / State and audit
+  participant W as 隔离 Worker / Isolated worker
+  participant A as Android WebView
+  participant M as Mobile Console 127.0.0.1:5390
+  participant P as 静态子项目目录 / Static product registry
+  participant C as 独立 Celestial 产品 / Separate Celestial product
+  U->>D: 创建本地任务 / Create local task
+  D->>R: 命名管道请求，校验协议/设备/工作区/SHA/哈希 / Named-pipe request with protocol/device/workspace/SHA/hash checks
+  R->>S: 校验并持久化任务 / Validate and persist task
+  R->>R: 串行调度并创建 Attempt / Schedule serially and create attempt
+  R->>W: 启动独立执行进程 / Start isolated execution process
+  W-->>R: 回复、失败或退出状态 / Reply, failure, or exit state
+  R->>S: 保存结果与 JSONL 审计 / Persist result and JSONL audit
+  R-->>D: 返回权威 Runtime 状态 / Return authoritative Runtime state
+  D-->>U: 显示状态 / Display status
+  A->>M: 本机 adb reverse 请求 / Local adb reverse request
+  M->>M: 校验 loopback 地址、Host 与端口 / Validate loopback address, Host, and port
+  A->>M: GET status/catalog / GET status/catalog
+  M-->>A: ONLINE 与安装状态 / ONLINE and install status
+  A->>M: POST launch + X-Celestial-Console: 1 / POST launch + X-Celestial-Console: 1
+  M->>P: 校验产品 ID 与安装路径 / Validate product ID and install path
+  P->>C: 显式 argv 启动独立 OS 进程 / Launch separate OS process with explicit argv
+  C-->>P: PID、窗口/健康或退出结果 / PID, window/health, or exit result
+  P-->>M: 结构化启动结果 / Structured launch result
+  M-->>A: 显示成功或真实失败原因 / Display success or actual failure reason
+  Note over A,M: 非回环请求拒绝；Android 经 USB adb reverse 实测，未测试 LAN / Non-loopback requests are rejected; Android was tested over USB adb reverse, not LAN
+```
+
+## 核心工程选择
+## Key engineering choices
+
+- **Runtime 为状态权威：** Desktop 隐藏或重启不应让持久任务状态依附窗口进程；代价是 Runtime 成为本机关键服务。
+  **Runtime owns state:** durable task state should not depend on the Desktop window process; the trade-off is that Runtime becomes a critical local service.
+- **固定产品目录、进程隔离：** 子产品经显式定义、路径检查和参数启动；不扫描或加载任意插件代码，换来需手动登记产品。
+  **Fixed product registry and process isolation:** subproducts use explicit definitions, path checks, and arguments; arbitrary plugin code is neither scanned nor loaded, at the cost of manual registration.
+- **移动入口回环优先：** HTTP server 只绑定 IPv4 loopback；Android 通过 `adb reverse` 访问。这样缩小网络面，但不提供远程或 LAN 控制。
+  **Loopback-first mobile entry:** the HTTP server binds only IPv4 loopback; Android accesses it through `adb reverse`. This narrows the network surface but provides no remote or LAN control.
+- **帮助文本静态化：** 每个关键输入/输出附近给出本机数据去向和授权说明，不调用模型或网络；文本需随功能改动维护。
+  **Static help content:** key inputs/outputs have nearby explanations of local data flow and authorization, with no model/network call; the text must be maintained as features change.
+
+## 可核验证据（固定 payload）
+## Verifiable evidence (pinned payload)
+
+- 环境：Windows x64、.NET SDK `10.0.401`、目标 `net10.0`；payload SHA `f297825536cb097379a1a74d2751e9dfc66dc21a`，自包含产物 657 个文件。
+  Environment: Windows x64, .NET SDK `10.0.401`, target `net10.0`; payload SHA `f297825536cb097379a1a74d2751e9dfc66dc21a`, with 657 files in the self-contained artifact.
+- Debug 构建日志：0 警告、0 错误。全量测试：544 项中 535 通过、2 失败、7 跳过，用时 7 分 20 秒；失败为临时目录释放竞态和 3 秒进程超时/本机 PowerShell 启动耗时冲突，未经修复或重写。
+  Debug build log: 0 warnings and 0 errors. Full suite: 535 passed, 2 failed, 7 skipped out of 544 in 7m20s. Failures were a temporary-directory disposal race and a conflict between a 3-second process timeout and local PowerShell startup latency; they were not rewritten or hidden.
+- 新增功能定向测试的随附原始日志显示 **18/18 通过**。证据包 README 另报 24/24；日志未包含命令/筛选条件，因此无法确认两项数字是否覆盖同一范围。本作品集引用原始日志的 18/18，并将范围/计数差异列为证据缺口。
+- The attached raw log for focused new-feature tests shows **18/18 passed**. The evidence README separately reports 24/24; the log does not include its command/filter, so it is unclear whether the two counts cover the same scope. This portfolio uses 18/18 from the raw output and records the scope/count discrepancy as an evidence gap.
+- 真实本机运行：桌面和移动 Console 返回 `ONLINE`；五个已安装子产品均真实启动（CRI HTTP 200，其余通过窗口/运行进程观察）；临时根安装、快捷方式回读和卸载均成功。
+  Actual local run: Desktop and mobile Console reported `ONLINE`; all five installed subproducts launched (CRI returned HTTP 200; the others were observed through windows/running processes); temporary-root installation, shortcut read-back, and uninstall succeeded.
+- Android：API 31 实机通过 USB `adb reverse` 打开 Console；APK `0.1.0-local`，`minSdk 26` / `targetSdk 36`。仅证明该实机回环入口，不证明 LAN、签名发布或其他 Android 版本。
+  Android: a physical API 31 device opened the Console through USB `adb reverse`; APK `0.1.0-local`, `minSdk 26` / `targetSdk 36`. This verifies only the device's loopback entry, not LAN, signed release, or other Android versions.
+- 79 条静态帮助条目；功能定向 UI/Platform 测试原始日志 18/18。安装器 CheckOnly、安装和卸载均返回成功；产物声明 self-contained。
+  79 static help entries; raw focused UI/Platform test log 18/18. Installer CheckOnly, install, and uninstall returned success; the artifact is marked self-contained.
+
+### 脱敏运行截图
+### Redacted runtime screenshot
+
+实例 UUID 已遮蔽；截图保留移动控制台状态、五个子项目和固定源码短 SHA。画面来自 390×844 视口实测，不是设计稿。
+The instance UUID has been redacted; the mobile-console status, five subprojects, and short pinned source SHA remain visible. This is a captured 390×844 viewport, not a mockup.
+
+![Celestial Throne 移动控制台脱敏截图](screenshot-mobile-console.png)
+
+## 个人贡献与边界
+## Individual contribution and boundaries
+
+固定历史中 Git 作者字段记录 169 次提交：166 次署名为公开仓库所有者账号（98.2%），另有 2 次 `lead` 本地标签、1 次 `Celestial Agent` 本地标签。该数字是提交记录计数，不是代码量、工时、设计影响或个人产出占比；签名和其他标签的身份映射也未逐项验证。尤其 `Celestial Agent` 标签的一次提交只改安装器文档，与当前“AI 仅编码、枚举可行选择和自动化测试”的协作范围说法不完全一致，历史身份/审批记录不足，故单独披露为待核实项。
+The pinned history records 169 commits by Git author field: 166 under the public repository owner's account (98.2%), two under a local `lead` label, and one under a local `Celestial Agent` label. This is a commit-record count, not code share, hours, design influence, or individual output. Signatures and identity mappings for the other labels have not been verified item by item. In particular, the one commit under `Celestial Agent` changes installer documentation and does not fully align with the stated collaboration scope of AI limited to coding, feasible-option enumeration, and automated testing; historical identity/approval records are insufficient, so this is disclosed as unresolved.
+
+项目负责人陈述的职责边界是：人负责产品方向、架构/UI 取舍、需求优先级、最终选择与验收；AI agent 仅编码、枚举可行方案、编写/运行自动化测试。本作品集的源码复核、验证归纳和文档写作属于当前作品集维护，不计作原项目历史开发成果。详见[贡献记录](contribution.md)。
+The project owner's stated responsibility split is: humans own product direction, architecture/UI trade-offs, priorities, final choices, and acceptance; AI agents only code, enumerate feasible options, and write/run automated tests. This portfolio's source review, evidence synthesis, and documentation are current portfolio maintenance, not historical project implementation. See the [contribution record](contribution.md).
+
+## 限制与尚未验证
+## Limits and unverified work
+
+全量测试仍有 2 项失败、7 项跳过；构建为 Debug 日志，并未证明 Release 构建。未运行外部/付费模型、正式双机 TLS、Android LAN 发现、macOS/Linux、性能/渗透、GUI 录像验收，或新主机在线下载安装。项目 README 将产品标为开发候选；没有正式发布签名或生产运行证据。
+The full suite still has two failures and seven skips; the captured build is Debug and does not prove a Release build. External/paid models, formal two-host TLS, Android LAN discovery, macOS/Linux, performance/penetration testing, GUI video acceptance, and online installation on a clean host were not run. The project README labels the product a development candidate; no signed release or production-operation evidence is provided.
+
+详见[系统设计](system-design.md)、[关键决策](design-decisions.md)、[验证记录](testing-and-reliability.md)、[安全与限制](security-and-limitations.md)、[证据登记](evidence.md)和[源码级技术问答](technical-qa.md)。
+See [system design](system-design.md), [key decisions](design-decisions.md), [verification record](testing-and-reliability.md), [security and limitations](security-and-limitations.md), [evidence register](evidence.md), and [source-level technical Q&A](technical-qa.md).

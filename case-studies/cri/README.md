@@ -3,8 +3,8 @@
 
 **领域：** 本地优先研究编排、隐私策略与可审计任务执行
 **Focus:** Local-first research orchestration, privacy policy, and auditable task execution
-**审阅源码：** [`7ceeeb6c0862d3285839a0a17e4dad6d4081875f`](https://github.com/zhiheng-zhang-Mera/Celestial-Research-Intelligence-CRI/tree/7ceeeb6c0862d3285839a0a17e4dad6d4081875f)
-**Reviewed source:** [`7ceeeb6c0862d3285839a0a17e4dad6d4081875f`](https://github.com/zhiheng-zhang-Mera/Celestial-Research-Intelligence-CRI/tree/7ceeeb6c0862d3285839a0a17e4dad6d4081875f)
+**审阅源码：** 私有仓库 [Celestial-Research-Intelligence-CRI](https://github.com/zhiheng-zhang-Mera/Celestial-Research-Intelligence-CRI)，固定 SHA `7ceeeb6c0862d3285839a0a17e4dad6d4081875f`（2026-12-03 核查；公开读者需所有者授权，无法直接复现）。
+**Reviewed source:** Private repository [Celestial-Research-Intelligence-CRI](https://github.com/zhiheng-zhang-Mera/Celestial-Research-Intelligence-CRI), pinned SHA `7ceeeb6c0862d3285839a0a17e4dad6d4081875f` (checked 2026-12-03; public readers need owner-granted access and cannot reproduce directly).
 
 ## 项目概述
 ## Overview

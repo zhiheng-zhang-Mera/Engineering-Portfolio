@@ -16,8 +16,8 @@
 - Chinese source-based architecture and design notes, system-flow diagrams, design decisions, security boundaries, contribution statements, and technical Q&A have been added for Celestial Drug Simulator, CRI, and Celestial Throne.
 - CRI 固定提交 `7ceeeb6c0862d3285839a0a17e4dad6d4081875f`：165/165 项测试通过，Release 构建无警告/错误；隔离 Host 健康 API 返回 200，但本机模型不可用且未提交研究任务。
 - CRI pinned revision `7ceeeb6c0862d3285839a0a17e4dad6d4081875f`: all 165 tests passed and the Release build had no warnings or errors. The isolated Host health API returned 200, but the local model was unavailable and no research task was submitted.
-- Throne 固定提交 `5f167c200778fd83dcf39cede80d98fa2079abb1`：537 项通过、7 项跳过、0 项失败；Desktop Release 构建无警告/错误，隔离运行时在线。
-- Throne pinned revision `5f167c200778fd83dcf39cede80d98fa2079abb1`: 537 tests passed, 7 were skipped, and 0 failed. The Desktop Release build had no warnings or errors, and the isolated runtime was online.
+- 此前作品集草案曾将 Throne `5f167c2…` 写为 537 通过、7 跳过；该 SHA 当前不在本机原始仓库可达历史中，相关结论已被新证据轮替代，不再作为现行项目结果引用。
+- An earlier portfolio draft reported 537 passes and 7 skips for Throne `5f167c2…`; this SHA is no longer reachable in the local original-repository history. That claim has been superseded by a new evidence round and is no longer cited as the current project result.
 - Drug Simulator 固定提交 `a2d2be8151cc962228bb6e3d86ad1bcabe511e76`：保留已执行的 109 项 Python 测试和桌面运行记录；新增系统说明与限制，不夸大科学有效性。
 - Drug Simulator pinned revision `a2d2be8151cc962228bb6e3d86ad1bcabe511e76`: the 109 executed Python tests and desktop run record are retained; system notes and limitations were added without overstating scientific validity.
 - 三个案例均新增脱敏的真实运行截图；贡献记录限定为人工决策、agent 编码/可行选择枚举/自动化测试，不根据责任标签数量推断比例。
@@ -38,3 +38,25 @@
 
 - 全部 67 份 Markdown 文档与 10 张 Mermaid 图均已整理为中文在前、英文紧随的双语内容；保留代码、标识符、命令、版本和证据原值。
 - All 67 Markdown documents and 10 Mermaid diagrams are now bilingual, with Chinese first and English immediately after; code, identifiers, commands, versions, and evidence values are preserved.
+
+## v0.5 — Celestial Throne 第二轮证据整理
+## v0.5 — Celestial Throne round-two evidence update
+
+- Throne 案例对齐 payload `f297825536cb097379a1a74d2751e9dfc66dc21a`：544 项中 535 通过、2 失败、7 跳过；Debug 构建 0 警告/错误；五个子产品实启、Android API 31 经 `adb reverse` 访问回环 Console。报告与原始日志的聚焦测试数 24/24 vs 18/18 明确标为待核对。
+- The Throne case is aligned to payload `f297825536cb097379a1a74d2751e9dfc66dc21a`: 535 passed, 2 failed, 7 skipped of 544; Debug build had 0 warnings/errors; five subproducts launched and Android API 31 reached the loopback Console through `adb reverse`. The focused-test count mismatch (24/24 in report vs 18/18 in raw log) is explicitly left for reconciliation.
+- 更新架构/系统流程图、脱敏实机截图、系统设计、贡献作者字段统计及技术问答；未将作者字段百分比表述为个人代码份额。
+- Updated architecture/system-flow diagrams, a redacted physical-device screenshot, system design, Git author-field contribution counts, and technical Q&A; author-field percentages are not presented as personal code share.
+- 第三轮招聘视角自审：继续阅读 92%、深入技术沟通 86%、FAQ 92%、跳过面试直接录用 12%（否）；免面试录用门槛 80% 未达到。
+- Third recruiter-view iteration: 92% would continue reading, 86% would consider a technical discussion, 92% FAQ coverage, and 12% willingness to hire without interviews (no); the 80% interview-free-hire threshold is not met.
+- 第四轮 HR 复核已同步修正首页、FAQ 与修订历史中的 Throne 版本/测试记录；评分为扫读 92%、技术沟通 86%、FAQ 95%、免面试录用 12%（否），继续迭代。
+- The fourth recruiter review synchronized Throne revision/test records across the home page, FAQ, and changelog; scores are 92% quick-scan continuation, 86% technical-discussion interest, 95% FAQ coverage, and 12% interview-free hire intent (no), so iteration continues.
+- 第五轮新增 Celestial 系列导览，区分 Throne、CRI、Drug Simulator 的职责、独立版本与真实集成边界；FAQ 增加对应说明。HR 自审为扫读 94%、深入沟通 88%、FAQ 96%、免面试录用 12%（否）。
+- The fifth round adds a Celestial series guide distinguishing Throne, CRI, and Drug Simulator roles, separate revisions, and verified integration boundaries; the FAQ adds the same clarification. Recruiter self-review scores are 94% quick-scan continuation, 88% deeper-discussion interest, 96% FAQ coverage, and 12% interview-free hire intent (no).
+
+## v0.6 — Celestial 源可见性校准
+## v0.6 — Celestial source-visibility calibration
+
+- 依据已认证 GitHub 仓库元数据确认 Throne/CRI 为私有、Drug Simulator 为公开；修正此前 CRI “公开 main”措辞，并在案例、系列导览、首页和 FAQ 显示访问限制。
+- Authenticated GitHub repository metadata confirms Throne/CRI are private and Drug Simulator is public; the prior “public main” wording for CRI was corrected, and access limits are shown in the cases, series guide, home page, and FAQ.
+- 第六轮 HR 自审：扫读 94%、深入沟通 85%、FAQ 97%、免面试录用 8%（否）；低于 80% 门槛，继续迭代。
+- Sixth recruiter review: 94% quick-scan continuation, 85% deeper-discussion interest, 97% FAQ coverage, and 8% interview-free hire intent (no); below the 80% threshold, so iteration continues.

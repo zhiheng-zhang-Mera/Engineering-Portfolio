@@ -57,3 +57,91 @@ Reviewing the six featured contribution pages confirms engineering boundaries, v
 
 **迭代结论：继续，但需要候选人级证据。** 对真实雇用判断而言，现有仓库审阅已达到诚实表述上限。要有效提高第 4 项，候选人需要提供并确认目标岗位、经历时间线、本人负责的交付及可核验指标、团队/AI 归属、推荐/联系渠道和工作资格；另需对失败用例与安全风险给出修复后固定版本证据。未补齐前，“跳过面试直接录用”维持低意愿，不应由作品集编辑者臆造数字提高评分。
 **Iteration decision: continue, but candidate-level evidence is required.** For an actual hiring decision, the current repository review has reached the limit of what can be stated honestly. To materially raise item 4, the candidate must provide and confirm a target role, experience timeline, owned deliverables and verifiable metrics, team/AI attribution, references/contact, and work eligibility. Failed cases and security risks also need fixed-revision evidence after remediation. Until then, interview-free hiring intent remains low; the portfolio editor should not invent figures to inflate it.
+
+## 第 3 轮：Celestial Throne 源码与第二轮运行证据
+## Iteration 3: Celestial Throne source and round-two runtime evidence
+
+### 本轮核查与改进
+### Review and changes this round
+
+回到本机原始 Celestial-Throne 仓库，复核 payload `f297825…`、后续 code HEAD 与第二轮原始证据包；发现旧作品集引用的 SHA 已不是本机仓库可达对象，并且旧测试计数与较新证据冲突。已将案例版本锚定到 payload SHA，分开标示后续代码/文档 HEAD，按测试日志更正结果（535 通过、2 失败、7 跳过；聚焦日志 18/18）。补充了五个子项目真实启动、Android API 31 `adb reverse` 实机、回环网络规则、安装器与 79 条帮助目录；更新 Mermaid 架构/流程图，并加入遮蔽实例 UUID 的 390×844 截图。Git author 字段统计也纳入贡献页，同时揭示一条 Agent 标签的文档提交与现行协作边界不一致。
+The local original Celestial-Throne repository, payload `f297825…`, later code HEAD, and round-two raw evidence were re-reviewed. The previous portfolio SHA was no longer reachable in the local repository, and newer evidence conflicted with old test counts. The case now anchors to the payload SHA and separates later code/documentation HEADs; test results were corrected from raw logs (535 passed, 2 failed, 7 skipped; focused log 18/18). The case adds actual launches of five subprojects, Android API 31 `adb reverse`, loopback network rules, installer evidence, and the 79-entry help catalog; Mermaid architecture/flow diagrams were updated and a 390×844 screenshot with its instance UUID redacted was added. Git author-field counts were added, along with an explicit discrepancy for one agent-labeled documentation commit.
+
+### 第 3 轮 HR 复核
+### Iteration 3 recruiter re-review
+
+| 核心问题 | 复核结果 |
+|---|---|
+| 1. 3 分钟扫视后愿意继续看吗？ | **是，约 92%。** 六案摘要可比较；Throne 案例能从架构、测试失败、真实启动一路点到脱敏截图与版本 SHA。 |
+| 2. 5–7 分钟后档案是否足够吸引？ | **是，约 86%（愿意约进一步技术沟通）。** 案例从静态描述提升为源码/版本/运行证据；Android、安装器、5/5 子产品增加实际工程可信度。但 2 项测试失败、证据包计数冲突和 AI author 标签归属差异削弱成熟度判断。 |
+| 3. FAQ 能否回答我会问的问题？ | **作品集问题大多可答，约 92%。** 测试结果、失败原因、版本、网络范围、AI/人工职责、归属计数和未验证项都可定位；仍无目标岗位、雇佣经历/年限、业务影响、推荐/资格和候选人联系信息。 |
+| 4. 是否愿意基于档案跳过面试直接录用？ | **否，约 12%。** 新增证据提高了是否愿意联系的判断，但不能替代岗位匹配、个人问题解决能力实测、完整可归属交付及工作经历/资格核验。当前仍有未解决测试失败和来源记录矛盾；没有足够基础作免面试聘用决定。 |
+
+**迭代结论：继续。** 第 4 项远低于 80%。下一步可独立推进的工作是修正所有 Celestial 案例入口和索引中的旧版本/指标、把这轮证据链接带入项目索引；工程失败修复需在原项目源码仓库进行并重新固定版本验证。候选人经历、目标职位、联系方式等需本人确认，不能继续靠公开仓库补造。
+**Iteration decision: continue.** Item 4 remains well below 80%. Independent next work is to correct stale Celestial revision/metric references across portfolio entry points and expose this evidence from the project index; fixing engineering failures must happen in the original source repository and be re-pinned/reverified. Candidate experience, target role, and contact details require the candidate's confirmation and cannot be fabricated from public repositories.
+
+## 第 4 轮：全局入口、版本边界与复现信息
+## Iteration 4: global entry points, revision boundaries, and reproducibility
+
+### 本轮改进
+### Changes this round
+
+将首页 Throne 测试摘要更新为 535/2/7 与 Debug build，不再保留过时的 537 全通过/Release 描述；FAQ 补上聚焦测试 18/24 范围不确定、Git author 统计和 Agent 文档标签差异；CHANGELOG 标明旧记录已被替代。证据页还明确指出完整测试命令/筛选参数没有被保留，避免给出假复现命令；Android APK 版本与 SHA-256 已记录。
+The home-page Throne snapshot now reports 535/2/7 and the Debug build, replacing the stale 537-all-pass/Release wording. FAQ now explains the uncertainty around focused-test scope (18 vs 24), Git author counts, and the agent-labeled documentation discrepancy; the changelog marks the older record as superseded. The evidence page also states that the full test command/filter was not retained instead of inventing a reproduction command; Android APK version and SHA-256 are recorded.
+
+### 第 4 轮 HR 复核
+### Iteration 4 recruiter re-review
+
+| 核心问题 | 复核结果 |
+|---|---|
+| 1. 3 分钟扫视后愿意继续看吗？ | **是，约 92%。** 首页、索引与案例现在使用同一份 Throne 版本/测试状态，摘要仍可快速比较。 |
+| 2. 5–7 分钟后档案是否足够吸引？ | **是，约 86%（愿意进一步技术沟通）。** 实际启动、Android 实机和安装证据增加可信度；失败、证据缺口与个人归属限制也更清楚。 |
+| 3. FAQ 能否回答我想问的问题？ | **工程作品集问题基本可答，约 95%。** 测试、版本、复现、网络范围、AI 归属及限制已说明；候选人履历、目标岗位和联系问题缺答案。 |
+| 4. 是否愿意跳过面试直接录用？ | **否，约 12%。** 准确性更高让联系意愿略增，但证据本身显示 2 项失败、7 项跳过、定向测试范围不明及一条 Agent 归属待核实；候选人履历/岗位匹配/资格也缺失。 |
+
+**迭代结论：继续。** 第 4 项仍低于 80%。当前公开仓库可继续完善的是技术证据呈现；若要评估免面试聘用，下一步须由候选人确认岗位与履历、提供个人交付/影响和推荐/资格/联系材料，并解决测试与归属记录的矛盾。无法用更多文案替代这些证据。
+**Iteration decision: continue.** Item 4 remains below 80%. The public repository can still improve technical evidence presentation; assessing interview-free hiring next requires the candidate to confirm the target role and resume, provide owned outcomes/impact plus reference/eligibility/contact materials, and resolve test/attribution evidence conflicts. More prose cannot substitute for these facts.
+
+## 第 5 轮：Celestial 系列关系与证据边界
+## Iteration 5: Celestial series relationships and evidence boundaries
+
+### 本轮改进
+### Changes this round
+
+核对 CRI、Drug Simulator 的原始仓库后，确认公开 `main` 仍分别对应案例中的 7cee… 与 a2d2… 固定版本；本机较新的 V4/功能扩展分支包含未提交改动，未混入作品集。新增 Celestial 系列导览，说明 Throne、CRI、Drug Simulator 的职责和独立验证，并明确 Throne 观察到的本机进程启动不等于产品间共享数据库/API/研究状态。首页、项目索引与 FAQ 均增加系列入口。
+After checking the CRI and Drug Simulator repositories, their public `main` branches were confirmed to remain at the case-pinned revisions 7cee… and a2d2…. Newer local V4/feature-expansion branches contain uncommitted changes and were not mixed into the portfolio. A Celestial series guide now explains the roles and separate verification of Throne, CRI, and Drug Simulator, and states that observed local process launches do not prove shared databases/APIs/research state. The home page, project index, and FAQ link to the guide.
+
+### 第 5 轮 HR 复核
+### Iteration 5 recruiter re-review
+
+| 核心问题 | 复核结果 |
+|---|---|
+| 1. 3 分钟扫视后愿意继续看吗？ | **是，约 94%。** 系列导览让三个 Celestial 产品的职责和证据差异一页可读；首页可直达它。 |
+| 2. 5–7 分钟后档案是否足够吸引？ | **是，约 88%（愿意进一步技术沟通）。** Throne 提供实际启动证据，CRI 展示隐私策略和健康降级，Drug Simulator 展示科学边界；组合显示一定系统思考，但产品间没有共享数据流证据。 |
+| 3. FAQ 能否回答主要问题？ | **工程与系列关系问题可答，约 96%。** FAQ 直接说明独立产品/进程关系、版本固定、测试结果、风险和归属；仍不能回答候选人的求职背景问题。 |
+| 4. 是否愿意跳过面试直接录用？ | **否，约 12%。** 系列叙事更清楚，但仍没有目标职位、工作履历、本人具体负责的交付/指标、可联系信息或工作资格；Throne 测试与归属差异也未闭环。 |
+
+**迭代结论：继续。** 第 4 项仍低于 80%。公开源码审阅已确认 CRI/Drug Simulator 主线版本没有新证据可替换旧测试结果；将未提交分支写进履历会削弱可信度。下一步须候选人补充真实履历/岗位资料，或在源仓库解决 Throne 测试与证据计数矛盾后提供新固定版本。
+**Iteration decision: continue.** Item 4 remains below 80%. Public source review confirms there is no new CRI/Drug Simulator main-branch evidence to replace their existing test results; including uncommitted branches as resume evidence would weaken credibility. Next, the candidate must provide factual resume/role information, or the source repository must resolve the Throne test/evidence-count discrepancy and supply a newly pinned revision.
+
+## 第 6 轮：公开可复核性校准
+## Iteration 6: recalibrating public verifiability
+
+### 本轮改进
+### Changes this round
+
+通过已认证 GitHub 仓库元数据核实，Celestial Throne 与 CRI 源仓库为私有，Drug Simulator 为公开。上一轮“公开 main 分支”的描述对 CRI 不准确，现已纠正；Throne/CRI 案例、系列导览、首页和 FAQ 均显式说明源访问限制及 SHA 链接的权限要求。没有把私有仓库的测试摘要包装成公开可复现结果。
+Authenticated GitHub repository metadata confirms that Celestial Throne and CRI are private, while Drug Simulator is public. The prior description of CRI's `main` as public was inaccurate and has been corrected. The Throne/CRI cases, series guide, home page, and FAQ now state source-access limits and the permission required for SHA links. Private-source test summaries are not presented as publicly reproducible.
+
+### 第 6 轮 HR 复核
+### Iteration 6 recruiter re-review
+
+| 核心问题 | 复核结果 |
+|---|---|
+| 1. 3 分钟扫视后愿意继续看吗？ | **是，约 94%。** 系列分工与案例状态清楚；源仓库可访问性在首页和导览显式呈现。 |
+| 2. 5–7 分钟后档案是否足够吸引？ | **是，约 85%（愿意进一步技术沟通）。** 架构、固定 SHA、测试及运行摘要有深度，但 Throne/CRI 源码与原始日志不能由普通招聘方公开复核，削弱可信验证程度；Throne 仍有失败项。 |
+| 3. FAQ 能否回答我想问的问题？ | **作品集与访问边界问题基本可答，约 97%。** FAQ 已说明私有/公开仓库、授权需要、私有日志不公开；候选人经历、岗位匹配、影响、资格及联系渠道仍无答案。 |
+| 4. 是否愿意跳过面试直接录用？ | **否，约 8%。** 技术说明更透明，但无候选人级履历和可归属成果；两项关键源码仓库不可公开检查，且固定测试仍有失败/降级。 |
+
+**迭代结论：继续。** 第 4 项低于 80%。继续可独立改善的工作是把有授权的源代码/原始日志做成可公开审阅的脱敏证据，或经所有者授权开放只读访问；提升候选人级录用判断还需本人确认的岗位、经历、负责交付、量化影响、推荐/资格和联系方式。
+**Iteration decision: continue.** Item 4 remains below 80%. Independent next work is to publish redacted source/log evidence with authorization or arrange owner-authorized read-only access. A candidate-level hiring assessment also needs a confirmed target role, experience, owned deliverables, quantified impact, references/eligibility, and contact details.

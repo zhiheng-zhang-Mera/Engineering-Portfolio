@@ -4,6 +4,9 @@
 ## 重点项目
 ## Featured projects
 
+Celestial 三个核心案例的产品分工、固定证据与集成边界见 [Celestial 系列导览](case-studies/celestial/series-overview.md)。
+For product roles, pinned evidence, and integration boundaries across the three core Celestial cases, see the [Celestial Series Overview](case-studies/celestial/series-overview.md).
+
 | 项目<br>Project | 方向<br>Focus | 证据状态<br>Evidence status |
 |---|---|---|
 | [Utopia](case-studies/utopia/README.md) | 软件系统与产品工程 | [证据登记](case-studies/utopia/evidence.md) |

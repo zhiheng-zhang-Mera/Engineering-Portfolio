@@ -1,16 +1,31 @@
 sequenceDiagram
   participant U as 用户 / User
-  participant D as Desktop 桌面端 / Desktop client
-  participant R as Runtime 运行时
-  participant S as 持久状态 / Durable state
-  participant W as Worker / 子产品 / Worker / subproduct
+  participant D as Desktop 桌面端 / Desktop
+  participant R as Runtime 运行时 / Runtime
+  participant S as 持久状态与审计 / State and audit
+  participant W as 隔离 Worker / Isolated worker
+  participant A as Android WebView
+  participant M as Mobile Console 127.0.0.1:5390
+  participant P as 静态子项目目录 / Static product registry
+  participant C as 独立 Celestial 产品 / Separate Celestial product
   U->>D: 创建本地任务 / Create local task
-  D->>R: 具名管道请求（校验协议、设备、工作区、SHA） / Named-pipe request (validate protocol, device, workspace, SHA)
-  R->>S: 校验并写入任务与审计 / Validate and persist task and audit
-  R->>R: 串行调度、建立 Attempt / Serialize scheduling and create attempt
-  R->>W: 启动隔离执行进程 / Start isolated execution process
-  W-->>R: 回复 / 失败 / 退出信息 / Reply / failure / exit information
-  R->>S: 保存结果、尝试回执与 JSONL 审计 / Persist result, attempt receipt, and JSONL audit
-  R-->>D: 返回权威任务状态 / Return authoritative task state
-  D-->>U: 展示运行状态 / Display runtime status
-  Note over D,R: 桌面关闭窗口只隐藏；Runtime 继续托管后台状态 / Closing the desktop window only hides it; Runtime continues managing background state
+  D->>R: 命名管道请求（核对协议、设备、工作区、SHA 与哈希） / Named-pipe request (check protocol, device, workspace, SHA, hashes)
+  R->>S: 校验并持久化任务 / Validate and persist task
+  R->>R: 串行调度并创建 Attempt / Schedule serially and create attempt
+  R->>W: 启动独立执行进程 / Start isolated execution process
+  W-->>R: 回复、失败或退出状态 / Reply, failure, or exit state
+  R->>S: 保存结果与 JSONL 审计 / Persist result and JSONL audit
+  R-->>D: 返回 Runtime 权威状态 / Return authoritative Runtime state
+  D-->>U: 显示状态 / Display status
+
+  A->>M: 本机 adb reverse 请求 / Local adb reverse request
+  M->>M: 检查 loopback 地址、Host 与请求方法 / Check loopback address, Host, and method
+  A->>M: GET status/catalog / GET status/catalog
+  M-->>A: ONLINE 与安装状态 / ONLINE and install status
+  A->>M: POST launch + X-Celestial-Console: 1 / POST launch + X-Celestial-Console: 1
+  M->>P: 校验产品 ID 与安装路径 / Validate product ID and install path
+  P->>C: 显式 argv 启动独立 OS 进程 / Launch separate OS process with explicit argv
+  C-->>P: PID、窗口/健康或退出结果 / PID, window/health, or exit result
+  P-->>M: 结构化启动结果 / Structured launch result
+  M-->>A: 显示成功或真实失败原因 / Display success or actual failure reason
+  Note over A,M: 非回环请求拒绝；Android 实测通过 USB adb reverse，不代表 LAN / Non-loopback requests are rejected; Android was tested over USB adb reverse, not LAN

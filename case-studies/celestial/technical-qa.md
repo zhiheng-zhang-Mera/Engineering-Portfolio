@@ -1,8 +1,8 @@
 # 技术问答：Celestial Throne
 # Technical Q&A: Celestial Throne
 
-以下分析限定于固定提交 `5f167c200778fd83dcf39cede80d98fa2079abb1`。
-The analysis below is limited to pinned revision `5f167c200778fd83dcf39cede80d98fa2079abb1`.
+以下分析限定于验证 payload 固定提交 `f297825536cb097379a1a74d2751e9dfc66dc21a`。其后代码 HEAD `d11e7cb…` 仅增加一处设备历史页帮助浮标，未纳入本轮全量测试。
+The analysis below is limited to the verified payload at pinned revision `f297825536cb097379a1a74d2751e9dfc66dc21a`. The later code HEAD `d11e7cb…` adds one device-history help bubble and was not included in this round's full suite.
 
 ## 1. 桌面与 Runtime 如何分工？
 ## 1. How are Desktop and Runtime responsibilities divided?
@@ -67,11 +67,23 @@ Identity, authorization, secure transport, and pairing history are handled by re
 ## 11. Mobile Console 的网络保护是什么？
 ## 11. What network protections does Mobile Console use?
 
-它提供只读状态和启动命令，监听回环地址，写入 POST 要求令牌并检查 Host。本次 `/api/status` 实测 `loopbackOnly=true`；未测试 LAN、token 生命周期或远程调用。
-It provides read-only status and a launch command, listens on loopback, and requires a token and Host check for write POST requests. This run observed `loopbackOnly=true` at `/api/status`; LAN, token lifecycle, and remote calls were not tested.
+它只注册 `127.0.0.1:5390`。服务校验 request endpoint、Host 和端口；GET 提供状态/子项目清单/金融文件元数据，子项目 POST 还要求 `X-Celestial-Console: 1`，未知 ID 返回 404。本次 `/api/status` 实测 `loopbackOnly=true`；未测试 LAN、token 生命周期或远程调用。
+It registers only `127.0.0.1:5390`. The server validates request endpoint, Host, and port; GET exposes status/subproject catalog/finance-file metadata, while subproject POST also requires `X-Celestial-Console: 1` and unknown IDs return 404. This run observed `loopbackOnly=true` at `/api/status`; LAN, token lifecycle, and remote calls were not tested.
 
-## 12. 本次运行支持哪些成果结论？
-## 12. Which outcome claims are supported by this run?
+## 12. Android 入口提供了什么网络能力？
+## 12. What network capability does the Android entry provide?
 
-固定 SHA 的测试为 537 通过、7 跳过、0 失败，Desktop Release 构建 0 警告/错误；隔离运行的 Runtime 在线且版本 SHA 匹配。不能据此宣称远程设备、子产品、性能、安全渗透或全部 544 测试均通过。
-At the pinned SHA, 537 tests passed, 7 were skipped, and 0 failed; the Desktop Release build had 0 warnings/errors. The isolated Runtime was online and reported the matching SHA. This does not support claims that remote devices, subproducts, performance, penetration security, or all 544 tests passed.
+Android WebView 访问宿主机的回环控制台，经 USB `adb reverse` 转发；Activity 不导出，明文网络配置仅为 `127.0.0.1` / `localhost`。API 31 实机显示了控制台。此方式不验证 Wi-Fi/LAN 发现、跨网访问或公网安全。
+The Android WebView reaches the host's loopback console through USB `adb reverse`; the Activity is non-exported and cleartext configuration is limited to `127.0.0.1` / `localhost`. A physical API 31 device displayed the console. This does not verify Wi-Fi/LAN discovery, cross-network access, or public-network security.
+
+## 13. 本次运行支持哪些成果结论？
+## 13. Which outcome claims are supported by this run?
+
+Debug 构建日志为 0 警告/错误。全量测试 544 项中 535 通过、2 失败、7 跳过；聚焦新功能的原始日志为 18/18，证据 README 另报 24/24，但原始日志缺命令/筛选条件，无法确认二者范围是否相同。本机实启五个子产品、CRI HTTP 200、移动 Console ONLINE，Android API 31 实机经 `adb reverse` 显示界面。没有远程设备/LAN、性能、安全渗透或 Release 构建结论，也不能宣称 544 项全部通过。
+The Debug build log has 0 warnings/errors. The full suite had 535 passes, 2 failures, and 7 skips out of 544; the focused new-feature raw log shows 18/18 and the evidence README separately reports 24/24, but the raw log lacks its command/filter, so their scopes cannot be compared. Five subproducts were actually launched locally, CRI returned HTTP 200, the mobile Console was ONLINE, and an Android API 31 physical device displayed it through `adb reverse`. No conclusion is claimed for remote devices/LAN, performance, security penetration, or a Release build, and the suite is not described as all-pass.
+
+## 14. HelpCatalog 有何可核验范围？
+## 14. What is verifiable about HelpCatalog?
+
+源码静态目录有 79 条帮助说明，覆盖输入/提交区域和主要输出；不调用模型或网络。测试检查条目存在及本机、授权、TLS、loopback 等安全边界文字。该验证不证明每条说明在所有产品版本中永远正确。
+The static source catalog has 79 help entries covering inputs/submissions and key outputs; it makes no model/network calls. Tests check entry presence and boundary language around local use, authorization, TLS, and loopback. This does not prove that every entry remains correct across all product versions.

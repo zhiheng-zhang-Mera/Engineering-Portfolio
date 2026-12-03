@@ -22,20 +22,32 @@ Each featured case links to a pinned source SHA, verification record, and eviden
 ## 哪些成果可归于候选人本人？
 ## Which outcomes are attributable to the candidate?
 
-当前资料没有能支持个人代码份额或量化业务影响的项目级审计记录。各案例的贡献页给出可陈述的范围和未知项；不能把测试总数、提交数或仓库作者标签当作个人成果。AI agent 只承担编码、可行选择枚举、自动化测试；方案选择和最终决策由人工负责。请从[项目索引](PROJECT-INDEX.md)进入六个案例的贡献页。
-The available materials do not include project-level audit records that support individual code shares or quantified business impact. Each case's contribution page states the supportable scope and unknowns; test counts, commit counts, or repository author labels are not personal outcomes. AI agents are limited to coding, enumerating feasible options, and automated testing; humans own solution choices and final decisions. Follow the [project index](PROJECT-INDEX.md) to the six case contribution pages.
+当前资料没有可支持个人代码份额或量化业务影响的项目级审计记录。Throne 固定历史的 Git author 字段有 169 次提交记录，其中 166 次使用公开仓库所有者账号名；此为提交记录比例，不等同于工作量、代码量或成果归属。Throne 还存在一条 `Celestial Agent` 本地标签的文档提交，与“AI 只编码、枚举可行选项、自动化测试”的协作说明存在待核实差异。各案例贡献页披露可证范围和未知项，不能把测试/提交数字当作个人成果。详见[Throne 贡献记录](case-studies/celestial/contribution.md)。
+The available materials do not include project-level audit records that support individual code share or quantified business impact. Throne's pinned history has 169 Git author-field commit records, 166 using the public repository owner's handle; this is a commit-record proportion, not a measure of effort, code, or outcome ownership. Throne also has one documentation commit under a local `Celestial Agent` label, an unresolved discrepancy with the stated AI scope of coding, feasible-option enumeration, and automated testing only. Case contribution pages disclose verifiable scope and unknowns; test/commit counts are not personal outcomes. See the [Throne contribution record](case-studies/celestial/contribution.md).
 
 ## 使用了 AI 吗？决策由谁负责？
 ## Was AI used, and who made the decisions?
 
-是。AI agent 的使用边界是编码、列举可行选择和自动化测试，不承担产品/架构取舍的最终决策。各案例按固定版本披露；如需判断个人熟练度，应通过工作样本讨论和技能评估验证，而不从 AI 协助这一事实推断能力或独立性。
-Yes. AI agents were used for coding, enumerating feasible options, and automated testing, not for final product/architecture decisions. Cases disclose the pinned revision. To assess individual proficiency, use a work-sample discussion and skills evaluation rather than inferring ability or independence from AI use alone.
+项目负责人说明 AI agent 的授权范围是编码、列举可行选择和自动化测试；产品/架构取舍由人工决定。但 Throne Git 历史中有一条本地 `Celestial Agent` author 标签的文档提交，标签是否对应 AI、是否经人工审批尚未核验。案例按固定版本披露；如需判断个人熟练度，应通过工作样本和技能评估确认，不能从 AI 协助本身推断独立性。
+The project owner states that AI agents are authorized for coding, enumerating feasible options, and automated testing, while humans decide product/architecture trade-offs. However, Throne's Git history has one documentation commit under a local `Celestial Agent` author label; whether that label maps to AI and whether a human approved the change are unverified. Cases disclose pinned revisions. Assess individual proficiency through work samples and skills evaluation; do not infer independence from AI use alone.
 
 ## 哪些项目还存在风险或未验证项？
 ## Which projects have remaining risks or unverified areas?
 
-首页摘要已列出目前最显著的失败、跳过和 degraded 状态。更具体的范围包括 Codex Boss 的 5 项失败及执行授权门风险、Utopia 的 3 项失败和 degraded 网关、DS-Hns 在 Node 24 的 1 项失败和依赖安全告警、CRI 的本机模型缺失导致 degraded。案例验证页说明了是否在另一环境验证；不得把这些状态理解为已全部解决。
-The home page surfaces the most visible failures, skips, and degraded states. Specific examples include five failures and an execution-authorization-gate risk in Codex Boss; three failures and a degraded gateway in Utopia; one Node 24 failure and dependency security advisories in DS-Hns; and CRI degradation because the local model was unavailable. Case verification pages state whether another environment was checked; these issues should not be assumed resolved.
+首页摘要已列出目前最显著的失败、跳过和 degraded 状态。Throne 固定 payload 有 2 项全量测试失败、7 项跳过；聚焦测试原始日志显示 18/18，证据 README 另报 24/24，但日志未保存命令/筛选条件，不能确认两者范围是否相同。其他显著项包括 Codex Boss 的 5 项失败及执行授权门风险、Utopia 的 3 项失败和 degraded 网关、DS-Hns 在 Node 24 的 1 项失败及依赖安全告警、CRI 本机模型缺失导致 degraded。案例验证页说明是否在其他环境复核；不能把这些状态理解为已解决。
+The home page surfaces the most visible failures, skips, and degraded states. Throne's pinned payload has two full-suite failures and seven skips. The focused-test raw log shows 18/18, while the evidence README separately reports 24/24; because the log lacks its command/filter, it is unclear whether both cover the same scope. Other significant items include five failures and an execution-authorization-gate risk in Codex Boss; three failures and a degraded gateway in Utopia; one Node 24 failure and dependency advisories in DS-Hns; and CRI degradation because the local model was unavailable. Case verification pages state whether another environment was checked; these issues should not be assumed resolved.
+
+## Throne、CRI 与 Drug Simulator 是一个集成系统吗？
+## Are Throne, CRI, and Drug Simulator one integrated system?
+
+不是。Throne 有静态子项目目录，能发现并启动 CRI、Drug Simulator 等独立安装产品；第二轮在本机观察到这两个产品的真实启动/健康结果。现有证据不证明它们共享数据库、会话、任务协议或科学数据流。查看[Celestial 系列导览](case-studies/celestial/series-overview.md)及三个独立案例的固定版本。
+No. Throne has a static subproject registry that discovers and launches independently installed products such as CRI and Drug Simulator; the second round observed actual local launches/health results for these products. Available evidence does not show shared databases, sessions, task protocols, or scientific-data flows. See the [Celestial Series Overview](case-studies/celestial/series-overview.md) and the pinned revision for each separate case.
+
+## 招聘方能否公开访问并复核所有 Celestial 源码？
+## Can recruiters publicly inspect all Celestial source code?
+
+不能。核查于 2026-12-03，Celestial Throne 与 CRI 源仓库为私有，需所有者授权；Celestial Drug Simulator 源仓库为公开。作品集公开脱敏架构、结果和截图摘要，不包含 Throne/CRI 原始测试日志。请勿把私有仓库的 SHA 链接理解为公开可访问。
+No. As checked on 2026-12-03, the Celestial Throne and CRI source repositories are private and require owner-granted access; the Celestial Drug Simulator repository is public. The portfolio publishes redacted architecture, result, and screenshot summaries, not raw Throne/CRI test logs. SHA links to private repositories should not be mistaken for public access.
 
 ## 作品集是否足以支持跳过面试直接录用？
 ## Is the portfolio sufficient to support a direct hire without interviews?

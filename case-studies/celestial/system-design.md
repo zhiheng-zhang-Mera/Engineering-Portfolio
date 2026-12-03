@@ -35,3 +35,21 @@ Subprojects come from a static `Subprojects.Definitions` table. Configured stand
 
 Peer 身份、授权、配对历史和安全远程传输由 Platform/Runtime 相关服务处理；发现能力依赖安全存储配置。Mobile Console 提供本机状态读取和受令牌保护的启动 POST，绑定 `127.0.0.1` 并检查 Host。当前验证使用无 peer 配置的隔离状态，因此没有启动远程 listener。
 Peer identity, authorization, pairing history, and secure remote transport are handled by related Platform/Runtime services; discovery depends on secure-storage configuration. Mobile Console provides local status reads and a token-protected launch POST, binds to `127.0.0.1`, and checks Host. The isolated state used for this verification had no peer configuration, so no remote listener was started.
+
+## 移动控制台请求与子产品启动
+## Mobile console requests and subproject launch
+
+Desktop 启动时由 Platform 启动 `MobileConsoleServer`，默认只注册 `http://127.0.0.1:5390/`。请求校验本机 loopback endpoint、loopback Host 与端口；`GET /api/status` 返回运行实例和源码 SHA，`GET /api/subprojects` 返回静态定义对应的安装状态，`GET /api/finance/summary` 只回传本机金融文件元数据。写操作仅支持定义表中的 `/api/subprojects/{id}/launch`，且要求 `X-Celestial-Console: 1`；未知 ID 返回 404，未授权/非回环请求拒绝。Android WebView 通过 USB `adb reverse` 到宿主回环地址，Activity 不导出，明文许可范围限于 localhost/127.0.0.1。
+At Desktop startup, Platform starts `MobileConsoleServer`, which registers only `http://127.0.0.1:5390/` by default. Requests validate local loopback endpoints, loopback Host, and port. `GET /api/status` returns runtime instance and source SHA; `GET /api/subprojects` returns install state from static definitions; `GET /api/finance/summary` returns only local finance-file metadata. The only write route is `/api/subprojects/{id}/launch` for a defined product and it requires `X-Celestial-Console: 1`; unknown IDs return 404, while unauthorized/non-loopback requests are rejected. Android WebView reaches host loopback through USB `adb reverse`; its Activity is not exported, and cleartext is limited to localhost/127.0.0.1.
+
+`Subprojects.Launch` 检查受支持产品安装目录中的候选可执行文件，设定工作目录和显式参数，清理会污染 Electron 子进程的 `ELECTRON_RUN_AS_NODE` 环境变量，并启动独立进程。启动结果包含状态、进程 ID、窗口检测、健康检查/退出码或失败详情。源码有五个产品定义；此轮五个均已实机/本机启动，但这不证明任意路径安全、所有版本兼容或异常进程已被沙箱隔离。
+`Subprojects.Launch` checks candidate executables under supported product install directories, sets working directory and explicit arguments, clears the `ELECTRON_RUN_AS_NODE` environment variable that can contaminate Electron child processes, and starts a separate process. Results include status, PID, window detection, health/exit code, or failure detail. The source defines five products and all five launched locally in this round; this does not establish safety for arbitrary paths, compatibility across all versions, or sandboxing of faulty processes.
+
+## 帮助目录
+## Help catalog
+
+`HelpCatalog.cs` 将静态说明绑定到具体输入、提交和结果区。本轮证据登记 79 条；文本解释要输入什么、为何需要、数据是否本机/外发、需何种授权及结果如何理解。Avalonia flyout 支持键盘聚焦/打开/关闭；测试检查必要条目与“本机、不外发、授权、TLS、loopback”等边界表达。静态帮助降低数据外发和模型误答风险，但内容正确性仍依赖人工随功能一起更新。
+`HelpCatalog.cs` binds static explanations to specific inputs, submit actions, and result areas. This round records 79 entries explaining what to enter, why it is needed, whether data stays local or is sent externally, required authorization, and how to interpret results. Avalonia flyouts support keyboard focus/open/close; tests check required entries and boundary language such as local-only, no external send, authorization, TLS, and loopback. Static help reduces data-egress and model-misanswer risk, but correctness still depends on humans updating it with features.
+
+本轮事实与图示均以 payload SHA `f297825536cb097379a1a74d2751e9dfc66dc21a` 源码为基线。其后代码 HEAD `d11e7cb…` 的一处标题帮助浮标没有被全量测试覆盖；对应测试/版本差异见[验证记录](testing-and-reliability.md)。
+This round's facts and diagrams use payload SHA `f297825536cb097379a1a74d2751e9dfc66dc21a` as the source baseline. The subsequent code HEAD `d11e7cb…` adds one heading help bubble not covered by the full suite; see the [verification record](testing-and-reliability.md) for the test/revision distinction.
