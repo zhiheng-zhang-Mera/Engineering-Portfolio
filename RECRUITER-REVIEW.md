@@ -189,3 +189,25 @@ Added a six-case comparison covering authoritative state/UI separation, risk gov
 
 **迭代结论：继续。** 第 4 项低于 80%。下一轮应在可取得授权/源码的前提下，为 Boss 或 Utopia 做一次强证据复审并修正独立技术评审中的矛盾；招聘级结论仍需本人确认的经历、岗位、个人交付指标、推荐/资格和联系方式。
 **Iteration decision: continue.** Item 4 remains below 80%. The next round should conduct an evidence-based re-review of Boss or Utopia using authorized/available source and resolve discrepancies in the independent technical review. A hiring-level conclusion still requires candidate-confirmed experience, target role, owned-deliverable metrics, references/eligibility, and contact details.
+
+## 第 9 轮：Utopia 失败模式和恢复边界
+## Iteration 9: Utopia failure modes and recovery boundaries
+
+### 本轮改进
+### Changes this round
+
+为 Utopia 新增双语可靠性矩阵，按 SQLite 权威存储、版本拒绝、Reference Node 心跳/轮询、claim 竞争、WS 事件重同步、文件系统适配器、远程进程约束、Capability Bridge 两项 `CORRUPT_INPUT` 失败、inventory 测试 `yaml` 依赖缺失与 Gateway degraded health，列出“代码/记录显示什么、当前复验说明什么、尚不能得出什么”。把历史 V0.2 单机+Android 报告和本轮固定 SHA 本机测试严格分开。
+Added a bilingual Utopia reliability matrix covering authoritative SQLite storage, version rejection, Reference Node heartbeat/polling, claim races, WS resynchronization, filesystem adapter, remote-process limits, two Capability Bridge `CORRUPT_INPUT` failures, inventory-test `yaml` dependency failure, and degraded Gateway health. For each it states what code/records say, what the current rerun shows, and what cannot yet be concluded. The historical V0.2 host+Android report remains separate from current pinned-SHA local tests.
+
+### 第 9 轮 HR 复核
+### Iteration 9 recruiter re-review
+
+| 核心问题 | 复核结果 |
+|---|---|
+| 1. 3 分钟扫视后愿意继续看吗？ | **是，约 96%。** Utopia 案例可以直接看每类故障的证据强度和缺口，而不是只看到测试汇总。 |
+| 2. 5–7 分钟后档案是否足够吸引？ | **是，约 89%（愿意进一步技术沟通）。** 节点/网关状态、离线与重连、输入失败和远程副作用边界更便于追问；仍有 3 个测试失败、degraded health、依赖公告且无浏览器画面。 |
+| 3. FAQ 能否回答我想问的问题？ | **工程证据比较问题大多可答，约 98%。** 风险矩阵链接已纳入案例与跨项目分析；履历、岗位、个人影响和联系/资格仍缺。 |
+| 4. 是否愿意跳过面试直接录用？ | **否，约 8%。** Utopia 的恢复语义尚未故障注入，且多案仍有失败或私有源码；个人交付、影响和岗位匹配未核验。 |
+
+**迭代结论：继续。** 第 4 项低于 80%。下一步需对 Boss 的执行授权器主流程缺口做固定源码/运行证据复核，或对 Utopia 保留的三项失败取得完整堆栈并完成根因分类；若要接近真实录用判断，还需候选人确认职业资料与个人结果。
+**Iteration decision: continue.** Item 4 remains below 80%. Next, verify the fixed-source/runtime evidence for Boss's main-flow execution-authorizer gap, or obtain full stacks and root-cause classifications for Utopia's three failures. A real hiring assessment also needs candidate-confirmed career history and personal outcomes.

@@ -73,5 +73,5 @@ The final acceptance report bundled with the pinned source records limited V0.2 
 ## 12. 当前主要风险和后续项？
 ## 12. What are the main current risks and follow-ups?
 
-锁文件 `ws@8.18.3` 命中一项高危 advisory；测试有 3 项失败；健康状态为 degraded；Chromium 缺失所以没有截图。应优先验证依赖升级兼容性、补齐测试依赖与输入、排查 degraded 组件，再完成 UI 验收。
-Locked `ws@8.18.3` has one high-severity advisory; 3 tests failed; health is degraded; and no screenshot exists because Chromium is missing. Priorities are to validate dependency-upgrade compatibility, fix test dependencies/inputs, investigate degraded components, and then complete UI acceptance.
+锁文件 `ws@8.18.3` 命中一项高危 advisory；固定复验有 3 项失败；Gateway 为 degraded；Chromium 缺失所以没有 UI 截图。还未完成节点断连/重复领取、WS cursor 重同步、远程进程部分副作用及 Store 故障注入。建议先保留失败并取得完整日志找根因，再补依赖解析、定位 degraded 子系统、执行故障矩阵和 clean-room Web/Android 验收；每次结果固定对应新 SHA/环境。详情见[可靠性矩阵](reliability-matrix.md)。
+Locked `ws@8.18.3` has one high-severity advisory; the pinned rerun had 3 failures; Gateway was degraded; and no UI screenshot exists because Chromium was missing. Node-disconnect/duplicate-claim, WS cursor resynchronization, partial side effects of remote processes, and Store fault injection also remain unverified. Preserve the failures and obtain full logs for root-cause analysis first, then repair dependency resolution, isolate the degraded subsystem, run the fault matrix, and complete clean-room Web/Android acceptance; bind each result to its SHA/environment. See the [reliability matrix](reliability-matrix.md).

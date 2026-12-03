@@ -37,3 +37,9 @@ The pinned source includes `evidence/en/ACCEPTANCE_V0_2_FINAL.md`, which reports
 
 源仓库 V0.2 CI 在 `944f47dd6c7e18b3388b6d769dbbb6dddbe74f00` 成功，不是本次固定复核提交。12 个 skipped 按测试框架原样记录，不推断通过。详见[证据登记](evidence.md)。
 Source-repository V0.2 CI passed at `944f47dd6c7e18b3388b6d769dbbb6dddbe74f00`, not the revision rerun here. The 12 skipped tests are reported as the test framework reported them and are not counted as passes. See the [evidence register](evidence.md).
+
+## 故障模式与验证边界
+## Failure modes and verification boundaries
+
+City 存储拒绝启动、客户端版本拒绝、节点轮询、远程程序限制及事件恢复未知项，按“已记录机制/当前证据/待补验证”列在[可靠性矩阵](reliability-matrix.md)。claim 幂等类测试存在不代表跨进程 crash-after-side-effect 一致性已验证；历史单 Windows+Android 验收不等于当前 SHA 的本轮复验；health HTTP 200 不等于组件健康。
+City-store startup refusal, client-version rejection, node polling, remote-program limits, and unknown event-recovery semantics are listed in the [reliability matrix](reliability-matrix.md) with recorded mechanism/current evidence/follow-up. The existence of claim/idempotency tests does not verify consistency after cross-process crash-after-side-effect; historical one-Windows-plus-Android acceptance is not a rerun of the current SHA; health HTTP 200 does not equal component health.

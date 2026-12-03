@@ -24,6 +24,9 @@ Utopia is a local-first multi-device environment: Web and Android control client
 系统图见 [architecture.mmd](architecture.mmd)，任务数据流见 [system-flow.mmd](system-flow.mmd)；细节与取舍见[系统设计](system-design.md)和[设计决策](design-decisions.md)。
 See [architecture.mmd](architecture.mmd) for the system diagram and [system-flow.mmd](system-flow.mmd) for task flow; details and trade-offs are in [system design](system-design.md) and [design decisions](design-decisions.md).
 
+失败场景按已知机制、当前观察和待验证项逐项对照，见[可靠性矩阵](reliability-matrix.md)。
+See the [reliability matrix](reliability-matrix.md) for a case-by-case comparison of known mechanisms, current observations, and unverified behavior.
+
 ## 验证结果
 ## Verification results
 
@@ -48,5 +51,5 @@ This review confirmed only the Gateway API health response. Because the environm
 ## 进一步审阅
 ## Further review
 
-[技术问答](technical-qa.md) · [测试与可靠性](testing-and-reliability.md) · [安全与限制](security-and-limitations.md) · [证据登记](evidence.md)
-[Technical Q&A](technical-qa.md) · [Testing and reliability](testing-and-reliability.md) · [Security and limitations](security-and-limitations.md) · [Evidence register](evidence.md)
+[技术问答](technical-qa.md) · [测试与可靠性](testing-and-reliability.md) · [可靠性矩阵](reliability-matrix.md) · [安全与限制](security-and-limitations.md) · [证据登记](evidence.md)
+[Technical Q&A](technical-qa.md) · [Testing and reliability](testing-and-reliability.md) · [Reliability matrix](reliability-matrix.md) · [Security and limitations](security-and-limitations.md) · [Evidence register](evidence.md)

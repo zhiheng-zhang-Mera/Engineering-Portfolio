@@ -76,3 +76,11 @@
 - Added a six-case engineering comparison across system boundaries, pinned verification, failures/unrun checks, source visibility, and attribution; replaced the skills matrix with case-level evidence mapping and added home-page career-track/cross-analysis links and an FAQ entry.
 - 第八轮 HR 自审：扫读 96%、深入沟通 88%、FAQ 98%、免面试录用 8%（否）；低于 80% 门槛，继续迭代。
 - Eighth recruiter review: 96% quick-scan continuation, 88% deeper-discussion interest, 98% FAQ coverage, and 8% interview-free hire intent (no); below the 80% threshold, so iteration continues.
+
+## v0.9 — Utopia 可靠性审阅
+## v0.9 — Utopia reliability review
+
+- 新增 Utopia 可靠性/失败模式矩阵，分别记录 SQLite、协议版本、节点离线与领取、事件 WS、文件系统/远程程序、Capability Bridge、依赖解析和 degraded health 的处理、当前证据与未知项，并链接到案例、QA 和跨项目比较。
+- Added a Utopia reliability/failure-mode matrix covering SQLite, protocol versions, node disconnection/claims, event WebSockets, filesystem/remote execution, Capability Bridge, dependency resolution, and degraded health, with mechanisms, current evidence, unknowns, and links from the case, Q&A, and cross-project comparison.
+- 第九轮 HR 自审：扫读 96%、深入沟通 89%、FAQ 98%、免面试录用 8%（否）；可靠性透明度提高，但未验证恢复和候选人归属缺口仍在。
+- Ninth recruiter review: 96% quick-scan continuation, 89% deeper-discussion interest, 98% FAQ coverage, and 8% interview-free hire intent (no); reliability transparency improved, but recovery and candidate-attribution gaps remain.
