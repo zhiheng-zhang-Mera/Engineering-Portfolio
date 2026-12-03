@@ -1,58 +1,51 @@
 # 工程作品集
-# Engineering Portfolio
+Engineering Portfolio
 
-这是一个仅包含文档的作品集，介绍软件工程、AI 系统与研究项目。
-This documentation-only portfolio presents software engineering, AI systems, and research projects.
+**计算机科学背景，关注本地优先 AI 系统、桌面平台架构与研究工程。** 本作品集用固定版本的源码审阅、测试/构建记录和运行证据展示工程判断；每项结论同时说明尚未验证的部分。
+**Computer Science background focused on local-first AI systems, desktop platform architecture, and research engineering.** This portfolio presents engineering judgment through pinned source reviews, test/build records, and runtime evidence, with unverified areas stated alongside each claim.
 
-## 背景
-## Background
+## 3 分钟了解
+## A three-minute overview
 
-英属哥伦比亚大学计算机科学学士；墨尔本大学计算机科学研究生阶段学习。
-BSc in Computer Science from the University of British Columbia; postgraduate Computer Science studies at the University of Melbourne.
-
-## 从这里开始
-## Start here
-
-- [项目索引](PROJECT-INDEX.md)
-- [Project index](PROJECT-INDEX.md)
-- [技能与证据矩阵](SKILL-MATRIX.md)
-- [Skills and evidence matrix](SKILL-MATRIX.md)
-- [职业方向](career-tracks/README.md)
-- [Career tracks](career-tracks/README.md)
-- [工程方法](engineering-methodology/README.md)
-- [Engineering methodology](engineering-methodology/README.md)
-- [技术评审](technical-qa/README.md)
-- [Technical assessment](technical-qa/README.md)
-- [证据政策](evidence/README.md)
-- [Evidence policy](evidence/README.md)
+- **背景：** 英属哥伦比亚大学计算机科学学士；墨尔本大学计算机科学研究生阶段学习。
+  **Background:** BSc in Computer Science from the University of British Columbia; postgraduate Computer Science studies at the University of Melbourne.
+- **作品集重点：** 六个深入案例，覆盖桌面平台、AI 系统、Agent 基础设施、软件产品、研究工程和科学软件。
+  **Portfolio focus:** Six detailed cases spanning desktop platforms, AI systems, agent infrastructure, software products, research engineering, and scientific software.
+- **证据标准：** 案例固定源码提交，区分测试通过、跳过、失败和未运行；不把项目存在等同于个人贡献，也不把 AI 辅助产出冒充为人工独立实现。
+  **Evidence standard:** Each case pins a source revision and separates passed, skipped, failed, and unrun checks. Repository existence is not treated as proof of individual contribution, and AI-assisted work is not presented as unaided implementation.
+- **适合继续阅读：** [项目索引](PROJECT-INDEX.md) → [技能与证据矩阵](SKILL-MATRIX.md) → [招聘 FAQ](FAQ.md)。
+  **Continue with:** [Project index](PROJECT-INDEX.md) → [Skills and evidence matrix](SKILL-MATRIX.md) → [Recruiter FAQ](FAQ.md).
 
 ## 重点案例
 ## Featured case studies
 
-- [Utopia](case-studies/utopia/README.md) — 软件系统与产品工程
-- [Utopia](case-studies/utopia/README.md) — Software systems and product engineering
-- [Celestial Throne](case-studies/celestial/README.md) — 平台架构
-- [Celestial Throne](case-studies/celestial/README.md) — Platform architecture
-- [Celestial Research Intelligence](case-studies/cri/README.md) — AI 系统工程
-- [Celestial Research Intelligence](case-studies/cri/README.md) — AI systems engineering
-- [Codex Boss](case-studies/boss/README.md) — Agent 基础设施
-- [Codex Boss](case-studies/boss/README.md) — Agent infrastructure
-- [DS-Hns](case-studies/ds-hns/README.md) — 研究工程
-- [DS-Hns](case-studies/ds-hns/README.md) — Research engineering
-- [Celestial Drug Simulator](case-studies/drug-simulator/README.md) — 科学软件
-- [Celestial Drug Simulator](case-studies/drug-simulator/README.md) — Scientific software
+| 案例 | 核验结果摘要 | Case | Verification snapshot |
+|---|---|---|---|
+| [Celestial Throne](case-studies/celestial/README.md) | 固定版本 537 项通过、7 项跳过；Release 构建无警告/错误；隔离桌面与 Runtime 启动。 | [Celestial Throne](case-studies/celestial/README.md) | 537 passed, 7 skipped at the pinned revision; Release build had no warnings/errors; isolated Desktop/Runtime startup. |
+| [Celestial Research Intelligence](case-studies/cri/README.md) | 固定版本 165 项通过、Release 构建无警告/错误；服务健康检查为 degraded（本机模型缺失）。 | [Celestial Research Intelligence](case-studies/cri/README.md) | 165 passed and Release build had no warnings/errors; health check was degraded because the local model was unavailable. |
+| [Celestial Drug Simulator](case-studies/drug-simulator/README.md) | 固定版本 109 项 Python 测试通过，并记录 UI 运行；不构成临床验证。 | [Celestial Drug Simulator](case-studies/drug-simulator/README.md) | 109 Python tests passed and a UI run was recorded; this is not clinical validation. |
+| [Codex Boss](case-studies/boss/README.md) | 类型检查、构建与原生冒烟通过；测试 3,673 通过、5 失败；执行授权门仍有风险。 | [Codex Boss](case-studies/boss/README.md) | Typecheck, build, and native smoke passed; 3,673 tests passed and 5 failed; the execution authorization gate remains a risk. |
+| [Utopia](case-studies/utopia/README.md) | 固定版本 2,042 通过、3 失败、12 跳过；网关健康状态 degraded。 | [Utopia](case-studies/utopia/README.md) | 2,042 passed, 3 failed, 12 skipped at the pinned revision; gateway health was degraded. |
+| [DS-Hns](case-studies/ds-hns/README.md) | 固定版本 Node 24 为 2,122 通过、1 失败、2 跳过；Node 22 CI 通过；依赖审计有高危项。 | [DS-Hns](case-studies/ds-hns/README.md) | 2,122 passed, 1 failed, 2 skipped locally on Node 24; Node 22 CI passed; dependency audit found high-severity advisories. |
 
-## 评审方式
-## Review format
+以上是各案例固定提交的既有记录，不代表当前主分支的最新状态；完整命令、环境、日期和边界见案例验证页。结果不佳或未完成的检查同样保留。
+These are existing records at each case's pinned revision, not claims about the latest default branch. See each verification page for commands, environment, date, and limits. Unfavorable and incomplete checks are retained as well.
 
-欢迎进行书面技术问答和基于作品集的异步评审。经披露审查后，可按需提供补充证据。
-Written technical questions and asynchronous portfolio-based reviews are welcome. Additional evidence may be provided selectively after disclosure review.
+## 个人简介与审阅入口
+## Profile and review links
 
-## 范围
-## Scope
+- [工程简介](PROFILE.md) · [项目索引](PROJECT-INDEX.md) · [技能与证据矩阵](SKILL-MATRIX.md)
+- [Engineering profile](PROFILE.md) · [Project index](PROJECT-INDEX.md) · [Skills and evidence matrix](SKILL-MATRIX.md)
+- [招聘 FAQ](FAQ.md) · [技术问答](technical-qa/README.md) · [项目贡献记录](PROJECT-INDEX.md) · [招聘视角自审](RECRUITER-REVIEW.md)
+- [Recruiter FAQ](FAQ.md) · [Technical Q&A](technical-qa/README.md) · [Project contribution records](PROJECT-INDEX.md) · [Recruiter-view self-review](RECRUITER-REVIEW.md)
+- [披露政策](DISCLOSURE.md) · [修订历史](CHANGELOG.md)
+- [Disclosure policy](DISCLOSURE.md) · [Revision history](CHANGELOG.md)
 
-本版介绍项目范围和候选评估主题，不认证部署、基准测试结果、实现完整性或个人贡献。作品集刻意不包含源代码和原始开发材料。
-This initial edition describes project scope and candidate evaluation topics. It does not certify deployment, benchmark results, implementation completeness, or individual contribution. Source code and original development artifacts are deliberately excluded.
+## 评审范围
+## Review scope
 
-[披露政策](DISCLOSURE.md) · [版权声明](COPYRIGHT.md) · [修订历史](CHANGELOG.md)
-[Disclosure policy](DISCLOSURE.md) · [Copyright notice](COPYRIGHT.md) · [Revision history](CHANGELOG.md)
+作品集不提供候选人的工作经历年限、正式雇佣记录、目标职位、所在地/工作授权或直接联系渠道；这些信息不能从项目仓库推断。AI agent 仅限编码、可行选择枚举和自动化测试，方案决策由人工完成。请先阅读 [FAQ](FAQ.md) 与 [各案例贡献记录](PROJECT-INDEX.md)；作品集证据不替代身份、推荐人或雇佣资格核验。
+This portfolio does not provide years of employment, formal employment history, a target role, location/work authorization, or a direct contact channel; these cannot be inferred from repositories. AI agents are limited to coding, enumerating feasible options, and automated testing; humans make solution decisions. Start with the [FAQ](FAQ.md) and [case contribution records](PROJECT-INDEX.md); portfolio evidence does not replace identity, reference, or employment-eligibility checks.
+
+本资料适合用于决定是否开展后续技术沟通；在缺少上述候选人信息与归属证据时，不足以支持跳过面试直接录用。
+This material can inform whether to begin further technical discussions. Without the missing candidate information and attribution evidence, it is insufficient to support a direct hire that skips interviews.
