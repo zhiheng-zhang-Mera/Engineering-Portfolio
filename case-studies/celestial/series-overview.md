@@ -49,6 +49,10 @@ Evidence establishes install discovery, actual separate-process launch, and a lo
   **Model-output and evidence-sampling boundaries:** The Drug Simulator's synthetic exposure kernel uses a finite geometric sum over dose events with `kτ ≤ t`; sampling above the 2048-point cap may omit dose times and is not peak analysis. This limitation belongs to the Drug Simulator's calculation/display path, not a shared data contract with CRI or Throne.
 - **进程启动的健康归属与生命周期：** Throne 对 CRI 使用固定 loopback 健康 URL，HTTP 成功不与新启动 PID 关联；观察超时返回 `RUNNING` 时不终止产品进程。该启动观察器不是共享健康协议、单实例门或子进程 supervisor。
   **Health attribution and process lifecycle:** Throne uses a fixed loopback health URL for CRI, and HTTP success is not tied to the newly started PID; returning `RUNNING` after an observation timeout does not terminate the product process. This launch observer is not a shared health protocol, single-instance gate, or child-process supervisor.
+- **资料指纹与执行代码身份分开：** Drug Simulator 的输入/目录 SHA-256 可比较数据快照，但报告未自带源码 commit 或构建散列；CRI、Throne 的固定源码案例同样不能仅由数据哈希替代运行记录。各案溯源层级须分别核验。
+  **Data fingerprints are separate from executing-code identity:** Drug Simulator's input/catalog SHA-256 values can compare data snapshots, but its report omits a source commit or build hash. Data hashes likewise cannot replace run records for the pinned CRI/Throne cases; provenance layers must be assessed separately.
+- **本机优先不等于没有联网路径：** Drug Simulator 的 PGx 研究页可按用户触发刷新固定 CPIC/Mayo 来源，随后以校验的本机快照做范围受限的组均值估算；来源许可复核与临床预测验证均未完成。
+  **Local-first does not mean there is no network path:** The Drug Simulator PGx research view can refresh fixed CPIC/Mayo sources when triggered by a user, then use a validated local snapshot for a domain-limited group-mean estimate; source licensing review and clinical prediction validation remain incomplete.
 
 ## 贡献与系列归属
 ## Contribution and series attribution

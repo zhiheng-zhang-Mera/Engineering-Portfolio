@@ -1,6 +1,26 @@
 # 修订历史
 # Changelog
 
+## v1.8 — Drug Simulator 来源刷新与 PGx 适用域
+## v1.8 — Drug Simulator source refresh and PGx domain
+
+- 纠正“完全离线”表述：常规分析使用本地资料，PGx 研究页可由用户触发固定 CPIC/Mayo 公共来源刷新并缓存本机快照。
+- Clarified the “fully offline” description: routine analysis uses local data, while the PGx research view supports user-triggered refresh of fixed public CPIC/Mayo sources into a local snapshot.
+- 补充快照 host/大小/过期/字段校验、失败不静默复用旧快照、许可复核待定，以及 PGx 模型受限输入/表型/未验证临床预测等真实边界。
+- Documented host/size/expiry/field checks, no silent reuse of old snapshots after refresh failure, pending licensing review, and PGx input/phenotype limits and unvalidated clinical-prediction status.
+- 第十八轮招聘自审仍将免面试录用意愿评为约 5%，候选人级材料与外部独立审阅缺失。
+- Iteration 18 recruiter review keeps interview-free hire intent at about 5%; candidate-level evidence and external independent review remain absent.
+
+## v1.7 — Drug Simulator 报告哈希与代码身份边界
+## v1.7 — Drug Simulator report-hash and code-identity boundary
+
+- 固定版本 `simulation.py` 记录输入和本地目录哈希以及 schema/simulator 字段，但不包含生成代码 commit 或构建二进制哈希；测试只验证输入变化影响哈希及目录哈希长度。
+- Pinned `simulation.py` records input/catalog hashes and schema/simulator fields, but no generating code commit or build-binary hash; tests only check that changed input changes the hash and that the catalog hash has the expected length.
+- 新增报告指纹说明到技术问答、证据登记、案例首页、FAQ 和 Celestial 系列导览，明确哈希不提供签名/真实性验证。
+- Added report-fingerprint notes to technical Q&A, evidence register, case README, FAQ, and Celestial overview, clarifying that hashes do not provide signature/authenticity verification.
+- 第十七轮招聘复核仍认为免面试录用意愿约 5%；缺少候选人级证据与独立审阅。
+- Iteration 17 recruiter review keeps interview-free hire intent at about 5%; candidate-level evidence and independent review remain absent.
+
 ## v1.6 — Throne 子产品健康归属与进程生命周期审阅
 ## v1.6 — Throne subproject health attribution and process-lifecycle review
 

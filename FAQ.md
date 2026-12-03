@@ -52,6 +52,18 @@ See the [cross-project engineering analysis](CROSS-PROJECT-ENGINEERING-ANALYSIS.
 不代表。固定版本使用合成一室静脉推注公式，给药时刻按给药后语义计入新一剂；它与真实药物证据和交互效应预测分开。超过 2048 个显示采样点时会降采样，可能丢失给药边界，因此图表也不用于峰值检测。详见[数值核技术问答](case-studies/drug-simulator/technical-qa.md)。
 No. The pinned version uses a synthetic one-compartment IV-bolus formula and includes a new dose at the dose event under post-dose semantics; it is separate from real-drug evidence and interaction-effect prediction. More than 2048 display points trigger downsampling that may lose dose boundaries, so the chart is not for peak detection. See the [numerical-kernel technical Q&A](case-studies/drug-simulator/technical-qa.md).
 
+## Drug Simulator 报告的哈希可以认证来源或代码版本吗？
+## Can Drug Simulator report hashes authenticate sources or the code version?
+
+不能。它们指纹化输入与目录数据，但没有签名，也没有记录生成报告的源码提交或发行二进制哈希。schema/simulator 版本字段不是唯一构建标识；审计复现还需要固定代码提交、依赖和运行命令。详见[技术问答](case-studies/drug-simulator/technical-qa.md)。
+No. They fingerprint inputs and catalog data, but are unsigned and do not record the source commit or release-binary hash that generated the report. Schema/simulator version fields are not unique build identifiers; auditable reproduction also requires a pinned code revision, dependencies, and run command. See the [technical Q&A](case-studies/drug-simulator/technical-qa.md).
+
+## Drug Simulator 的 PGx 研究页会发送个人输入吗，能给出个体预测吗？
+## Does the Drug Simulator PGx research view send personal inputs or produce an individual prediction?
+
+固定实现中的刷新按钮请求预设公共来源并保存本机快照；估算参数不进入来源 URL。该模块只计算限定域内的研究性组均值，范围外输入/未实现表型会拒绝，输出明示未验证临床预测且没有个人区间。它不是患者风险、疗效或剂量建议。快照检查也不认证来源真实性或授权状态。见[技术问答](case-studies/drug-simulator/technical-qa.md)。
+In the pinned implementation, the refresh button requests predefined public sources and stores a local snapshot; estimate inputs are not placed in source URLs. The module computes only a research group mean within a constrained domain, rejects out-of-domain inputs/unimplemented phenotypes, and states that clinical prediction is unvalidated with no individual interval. It is not patient risk, efficacy, or dosing advice. Snapshot checks also do not authenticate source authenticity or licensing status. See the [technical Q&A](case-studies/drug-simulator/technical-qa.md).
+
 ## Throne、CRI 与 Drug Simulator 是一个集成系统吗？
 ## Are Throne, CRI, and Drug Simulator one integrated system?
 

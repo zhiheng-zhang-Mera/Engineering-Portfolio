@@ -19,6 +19,12 @@
 | How are discrete dose events calculated? | Use a closed-form finite geometric sum over events with `kτ ≤ t`, including the new dose at the event time. | Avoids per-event accumulation; boundary vectors are tested, but the formula remains a synthetic IV demonstration model. |
 | 采样图如何处理超大时间网格？ | 超过 2048 个唯一时间点时按索引等距降采样 | 限制展示数据规模；可能丢失给药边界点，图表不用于峰值检测。 |
 | How are very large display grids handled? | Downsample by evenly spaced indices when there are more than 2048 unique time points. | Bounds display-data size; dose boundaries may be lost, so charts are not for peak detection. |
+| 报告哈希与版本号承担何种溯源责任？ | 输入与目录分别记录 SHA-256，并保留 schema/simulator 字段 | 有助于核对数据指纹；没有签名，也没有生成代码 commit/二进制哈希，故外部运行记录仍是复现依据。 |
+| What provenance role do report hashes and version fields serve? | Record separate SHA-256 fingerprints for inputs and catalog plus schema/simulator fields. | Helps compare data fingerprints; without signatures or a generating-code commit/binary hash, external run records remain necessary for reproduction. |
+| 公共资料何时联网更新？ | 仅由 PGx 页面用户点击刷新固定来源，保存校验后的本地快照 | 常规分析仍可用本机数据；刷新失败标为失败并拒绝失效快照，但上游来源和授权状态仍需人工审查。 |
+| When are public sources refreshed? | Only when a user triggers refresh from the PGx view; fixed sources are saved as a validated local snapshot. | Routine analysis can still use local data; failed refreshes remain failures and stale snapshots are rejected, while upstream-source and licensing status still need human review. |
+| PGx 估算如何避免外推未覆盖群体？ | 固定药物/路线、限定输入范围并拒绝未配置表型类别 | 让边界失败显式可见；通过测试不证明组均值参数可预测个体临床结果。 |
+| How does the PGx estimate avoid extrapolating to uncovered groups? | Fix the drug/route, bound inputs, and reject unconfigured phenotype categories. | Makes domain failures explicit; passing tests do not show that group-mean parameters predict individual clinical outcomes. |
 
 以上根据审阅提交 `a2d2be8151cc962228bb6e3d86ad1bcabe511e76` 的源码整理，不构成药理学设计认可。
 These decisions are summarized from source at reviewed revision `a2d2be8151cc962228bb6e3d86ad1bcabe511e76`; they are not an endorsement of the pharmacological design.

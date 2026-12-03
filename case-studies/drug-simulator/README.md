@@ -9,8 +9,8 @@
 ## 项目边界
 ## Project scope
 
-这是离线研究工具，将本地药物资料、解剖区域参考、方案编辑和证据报告放在 Tk 桌面界面中。项目不是临床决策支持系统。合成的一室静脉推注暴露核与相互作用证据检查分离；缺少证据、上下文不匹配或未经验证的组合不会被曲线计算替代，而是保留缺口或人工复核状态。
-This is an offline research tool that brings local drug references, anatomical-region references, regimen editing, and evidence reports into a Tk desktop interface. It is not a clinical decision-support system. The synthetic one-compartment IV-bolus exposure kernel is separate from interaction-evidence checks; missing evidence, mismatched contexts, or unvalidated combinations remain gaps or require review rather than being replaced by a calculated curve.
+这是本机优先研究工具，将本地药物资料、解剖区域参考、方案编辑和证据报告放在 Tk 桌面界面中。基因研究页提供用户主动触发的 CPIC/Mayo 公共资料联网刷新并保存本机快照。项目不是临床决策支持系统。合成的一室静脉推注暴露核与相互作用证据检查分离；缺少证据、上下文不匹配或未经验证的组合不会被曲线计算替代，而是保留缺口或人工复核状态。
+This is a local-first research tool that brings local drug references, anatomical-region references, regimen editing, and evidence reports into a Tk desktop interface. The PGx research view offers a user-triggered network refresh of public CPIC/Mayo sources and stores a local snapshot. The project is not a clinical decision-support system. Its synthetic one-compartment IV-bolus exposure kernel is separate from interaction-evidence checks; missing evidence, mismatched contexts, or unvalidated combinations remain gaps or require review rather than being replaced by a calculated curve.
 
 ## 架构与设计
 ## Architecture and design
@@ -21,6 +21,8 @@ This is an offline research tool that brings local drug references, anatomical-r
 - `src/exposure.py` provides an immutable `Regimen` and a synthetic IV-bolus numerical kernel; `src/simulation.py` validates parameters, routes, item counts, and sampling grids and checks paired evidence.
 - 数值核在给药时刻计入新剂量；显示采样上限为 2048 点，超限降采样可能漏掉给药边界，不用于峰值检测。详见[技术问答](technical-qa.md)。
 - The numerical kernel includes the new dose at a dose event. Display sampling is capped at 2048 points; downsampling may omit dose boundaries and is not for peak detection. See [technical Q&A](technical-qa.md).
+- 结果对象记录输入和本地目录的 SHA-256 指纹，但未记录生成代码提交/二进制哈希，也不对结果签名；版本与哈希的审计边界见[技术问答](technical-qa.md)。
+- The result object records SHA-256 fingerprints of inputs and the local catalog, but omits the generating code commit/binary hash and does not sign the result; see [technical Q&A](technical-qa.md) for provenance limits.
 - `src/report_model.py` 将本地来源、schema、适用性、证据等级、不确定性和复核状态写入 JSON 报告。
 - `src/report_model.py` writes local sources, schema, applicability, evidence grade, uncertainty, and review status into JSON reports.
 - 解剖资料和 `src/web_anatomy.py` 提供区域浏览；PySide6/WebView 是可选渲染依赖，核心 Tk 桌面可独立启动。

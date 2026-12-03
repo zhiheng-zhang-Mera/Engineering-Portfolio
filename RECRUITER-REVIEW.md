@@ -386,6 +386,58 @@ Reviewed `Subprojects.Launch`, CRI's static definition, the Mobile Console call,
 **迭代结论：继续。** 第 4 项低于 80%。下一轮优先找可核验的候选人级交付证据或外部独立技术复核；若继续做源码细读，则转向一个不同、具体的故障/授权/恢复边界，不重复扩写已记录的进程启动说明。
 **Iteration decision: continue.** Item 4 remains below 80%. The next round should prioritize auditable candidate-level deliverables or an external independent review. If source review continues, it should target a distinct failure, authorization, or recovery boundary rather than expanding the already documented launch behavior.
 
+## 第 17 轮：Drug Simulator 报告指纹与代码身份
+## Iteration 17: Drug Simulator report fingerprints and code identity
+
+### 本轮改进
+### Changes this round
+
+复核固定公开提交 `a2d2be8151cc962228bb6e3d86ad1bcabe511e76` 的 `simulation.py` 与哈希测试：输入指纹涵盖方案项及规范化上下文；目录指纹计算已载入的 catalog；测试断言输入改变会改变哈希并检查 64 字符长度。结果仅记录 schema `1.1` / simulator `0.3` 字段，不包含生成 Git commit、源码树/二进制哈希或签名。将“数据指纹”与“来源真实性/结果防篡改/执行代码身份”区分，更新技术问答、证据、FAQ、案例首页和系列导览。本轮仅静态审阅，没有重跑测试。
+Reviewed `simulation.py` and hash tests at public pinned revision `a2d2be8151cc962228bb6e3d86ad1bcabe511e76`: the input fingerprint covers scenario items and normalized context; the catalog fingerprint covers the loaded catalog; tests assert that changed input changes the hash and check a 64-character length. The result contains only schema `1.1` / simulator `0.3` fields, without the generating Git commit, source-tree/binary hash, or signature. Docs now distinguish data fingerprints from source authenticity, tamper resistance, and executing-code identity. Technical Q&A, evidence, FAQ, case README, and series overview were updated. This was static review; tests were not rerun.
+
+### 第 17 轮 HR 复核
+### Iteration 17 recruiter re-review
+
+| 核心问题 | 复核结果 |
+|---|---|
+| 1. 3 分钟扫视后愿意继续看吗？ | **是，约 97%。** 首页和 FAQ 可快速发现报告指纹的能力边界，避免把 SHA 当作独立认证。 |
+| 1. Would I continue after a three-minute scan? | **Yes, about 97%.** The case README and FAQ quickly explain report-fingerprint limits and avoid treating SHA values as independent certification. |
+| 2. 5–7 分钟后档案是否足够吸引？ | **是，约 90%（愿意进一步技术沟通）。** 报告的来源/版本保证范围更清楚；不过精确实现身份仍需由外部运行材料补链，来源内容和模型仍未获独立科学审查。 |
+| 2. Is the portfolio compelling after 5–7 minutes? | **Yes, about 90% (would pursue technical discussion).** The scope of report provenance/version claims is clearer; exact implementation identity still needs external run records, and sources/model remain without independent scientific review. |
+| 3. FAQ 能否回答我想问的问题？ | **约 99% 的报告溯源与工程证据问题可回答。** FAQ 说明输入/目录哈希用途及缺失的执行代码身份；候选人个人交付、岗位和量化结果仍无材料。 |
+| 3. Can the FAQ answer my questions? | **About 99% of report-provenance and engineering-evidence questions are answerable.** The FAQ describes input/catalog hashes and missing executing-code identity; candidate deliverables, role, and measured outcomes remain undocumented. |
+| 4. 是否愿意跳过面试直接录用？ | **否，约 5%。** 溯源字段澄清改善的是项目材料可信边界，不是候选人个人贡献的证据。个人归属、可量化业务影响、岗位匹配、推荐、资格/身份核验及独立审阅均缺。 |
+| 4. Would I hire without an interview? | **No, about 5%.** Clarifying provenance improves the limits of project evidence; it does not prove the candidate's personal contribution. Ownership, quantified business impact, role fit, references, eligibility/identity checks, and independent review remain missing. |
+
+**迭代结论：继续。** 第 4 项仍低于 80%。下一轮应转向候选人级归属/成果或独立审阅证据；如果无法取得，则明确这类证据不能由更多源码说明替代，并继续做其他独立可核验缺口的工作。
+**Iteration decision: continue.** Item 4 remains below 80%. The next round should seek candidate-level ownership/outcome or independent-review evidence. If unavailable, acknowledge that more source prose cannot replace it while continuing to address other distinct, verifiable gaps.
+
+## 第 18 轮：Drug Simulator 公共来源快照与 PGx 研究域
+## Iteration 18: Drug Simulator public-source snapshots and PGx research domain
+
+### 本轮改进
+### Changes this round
+
+复核固定提交 `a2d2be8151cc962228bb6e3d86ad1bcabe511e76` 的 `sources.py`、`pgx.py`、`pgx_dialog.py` 及 `test_pgx.py`，纠正案例“离线”描述：常规方案分析使用本地资料，但 PGx 页包含用户触发的联网刷新。固定 URL、15 秒超时、2 MB 响应上限、redirect host 检查、30 天快照期限、数据校验及失败拒绝均已记录；许可证状态仍待审。PGx 仅是有限域人群研究估算，未临床验证，也没有个体预测区间。系统设计、README、架构图、FAQ、技术问答、证据登记和系列导览已同步。本轮是源码/现有测试静态审阅，未重跑测试、未请求外部来源或进行科学验证。
+Reviewed `sources.py`, `pgx.py`, `pgx_dialog.py`, and `test_pgx.py` at pinned revision `a2d2be8151cc962228bb6e3d86ad1bcabe511e76`, correcting the case's “offline” description: routine regimen analysis uses local data, but the PGx view has user-triggered network refresh. The docs record fixed URLs, a 15-second timeout, 2 MB response limit, redirect-host check, 30-day snapshot age limit, data checks, and rejection on failure; licensing remains pending. PGx is a constrained-domain population research estimate, not clinically validated and without an individual prediction interval. System design, README, architecture diagram, FAQ, technical Q&A, evidence register, and series overview were updated. This was static source/existing-test review; tests, external fetches, and scientific validation were not performed.
+
+### 第 18 轮 HR 复核
+### Iteration 18 recruiter re-review
+
+| 核心问题 | 复核结果 |
+|---|---|
+| 1. 3 分钟扫视后愿意继续看吗？ | **是，约 97%。** 可快速辨认本机分析与可选联网刷新两条路径，医疗科学限制也更醒目。 |
+| 1. Would I continue after a three-minute scan? | **Yes, about 97%.** The local analysis path and optional network refresh are now distinct at a glance, with medical/scientific limits more visible. |
+| 2. 5–7 分钟后档案是否足够吸引？ | **是，约 89%（愿意进一步技术沟通）。** 来源刷新失败、快照过期和 PGx 超域行为有具体实现/测试依据；许可审查待完成且模型未临床验证，工程测试不增加临床成熟度。 |
+| 2. Is the portfolio compelling after 5–7 minutes? | **Yes, about 89% (would pursue technical discussion).** Refresh failure, snapshot expiry, and PGx domain rejection have concrete implementation/test evidence; licensing review is pending and the model is not clinically validated, so software tests do not raise clinical maturity. |
+| 3. FAQ 能否回答我想问的问题？ | **约 99% 的数据路径与模型边界问题可答。** FAQ 说明何时联网、数据边界和估算局限；项目许可证状态与候选人的个人经历/交付仍需外部材料。 |
+| 3. Can the FAQ answer my questions? | **About 99% of data-path and model-boundary questions are answerable.** The FAQ explains when network access occurs, data boundaries, and estimate limits; project licensing status and candidate history/deliverables still need external evidence. |
+| 4. 是否愿意跳过面试直接录用？ | **否，约 5%。** 更详细的项目源码说明无法证明候选人个人负责范围、工作表现或职位匹配；还缺独立审阅、量化成果、推荐、身份/资格确认。来源许可与科学验证未完成也削弱这项医疗软件案例作为直接录用依据的力度。 |
+| 4. Would I hire without an interview? | **No, about 5%.** More detailed project source notes cannot establish the candidate's personal scope, performance, or role fit. Independent review, measured outcomes, references, and identity/eligibility confirmation remain absent. Pending licensing and scientific validation also limit this medical-software case as a direct-hire basis. |
+
+**迭代结论：免面试录用意愿仍低于 80%。** 下一轮能实质改变 Q4 的关键不是继续从源码推断候选人事实，而是取得经候选人确认的岗位目标、任务级个人交付与影响记录、推荐/资格材料及独立技术评审。此前已发出候选人材料请求，尚无回复；在这些外部材料到来前，项目文档可以继续改进，但不能把目标招聘结论补足。
+**Iteration decision: interview-free hire intent remains below 80%.** The evidence that could materially change Q4 is not further inference from source code, but candidate-confirmed role targets, task-level deliverables and impact, references/eligibility, and independent technical review. A request for candidate materials was sent earlier and remains unanswered. Until such external evidence arrives, project documentation can improve but cannot complete the hiring conclusion.
+
 ## 第 16 轮：Throne 子产品健康归属与生命周期
 ## Iteration 16: Throne subproject health attribution and lifecycle
 

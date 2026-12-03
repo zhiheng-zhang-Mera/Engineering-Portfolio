@@ -35,6 +35,30 @@
 - 上述为固定源码静态复核；本轮未重新执行项目测试，也未做科学验证或运行时复测。
 - This is static review of the pinned source; project tests were not rerun this iteration, and no scientific validation or runtime retest was performed.
 
+## 报告指纹与实现版本边界
+## Report fingerprints and implementation-version boundary
+
+- `simulation.py` 将输入项与规范化上下文的 SHA-256 写入 `input_sha256`，将运行时载入目录的 SHA-256 写入 `snapshot_sha256`；结果仅包含 `schema_version=1.1` 与 `simulator_version=0.3`，不包含 Git commit、源码树或发行二进制散列。
+- `simulation.py` writes SHA-256 values for input items plus normalized context (`input_sha256`) and the runtime-loaded catalog (`snapshot_sha256`); the result contains `schema_version=1.1` and `simulator_version=0.3`, but no Git commit, source-tree, or release-binary hash.
+- 固定版本 `test_source_snapshot_and_request_hash` 验证剂量改变时输入哈希改变，并只检查快照哈希为 64 字符；没有签名/来源真实性测试，也没有生成报告的实现版本重放测试。
+- At the pinned revision, `test_source_snapshot_and_request_hash` checks that changing the dose changes the input hash and only checks for a 64-character snapshot hash; it does not test signatures/source authenticity or replay the implementation version that generated a report.
+- 因而这两项哈希是输入/目录指纹，不是来源可信性、结果不可篡改性或执行代码身份凭证。版本和哈希字段与具体源码提交的关系仍需由外部运行记录补齐。
+- These hashes are therefore input/catalog fingerprints, not credentials for trusted sources, immutable results, or executing-code identity. External run records are still needed to connect the version/hash fields to a specific source commit.
+
+固定源码锚点：[结果哈希与版本字段](https://github.com/zhiheng-zhang-Mera/celestial-drug-simulator/blob/a2d2be8151cc962228bb6e3d86ad1bcabe511e76/src/simulation.py#L102-L105)、[哈希测试断言](https://github.com/zhiheng-zhang-Mera/celestial-drug-simulator/blob/a2d2be8151cc962228bb6e3d86ad1bcabe511e76/tests/test_simulation.py#L68-L73)。
+Pinned source anchors: [result hashes and version fields](https://github.com/zhiheng-zhang-Mera/celestial-drug-simulator/blob/a2d2be8151cc962228bb6e3d86ad1bcabe511e76/src/simulation.py#L102-L105) and [hash-test assertions](https://github.com/zhiheng-zhang-Mera/celestial-drug-simulator/blob/a2d2be8151cc962228bb6e3d86ad1bcabe511e76/tests/test_simulation.py#L68-L73).
+
+## 公共来源与 PGx 功能源码核验
+## Public-source and PGx feature review
+
+- 固定版本另含 `sources.py` / `pgx.py` / `pgx_dialog.py`：来源刷新由用户主动触发，随后从本地缓存加载快照计算；刷新请求采用固定公开 URL。
+- The pinned version also includes `sources.py`, `pgx.py`, and `pgx_dialog.py`: the user initiates source refresh, and estimate calculation then loads the snapshot locally; refresh requests use fixed public URLs.
+- 既有测试覆盖快照过期/关键 CPIC 映射篡改拒绝、刷新失败、HTML 事实解析和超域/合并用药输入拒绝。它们是软件行为测试，不是当前外部来源可用性、资料授权或 PGx 参数临床效度证明；本轮未重新执行。
+- Existing tests cover stale snapshots/tampered key CPIC mapping rejection, refresh failure, HTML-fact parsing, and rejection of out-of-domain/concomitant-medication inputs. These are software-behavior tests, not proof of current external-source availability, data licensing, or clinical validity of PGx parameters; they were not rerun this iteration.
+
+固定源码入口：[来源刷新与快照校验](https://github.com/zhiheng-zhang-Mera/celestial-drug-simulator/blob/a2d2be8151cc962228bb6e3d86ad1bcabe511e76/src/sources.py)、[PGx 估算边界](https://github.com/zhiheng-zhang-Mera/celestial-drug-simulator/blob/a2d2be8151cc962228bb6e3d86ad1bcabe511e76/src/pgx.py)、[用户刷新/计算入口](https://github.com/zhiheng-zhang-Mera/celestial-drug-simulator/blob/a2d2be8151cc962228bb6e3d86ad1bcabe511e76/src/pgx_dialog.py)、[测试](https://github.com/zhiheng-zhang-Mera/celestial-drug-simulator/blob/a2d2be8151cc962228bb6e3d86ad1bcabe511e76/tests/test_pgx.py)。
+Pinned source entry points: [source refresh and snapshot validation](https://github.com/zhiheng-zhang-Mera/celestial-drug-simulator/blob/a2d2be8151cc962228bb6e3d86ad1bcabe511e76/src/sources.py), [PGx estimate bounds](https://github.com/zhiheng-zhang-Mera/celestial-drug-simulator/blob/a2d2be8151cc962228bb6e3d86ad1bcabe511e76/src/pgx.py), [user refresh/calculation entry](https://github.com/zhiheng-zhang-Mera/celestial-drug-simulator/blob/a2d2be8151cc962228bb6e3d86ad1bcabe511e76/src/pgx_dialog.py), and [tests](https://github.com/zhiheng-zhang-Mera/celestial-drug-simulator/blob/a2d2be8151cc962228bb6e3d86ad1bcabe511e76/tests/test_pgx.py).
+
 ## 证据边界
 ## Evidence boundaries
 
