@@ -6,6 +6,15 @@
 **审阅源码：** 私有仓库 [Celestial-Research-Intelligence-CRI](https://github.com/zhiheng-zhang-Mera/Celestial-Research-Intelligence-CRI)，固定 SHA `7ceeeb6c0862d3285839a0a17e4dad6d4081875f`（2026-12-03 核查；公开读者需所有者授权，无法直接复现）。
 **Reviewed source:** Private repository [Celestial-Research-Intelligence-CRI](https://github.com/zhiheng-zhang-Mera/Celestial-Research-Intelligence-CRI), pinned SHA `7ceeeb6c0862d3285839a0a17e4dad6d4081875f` (checked 2026-12-03; public readers need owner-granted access and cannot reproduce directly).
 
+## V4 后续功能提交（独立于上述固定审阅版本）
+## V4 follow-up feature commit (separate from the pinned review above)
+
+最新 `V4` 分支提交 [`1b96886cbf2c084ed9af49613429b877e08eaf43`](https://github.com/zhiheng-zhang-Mera/Celestial-Research-Intelligence-CRI/commit/1b96886cbf2c084ed9af49613429b877e08eaf43) 已推送。该版本加入研究失败分组与人工交接清单，以及将人工整理、带 HTTPS 公共来源的因子候选导出为带 SHA-256 的 `factor-candidates.v1` JSON；它没有改变 ResearchRun 状态机或权限模型。CRI 官方 165 项测试及新导出契约 2 项 Node 测试通过。
+The latest `V4` branch commit [`1b96886cbf2c084ed9af49613429b877e08eaf43`](https://github.com/zhiheng-zhang-Mera/Celestial-Research-Intelligence-CRI/commit/1b96886cbf2c084ed9af49613429b877e08eaf43) has been pushed. It adds research-failure grouping and a human handoff list, plus SHA-256 `factor-candidates.v1` JSON export for manually curated candidates with HTTPS public citations; it does not change the ResearchRun state machine or permission model. The 165 official CRI tests and 2 new Node export-contract tests passed.
+
+候选文件由用户在 CFE 手动导入；CFE 的可选 `127.0.0.1` API 接口尚未对运行中的 CRI Host 实测，跨程序真实闭环 `NOT_RUN`。该新版本与本页开头固定的 CRI 主线审阅版本必须分开理解；旧截图也不代表新导出入口已完成 GUI 验收。
+The user manually imports candidate files into CFE; CFE's optional `127.0.0.1` API has not been tested against a running CRI Host, so live cross-program closure is `NOT_RUN`. Keep this newer revision separate from the pinned mainline review stated above; the older screenshot does not verify GUI acceptance of the new export flow.
+
 ## 项目概述
 ## Overview
 

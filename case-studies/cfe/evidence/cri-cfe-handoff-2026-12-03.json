@@ -1,0 +1,64 @@
+{
+  "schema": "portfolio-run-record.v1",
+  "recorded_at": "2026-12-03",
+  "scope": "CRI factor-candidate export and CFE import/composition support",
+  "repositories": {
+    "cfe": {
+      "branch": "rebuild",
+      "commit": "f1d8f4c1d7ab44f4070ffc8fd692058a6bc99bcc",
+      "pushed": true,
+      "merged_to_main": false
+    },
+    "cri": {
+      "branch": "V4",
+      "commit": "1b96886cbf2c084ed9af49613429b877e08eaf43",
+      "pushed": true
+    }
+  },
+  "checks": [
+    {
+      "project": "CFE",
+      "command": "PYTHONPATH=src PYTHONUTF8=1 python -m pytest -q",
+      "passed": 520,
+      "failed": 0,
+      "skipped": 0,
+      "warnings": 1594,
+      "warning_class": "Backtrader datetime.utcnow deprecation",
+      "duration_seconds": 34.53
+    },
+    {
+      "project": "CFE Electron",
+      "command": "npm test",
+      "passed": 47,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "project": "CRI",
+      "command": "scripts/Test-All.ps1",
+      "passed": 165,
+      "failed": 0,
+      "skipped": 0,
+      "assemblies": 4
+    },
+    {
+      "project": "CRI candidate-export contract",
+      "command": "node --test tests/cri-factor-candidates.test.cjs",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    }
+  ],
+  "runtime_validation": {
+    "cri_host_started": "NOT_RUN",
+    "live_cri_cfe_api_and_file_handoff": "NOT_RUN",
+    "new_cfe_page_screenshot_or_video": "NOT_CAPTURED",
+    "formal_gui_acceptance": "PENDING"
+  },
+  "limits": [
+    "The CRI exporter requires a human to curate the candidate and public citation.",
+    "Candidate JSON import and optional loopback endpoints have not been exercised against a live CRI Host.",
+    "The repositories are private; this public record does not include source, raw logs, user data, or machine-specific paths.",
+    "Test counts do not establish statistical validity, investment performance, or individual contribution percentages."
+  ]
+}

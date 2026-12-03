@@ -1,6 +1,16 @@
 # 修订历史
 # Changelog
 
+## v2.4 — CRI 与 CFE 因子研究交接
+## v2.4 — CRI and CFE factor-research handoff
+
+- 固定并推送 CFE `rebuild` 提交 `f1d8f4c1d7ab44f4070ffc8fd692058a6bc99bcc` 与 CRI `V4` 提交 `1b96886cbf2c084ed9af49613429b877e08eaf43`；CRI 原有失败归组/人工交接改动一并纳入该提交。
+- Pinned and pushed CFE `rebuild` commit `f1d8f4c1d7ab44f4070ffc8fd692058a6bc99bcc` and CRI `V4` commit `1b96886cbf2c084ed9af49613429b877e08eaf43`; the commit also includes CRI's existing failure-grouping and human-handoff changes.
+- 增加 CRI 候选文件格式、CFE 手工导入/审核/多因子评估架构图与流程图；记录 CFE 520 Python/47 Electron、CRI 165 官方/2 契约测试结果。
+- Added the CRI candidate-file contract, CFE manual import/review/multi-factor architecture and flow diagrams, and test results: 520 CFE Python/47 Electron and 165 official CRI/2 contract tests.
+- 明确 CRI Host 实时联调为 `NOT_RUN`、新 CFE 页 GUI 视频/截图未留存，正式 GUI 验收待完成；保持 Portfolio 通用定位，不更新免试或录用意愿评分。
+- Explicitly records live CRI Host integration as `NOT_RUN`, no retained GUI video/screenshot for the new CFE page, and formal GUI acceptance as pending; keeps the Portfolio general-purpose and does not revise interview-free or offer-willingness scores.
+
 ## v2.3 — CFE 研究证据质量增强
 ## v2.3 — CFE research-evidence quality enhancement
 

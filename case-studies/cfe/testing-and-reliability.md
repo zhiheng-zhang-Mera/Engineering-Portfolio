@@ -1,6 +1,23 @@
 # 测试与可靠性记录
 # Testing and Reliability Record
 
+## CRI 因子候选接入复跑（2026-12-03）
+## CRI factor-candidate integration rerun (2026-12-03)
+
+- CFE 固定提交：[`f1d8f4c1d7ab44f4070ffc8fd692058a6bc99bcc`](https://github.com/zhiheng-zhang-Mera/Celestial-Finance-Engine-CFE/commit/f1d8f4c1d7ab44f4070ffc8fd692058a6bc99bcc)，`rebuild` 分支；CRI 固定提交：[`1b96886cbf2c084ed9af49613429b877e08eaf43`](https://github.com/zhiheng-zhang-Mera/Celestial-Research-Intelligence-CRI/commit/1b96886cbf2c084ed9af49613429b877e08eaf43)，`V4` 分支。两个提交均已推送；CFE 尚未合入 `main`。
+- Pinned revisions: CFE [`f1d8f4c1d7ab44f4070ffc8fd692058a6bc99bcc`](https://github.com/zhiheng-zhang-Mera/Celestial-Finance-Engine-CFE/commit/f1d8f4c1d7ab44f4070ffc8fd692058a6bc99bcc) on `rebuild`, and CRI [`1b96886cbf2c084ed9af49613429b877e08eaf43`](https://github.com/zhiheng-zhang-Mera/Celestial-Research-Intelligence-CRI/commit/1b96886cbf2c084ed9af49613429b877e08eaf43) on `V4`. Both commits have been pushed; CFE has not been merged into `main`.
+- CFE Python：`PYTHONPATH=src`、`PYTHONUTF8=1`，仓库虚拟环境运行 `python -m pytest -q`，**520 passed、0 failed、0 skipped，1,594 条 Backtrader `datetime.utcnow()` 弃用警告，34.53s**。新增因子服务专项测试为 5 项，包含 schema 摘要、公开 HTTPS 来源、审核状态、手动时点序列、稀疏组合和 loopback 请求契约。
+- CFE Python: with `PYTHONPATH=src` and `PYTHONUTF8=1`, repository-venv `python -m pytest -q` had **520 passed, 0 failed, 0 skipped, 1,594 Backtrader `datetime.utcnow()` deprecation warnings, 34.53s**. The five new factor-service tests cover schema digest, HTTPS citations, review states, manual point-in-time series, sparse combinations, and the loopback request contract.
+- CFE Electron：`npm test`，**47 passed、0 failed、0 skipped**；本轮新增页面/主进程/preload JS 文件通过 `node --check`。
+- CFE Electron: `npm test` had **47 passed, 0 failed, 0 skipped**; the new page, main-process, and preload JavaScript files passed `node --check`.
+- CRI 官方脚本：设置 `CELESTIAL_DOTNET` 指向本机 .NET SDK 后运行 `scripts/Test-All.ps1`，**四个测试程序集共 165 passed、0 failed、0 skipped**。新增 CRI 导出契约 Node 测试 **2 passed**。
+- CRI official script: after setting `CELESTIAL_DOTNET` to the local .NET SDK, `scripts/Test-All.ps1` had **165 passed, 0 failed, 0 skipped across four test assemblies**. The new CRI-export contract Node tests had **2 passed**.
+- 实时接入：CRI Host 未启动，CFE↔CRI 真实 API/文件导入闭环 `NOT_RUN`；新 CFE 页面未留存本轮交互截图或视频，GUI 正式验收仍待完成。导出器/API fake 契约测试不代表真实运行联调。
+- Live integration: CRI Host was not started; the real CFE↔CRI API/file-import path is `NOT_RUN`. No interaction screenshot or video was retained for the new CFE page, so formal GUI acceptance remains pending. Exporter/API fake-contract tests are not live integration evidence.
+
+脱敏摘要见[CRI-CFE 交接记录](evidence/cri-cfe-handoff-2026-12-03.json)。
+See the redacted [CRI-CFE handoff record](evidence/cri-cfe-handoff-2026-12-03.json).
+
 ## `rebuild` Rust 批处理分支复跑
 ## `rebuild` Rust batch branch rerun
 

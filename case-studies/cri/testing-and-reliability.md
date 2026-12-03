@@ -1,6 +1,16 @@
 # 测试与可靠性记录
 # Testing and reliability record
 
+## V4 候选导出与研究交接补充（2026-12-03）
+## V4 candidate export and research handoff supplement (2026-12-03)
+
+- 固定提交：[`1b96886cbf2c084ed9af49613429b877e08eaf43`](https://github.com/zhiheng-zhang-Mera/Celestial-Research-Intelligence-CRI/commit/1b96886cbf2c084ed9af49613429b877e08eaf43)，`V4` 分支；本次提交已推送。它包含研究失败分组/人工交接 UI 和 `factor-candidates.v1` 导出契约。
+- Pinned revision: [`1b96886cbf2c084ed9af49613429b877e08eaf43`](https://github.com/zhiheng-zhang-Mera/Celestial-Research-Intelligence-CRI/commit/1b96886cbf2c084ed9af49613429b877e08eaf43) on branch `V4`; this commit has been pushed. It contains research-failure grouping/human-handoff UI and the `factor-candidates.v1` export contract.
+- 本地官方 `scripts/Test-All.ps1`：四个测试程序集共 **165 passed、0 failed、0 skipped**；`node --test tests/cri-factor-candidates.test.cjs`：**2 passed、0 failed**；新增 JavaScript 文件通过 `node --check`。
+- Local official `scripts/Test-All.ps1`: **165 passed, 0 failed, 0 skipped** across four test assemblies; `node --test tests/cri-factor-candidates.test.cjs`: **2 passed, 0 failed**; new JavaScript files passed `node --check`.
+- 本轮没有启动 CRI Host 执行真实研究任务，也没有测试与 CFE 的实际 API/文件往返；该联调状态为 `NOT_RUN`。本轮没有为新增 CRI 界面留存独立截图或视频验收材料。
+- No CRI Host was started for a real research task, and no actual API/file round trip with CFE was tested; live integration is `NOT_RUN`. No separate screenshot or video acceptance evidence was retained for the new CRI UI.
+
 ## 固定版本与环境
 ## Pinned version and environment
 

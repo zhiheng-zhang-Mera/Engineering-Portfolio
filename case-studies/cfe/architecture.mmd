@@ -24,3 +24,8 @@ flowchart LR
   BH --> ICR
   QUALITY --> ICR
   EXPORT --> UI
+  CRI[CRI 本机研究 / local CRI research] -->|人工整理公开来源候选 / manually curate cited candidate| FILE[factor-candidates.v1 JSON]
+  FILE -->|用户选择文件导入 / user-selected file import| UI
+  UI -->|摘要校验、PROPOSED 审核 / digest check and PROPOSED review| FACTORS[(本地因子候选与组合表 / local factor registry and combinations)]
+  FACTORS -->|known_at keyed series / 时点序列| COMBO[多因子横截面评估 / multi-factor cross-sectional evaluation]
+  UI -. 可选固定回环 HTTP / optional fixed loopback HTTP .-> CRI

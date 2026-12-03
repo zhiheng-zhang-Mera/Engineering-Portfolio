@@ -7,6 +7,7 @@ sequenceDiagram
   participant V as 验证 / Validation
   participant IC as IC diagnostic job
   participant RS as Optional Rust worker
+  participant CRI as CRI Host
   U->>UI: 选择已标记来源的数据 / Select data with source labels
   UI->>S: 受限 IPC/stdio 请求 / Bounded IPC/stdio request
   S->>DB: 查询价格、因子、证券和快照 / Query prices, factors, instruments, snapshots
@@ -33,5 +34,17 @@ sequenceDiagram
     IC->>V: 对可用因子 p 值执行 BH / Apply BH to available factor p-values
     V-->>IC: q 值与显著性标签 / q-values and evidence labels
     IC-->>U: 逐期 IC、哈希、参数和质量摘要 JSON / JSON with IC series, hashes, parameters, and quality summary
+  end
+  opt CRI 公开因子发现与候选交接 / CRI public-factor discovery and candidate handoff
+    U->>CRI: 可选提交公开发现请求 / Optionally submit public discovery request
+    CRI-->>U: ResearchRun 状态；用户整理带 HTTPS 引用的候选 / ResearchRun status; user curates a cited candidate
+    U->>CRI: 导出 factor-candidates.v1 JSON（PROPOSED + SHA-256）/ Export candidate JSON
+    U->>UI: 在 CFE 手动选择并导入文件 / Manually select and import file in CFE
+    UI->>S: 受限 IPC 导入请求 / Bounded IPC import request
+    S->>DB: 校验摘要/HTTPS 引用，保存为 PROPOSED / Verify digest/citation; save as PROPOSED
+    U->>UI: 审核、激活并定义多因子权重 / Review, activate, and define factor weights
+    UI->>S: 指定带时区 as-of 时点进行评估 / Evaluate at timezone-aware as-of timestamp
+    S->>DB: 读取 known_at 序列；缺失不补零 / Read known_at series; do not zero-fill missing values
+    S-->>UI: 覆盖、排除数、组合指纹与横截面 / Coverage, exclusions, fingerprint, and cross-section
   end
   note over DB,IC: 双时钟观察表有显式 as-of API；当前 IC Panel 未自动接入这些表。日期精度与数据来源仍不能单独认证 PIT。 / Explicit as-of APIs exist for dual-clock observations; the current IC Panel does not automatically consume these tables. Timestamp fields and source labels alone do not certify PIT.
