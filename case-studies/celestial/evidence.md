@@ -39,6 +39,19 @@ Celestial Throne Evidence Register
 | Console 截图 | [脱敏截图](screenshot-mobile-console.png) | 390×844 真实视口；实例 UUID 已遮蔽，不包含系统路径或浏览器身份信息。 |
 | Console screenshot | [redacted screenshot](screenshot-mobile-console.png) | Actual 390×844 viewport; instance UUID redacted; no system path or browser identity information. |
 
+## 子项目启动器源码核验
+## Subproject-launcher source review
+
+- 固定 payload 的 `Subprojects.Launch` 默认观察 8 秒；Mobile Console 传入 6 秒。窗口结束后，若存在配置的 `HealthUrl` 才发起 HTTP GET，`2xx` 记为 `HEALTHY`，否则记为 `RUNNING`。CRI 是唯一配置了健康 URL 的静态子项目。
+- At the pinned payload, `Subprojects.Launch` observes for 8 seconds by default; Mobile Console passes 6 seconds. After observation, it issues an HTTP GET only when a `HealthUrl` is configured: `2xx` becomes `HEALTHY`, otherwise `RUNNING`. CRI is the only static subproject with a health URL.
+- 源码注释明确观察超时不会杀死已启动进程；`Process` 包装器在 `finally` 中释放。固定健康 URL 的响应没有关联该进程 PID。本页将“已有服务响应时可能错归属”标为代码推导风险，不是已复现实例。
+- A source comment explicitly says observation timeout does not kill the started process; the `Process` wrapper is disposed in `finally`. The fixed health URL response is not correlated with that process's PID. This register treats possible misattribution when another service responds as an inferred code risk, not a reproduced incident.
+- `SubprojectTests` 覆盖目录缺失、成功/失败退出码与仍运行进程；未覆盖健康 URL 归属、重入/重复启动或长期进程清理。本轮只做固定源码静态复核，未重跑 .NET 测试或健康冲突实验。
+- `SubprojectTests` covers a missing directory, successful/failed exit codes, and an ongoing process; it does not cover health-URL attribution, re-entry/duplicate launch, or long-lived process cleanup. This iteration performed static review of pinned source only; .NET tests and health-conflict experiments were not rerun.
+
+关键固定行：[产品目录/CRI 健康 URL](https://github.com/zhiheng-zhang-Mera/Celestial-Throne/blob/f297825536cb097379a1a74d2751e9dfc66dc21a/src/Celestial.Platform/Subprojects.cs#L63-L70)、[Subprojects.Launch](https://github.com/zhiheng-zhang-Mera/Celestial-Throne/blob/f297825536cb097379a1a74d2751e9dfc66dc21a/src/Celestial.Platform/Subprojects.cs#L99-L180)、[Mobile Console 启动调用](https://github.com/zhiheng-zhang-Mera/Celestial-Throne/blob/f297825536cb097379a1a74d2751e9dfc66dc21a/src/Celestial.Platform/MobileConsoleServer.cs#L130)、[子项目测试](https://github.com/zhiheng-zhang-Mera/Celestial-Throne/blob/f297825536cb097379a1a74d2751e9dfc66dc21a/tests/Celestial.Tests/SubprojectTests.cs#L75-L95)。源仓库为私有，外部读者需授权。
+Key pinned lines: [product registry/CRI health URL](https://github.com/zhiheng-zhang-Mera/Celestial-Throne/blob/f297825536cb097379a1a74d2751e9dfc66dc21a/src/Celestial.Platform/Subprojects.cs#L63-L70), [Subprojects.Launch](https://github.com/zhiheng-zhang-Mera/Celestial-Throne/blob/f297825536cb097379a1a74d2751e9dfc66dc21a/src/Celestial.Platform/Subprojects.cs#L99-L180), [Mobile Console launch call](https://github.com/zhiheng-zhang-Mera/Celestial-Throne/blob/f297825536cb097379a1a74d2751e9dfc66dc21a/src/Celestial.Platform/MobileConsoleServer.cs#L130), and [subproject tests](https://github.com/zhiheng-zhang-Mera/Celestial-Throne/blob/f297825536cb097379a1a74d2751e9dfc66dc21a/tests/Celestial.Tests/SubprojectTests.cs#L75-L95). The source repository is private; external readers need access.
+
 ## 全量测试失败与跳过项
 ## Full-suite failures and skips
 

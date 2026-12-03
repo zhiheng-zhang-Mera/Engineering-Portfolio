@@ -8,6 +8,7 @@ sequenceDiagram
   participant M as Mobile Console 127.0.0.1:5390
   participant P as 静态子项目目录 / Static product registry
   participant C as 独立 Celestial 产品 / Separate Celestial product
+  participant H as CRI 健康 URL 127.0.0.1:5381 / CRI health URL
   U->>D: 创建本地任务 / Create local task
   D->>R: 命名管道请求（核对协议、设备、工作区、SHA 与哈希） / Named-pipe request (check protocol, device, workspace, SHA, hashes)
   R->>S: 校验并持久化任务 / Validate and persist task
@@ -25,7 +26,19 @@ sequenceDiagram
   A->>M: POST launch + X-Celestial-Console: 1 / POST launch + X-Celestial-Console: 1
   M->>P: 校验产品 ID 与安装路径 / Validate product ID and install path
   P->>C: 显式 argv 启动独立 OS 进程 / Launch separate OS process with explicit argv
-  C-->>P: PID、窗口/健康或退出结果 / PID, window/health, or exit result
+  loop 最多观察 6 秒（Mobile Console）/ 默认 8 秒 / Observe up to 6s (Mobile Console) / default 8s
+    P->>C: 轮询进程退出与窗口句柄 / Poll process exit and window handle
+  end
+  alt 进程退出
+    C-->>P: PID 与真实退出码 / PID and actual exit code
+  else 检测到窗口
+    C-->>P: PID 与窗口状态 / PID and window status
+  else 观察窗口结束
+    P->>H: 仅 CRI：GET 固定健康 URL / CRI only: GET fixed health URL
+    H-->>P: HTTP 2xx，不携带已启动 PID 身份 / HTTP 2xx, no launched-PID identity
+    P->>P: 2xx => HEALTHY，否则 RUNNING / 2xx => HEALTHY, otherwise RUNNING
+    Note over P,C: 健康响应未绑定 PID；RUNNING 不会终止子进程 / Health is not PID-bound; RUNNING does not terminate the child
+  end
   P-->>M: 结构化启动结果 / Structured launch result
   M-->>A: 显示成功或真实失败原因 / Display success or actual failure reason
   Note over A,M: 非回环请求拒绝；Android 实测通过 USB adb reverse，不代表 LAN / Non-loopback requests are rejected; Android was tested over USB adb reverse, not LAN

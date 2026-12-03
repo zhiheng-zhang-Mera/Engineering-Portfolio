@@ -1,6 +1,26 @@
 # 修订历史
 # Changelog
 
+## v1.6 — Throne 子产品健康归属与进程生命周期审阅
+## v1.6 — Throne subproject health attribution and process-lifecycle review
+
+- 固定版本源码显示 `HEALTHY` 仅对应 CRI loopback URL 的 HTTP 2xx，未绑定新 PID；观察超时返回 `RUNNING` 不会终止进程。测试覆盖仍运行状态，但清理由测试自身显式杀进程。
+- Pinned source shows that `HEALTHY` reflects HTTP 2xx from the CRI loopback URL and is not bound to the new PID; returning `RUNNING` after observation timeout does not terminate the process. Tests cover the still-running state, but test cleanup explicitly kills the process.
+- 将上述区分补入 Throne 技术问答、系统设计、架构图与流程图、证据登记、系列导览和 FAQ；健康归属/重复启动实验未运行。
+- Added these distinctions to Throne technical Q&A, system design, architecture and flow diagrams, evidence register, series overview, and FAQ; health-attribution/duplicate-launch experiments were not run.
+- 第十六轮 HR 自审将免面试录用意愿调整为约 5%；独立审阅和候选人级交付/影响证据仍缺。
+- Iteration 16 recruiter self-review lowers interview-free hire intent to about 5%; independent review and candidate-level deliverable/impact evidence remain missing.
+
+## v1.6 — Throne 子产品健康归属与进程生命周期审阅
+## v1.6 — Throne subproduct health attribution and process-lifecycle review
+
+- 固定版本源码显示 `HEALTHY` 仅对应 CRI loopback URL 的 HTTP 2xx，未绑定新 PID；观察超时返回 `RUNNING` 不会终止进程。测试覆盖仍运行状态，但清理由测试自身显式杀进程。
+- Pinned source shows that `HEALTHY` reflects HTTP 2xx from the CRI loopback URL and is not bound to the new PID; returning `RUNNING` after observation timeout does not terminate the process. Tests cover the still-running state, but test cleanup explicitly kills the process.
+- 将上述区分补入 Throne 技术问答、系统设计、流程图、证据登记、系列导览与 FAQ，并标记重复启动/健康归属实验未运行。
+- Added these distinctions to Throne technical Q&A, system design, flow diagram, evidence register, series overview, and FAQ; duplicate-launch and health-attribution experiments remain unrun.
+- 第十六轮 HR 自审将免面试录用意愿调整为约 5%；独立审阅和候选人级交付/影响证据仍缺。
+- Iteration 16 recruiter self-review lowers interview-free hire intent to about 5%; independent review and candidate-level deliverable/impact evidence remain missing.
+
 ## v1.5 — Drug Simulator 数值核与采样边界核验
 ## v1.5 — Drug Simulator kernel and sampling-boundary review
 

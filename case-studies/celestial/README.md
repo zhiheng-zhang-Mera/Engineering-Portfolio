@@ -10,8 +10,8 @@ Celestial Throne
 ## 问题与设计
 ## Problem and design
 
-Throne 把本机 AI/工程工具与多个独立 Celestial 产品放进一个可观测的桌面入口，同时让持久任务状态归属于后台 Runtime。它不是动态插件宿主：Avalonia Desktop 通过 Presentation/Platform 客户端和具名管道请求唯一 Runtime；静态产品表只启动安装目录中各自独立的 OS 进程，并返回实际缺失、失败、窗口或健康状态。
-Throne brings local AI/engineering tools and multiple independent Celestial products into one observable desktop entry point while keeping durable task state in a background Runtime. It is not a dynamic plugin host: the Avalonia Desktop uses Presentation/Platform clients and named pipes to reach the single Runtime; a static product table launches separate OS processes from their install directories and reports actual missing, failed, window, or health states.
+Throne 把本机 AI/工程工具与多个独立 Celestial 产品放进一个可观测的桌面入口，同时让持久任务状态归属于后台 Runtime。它不是动态插件宿主：Avalonia Desktop 通过 Presentation/Platform 客户端和具名管道请求唯一 Runtime；静态产品表只启动安装目录中各自独立的 OS 进程，并在有界观察窗口内报告缺失、失败、退出、窗口、健康或仍运行状态。CRI 的健康 URL 响应未绑定刚启动的 PID；返回 `RUNNING` 也不会终止进程或托管其后续生命周期。
+Throne brings local AI/engineering tools and multiple independent Celestial products into one observable desktop entry point while keeping durable task state in a background Runtime. It is not a dynamic plugin host: the Avalonia Desktop uses Presentation/Platform clients and named pipes to reach the single Runtime; a static product table launches separate OS processes from their install directories and reports missing, failed, exited, window, health, or still-running states within a bounded observation window. CRI's health URL response is not bound to the newly launched PID; `RUNNING` also does not terminate the process or manage its later lifecycle.
 
 Celestial 项目仓库将它定位为冻结项目 Utopia 的独立后继重构与迭代，面向连接多设备、服务、Agent 和外部应用的个人工作台；当前仍标记为开发候选，独立 GUI 验收和其它发布门槛没有闭合。此关系说明项目背景，不代表 Utopia 已整体迁入或产品达到正式发布状态。
 The Celestial repository describes this as an independent successor refactor/iteration of frozen project Utopia, intended as a personal workbench connecting devices, services, agents, and external applications. It remains a development candidate, with independent GUI acceptance and other release gates incomplete. This explains project context; it does not claim that Utopia was fully migrated or that the product is release-ready.
@@ -36,6 +36,8 @@ flowchart LR
   D --> H[HelpCatalog<br/>79 条静态帮助 / static help]
   D --> SP[静态子产品目录 / static product registry]
   SP -->|显式 argv，独立 OS 进程 / explicit argv, separate OS process| C[CRI · Butler · Finance · CFE · Drug Simulator]
+  SP -->|有界观察 / bounded observation| LR[EXITED · FAILED · WINDOW · RUNNING · HEALTHY]
+  SP -.->|仅 CRI：HTTP 2xx，不关联 PID / CRI only: HTTP 2xx, not PID-bound| H[(127.0.0.1:5381 health URL)]
   L --> M[MobileConsoleServer<br/>127.0.0.1:5390]
   M -->|GET 状态/目录；受保护 POST 启动 / GET status/catalog; guarded POST launch| SP
   M --> F[只读金融文件元数据 / read-only finance file metadata]
@@ -62,6 +64,7 @@ sequenceDiagram
   participant M as Mobile Console 127.0.0.1:5390
   participant P as 静态子项目目录 / Static product registry
   participant C as 独立 Celestial 产品 / Separate Celestial product
+  participant H as CRI 健康 URL 127.0.0.1:5381 / CRI health URL
   U->>D: 创建本地任务 / Create local task
   D->>R: 命名管道请求，校验协议/设备/工作区/SHA/哈希 / Named-pipe request with protocol/device/workspace/SHA/hash checks
   R->>S: 校验并持久化任务 / Validate and persist task
@@ -78,7 +81,19 @@ sequenceDiagram
   A->>M: POST launch + X-Celestial-Console: 1 / POST launch + X-Celestial-Console: 1
   M->>P: 校验产品 ID 与安装路径 / Validate product ID and install path
   P->>C: 显式 argv 启动独立 OS 进程 / Launch separate OS process with explicit argv
-  C-->>P: PID、窗口/健康或退出结果 / PID, window/health, or exit result
+  loop 最多观察 6 秒（Mobile Console）/ 默认 8 秒 / Observe up to 6s (Mobile Console) / default 8s
+    P->>C: 轮询进程退出与窗口句柄 / Poll process exit and window handle
+  end
+  alt 进程退出
+    C-->>P: PID 与真实退出码 / PID and actual exit code
+  else 检测到窗口
+    C-->>P: PID 与窗口状态 / PID and window status
+  else 观察窗口结束
+    P->>H: 仅 CRI：GET 固定健康 URL / CRI only: GET fixed health URL
+    H-->>P: HTTP 2xx，不携带已启动 PID 身份 / HTTP 2xx, no launched-PID identity
+    P->>P: 2xx => HEALTHY，否则 RUNNING / 2xx => HEALTHY, otherwise RUNNING
+    Note over P,C: 健康响应未绑定 PID；RUNNING 不会终止子进程 / Health is not PID-bound; RUNNING does not terminate the child
+  end
   P-->>M: 结构化启动结果 / Structured launch result
   M-->>A: 显示成功或真实失败原因 / Display success or actual failure reason
   Note over A,M: 非回环请求拒绝；Android 经 USB adb reverse 实测，未测试 LAN / Non-loopback requests are rejected; Android was tested over USB adb reverse, not LAN
@@ -91,6 +106,8 @@ sequenceDiagram
   **Runtime owns state:** durable task state should not depend on the Desktop window process; the trade-off is that Runtime becomes a critical local service.
 - **固定产品目录、进程隔离：** 子产品经显式定义、路径检查和参数启动；不扫描或加载任意插件代码，换来需手动登记产品。
   **Fixed product registry and process isolation:** subproducts use explicit definitions, path checks, and arguments; arbitrary plugin code is neither scanned nor loaded, at the cost of manual registration.
+- **子项目结果是有界观测：** 退出/窗口优先；CRI 在观察窗口后对固定 URL 做 HTTP 探测。HTTP 状态不关联本次 PID，且 `RUNNING` 观察结束后进程仍存活，不等价于就绪确认或生命周期管理。
+  **Subproject results are bounded observations:** exit/window checks take priority; CRI gets an HTTP probe to a fixed URL after the observation window. HTTP status is not correlated with this invocation's PID, and a timed-out `RUNNING` process remains alive; this is not readiness confirmation or lifecycle management.
 - **移动入口回环优先：** HTTP server 只绑定 IPv4 loopback；Android 通过 `adb reverse` 访问。这样缩小网络面，但不提供远程或 LAN 控制。
   **Loopback-first mobile entry:** the HTTP server binds only IPv4 loopback; Android accesses it through `adb reverse`. This narrows the network surface but provides no remote or LAN control.
 - **帮助文本静态化：** 每个关键输入/输出附近给出本机数据去向和授权说明，不调用模型或网络；文本需随功能改动维护。

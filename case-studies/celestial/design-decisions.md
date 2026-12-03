@@ -23,6 +23,8 @@
 | How are multiple subproducts launched? | A fixed definition table with explicit install paths/arguments starts separate OS processes. | Reports actual missing, health, or exit states and avoids dynamic-loading coupling; new products need registration, and subprocesses are not a security sandbox. |
 | 帮助如何避免把本机数据边界说错？ | 静态 HelpCatalog 条目，经测试检查存在性和敏感边界词 | 不调用模型/网络，降低运行依赖；功能/数据流变化时需同步维护帮助内容。 |
 | How does help avoid misrepresenting local-data boundaries? | Static HelpCatalog entries are tested for required presence and boundary language. | Avoids model/network calls and their runtime dependencies; help must be updated alongside feature/data-flow changes. |
+| 子项目启动结果表示什么？ | 有界观察窗口中的退出码、窗口或可选 URL 健康响应 | 快速向 UI 报告进程状态；健康响应未绑定到本次 PID，超时进程会继续运行，故不是就绪证明或生命周期托管。 |
+| What does a subproject launch result represent? | Exit code, window, or optional URL health response observed within a bounded window. | Reports process state to the UI promptly; health is not tied to this invocation's PID and timed-out processes continue running, so this is neither a readiness proof nor lifecycle supervision. |
 
 以上是以 payload 源码 SHA `f297825536cb097379a1a74d2751e9dfc66dc21a` 为基准的实现观察，不推断未运行的远端设备或生产部署行为。最终代码 HEAD `d11e7cb…` 比此 payload 多一个帮助浮标；不将 payload 验证结果直接移植到该 HEAD。
 These implementation observations are based on payload source SHA `f297825536cb097379a1a74d2751e9dfc66dc21a`; they do not imply behavior on untested remote devices or in production deployments. Final code HEAD `d11e7cb…` adds one help bubble beyond this payload; payload verification is not directly transferred to that HEAD.

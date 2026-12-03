@@ -58,6 +58,12 @@ No. The pinned version uses a synthetic one-compartment IV-bolus formula and inc
 不是。Throne 有静态子项目目录，能发现并启动 CRI、Drug Simulator 等独立安装产品；第二轮在本机观察到这两个产品的真实启动/健康结果。现有证据不证明它们共享数据库、会话、任务协议或科学数据流。查看[Celestial 系列导览](case-studies/celestial/series-overview.md)及三个独立案例的固定版本。
 No. Throne has a static subproject registry that discovers and launches independently installed products such as CRI and Drug Simulator; the second round observed actual local launches/health results for these products. Available evidence does not show shared databases, sessions, task protocols, or scientific-data flows. See the [Celestial Series Overview](case-studies/celestial/series-overview.md) and the pinned revision for each separate case.
 
+## Throne 显示 `HEALTHY` 或 `RUNNING`，分别能说明什么？
+## What do Throne's `HEALTHY` and `RUNNING` statuses establish?
+
+它们是启动后有界观察器的结果。CRI 的 `HEALTHY` 是固定 loopback URL 返回 HTTP 2xx；该探测没有绑定本次启动的进程 ID。`RUNNING` 表示观察到期限结束仍无退出/窗口信号且无成功健康响应，观察器不因此杀掉进程。源码和测试范围见[技术问答](case-studies/celestial/technical-qa.md)。
+They are results from a bounded post-launch observer. CRI's `HEALTHY` means a fixed loopback URL returned HTTP 2xx; the probe is not tied to this launch's process ID. `RUNNING` means the observation window ended without an exit/window signal or successful health response, and the observer does not kill the process. See the [technical Q&A](case-studies/celestial/technical-qa.md) for source and test scope.
+
 ## 招聘方能否公开访问并复核所有 Celestial 源码？
 ## Can recruiters publicly inspect all Celestial source code?
 

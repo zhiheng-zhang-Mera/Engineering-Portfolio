@@ -359,3 +359,55 @@ Reviewed `src/exposure.py`, `src/simulation.py`, and `tests/test_exposure.py` at
 
 **迭代结论：继续。** 第 4 项仍远低于 80%。下一轮若没有新的候选人级外部证据，应优先处理固定案例尚未完成的独立技术复核或另一项明确的源码/运行证据缺口；不能靠继续扩写同一类说明提高录用分数。
 **Iteration decision: continue.** Item 4 remains far below 80%. Without new candidate-level external evidence, the next round should prioritize an outstanding independent technical review or a distinct source/runtime evidence gap in another pinned case; expanding the same type of explanation cannot raise the hire score.
+
+## 第 16 轮：Throne 子产品健康归属与生命周期
+## Iteration 16: Throne subproject health attribution and lifecycle
+
+### 本轮改进
+### Changes this round
+
+基于 Throne 测试 payload `f297825536cb097379a1a74d2751e9dfc66dc21a` 细读 `Subprojects.Launch`、CRI 静态定义、Mobile Console 调用和 `SubprojectTests`。源码表明观察器默认 8 秒、移动入口 6 秒；进程退出/窗口检测优先，CRI 的超时后健康检查仅查看固定 loopback URL 是否 HTTP 2xx，不关联此次 PID；返回 `RUNNING` 不杀进程。测试覆盖缺失目录、0/非零退出码与运行中状态，但未覆盖健康响应的 PID 归属、重复启动或长进程治理。文档与图表明确将“结构化启动观察”与“就绪确认/生命周期管理”区分。此为源码审阅，未重跑测试或进行端口冲突实验。
+Reviewed `Subprojects.Launch`, CRI's static definition, the Mobile Console call, and `SubprojectTests` at Throne payload `f297825536cb097379a1a74d2751e9dfc66dc21a`. Source shows an 8-second default observation and 6 seconds from the mobile entry; process exit/window detection takes priority, while CRI's post-timeout health check only checks whether a fixed loopback URL returns HTTP 2xx and is not tied to this invocation's PID; `RUNNING` does not kill the process. Tests cover a missing directory, zero/nonzero exit codes, and an ongoing process, but not health/PID attribution, duplicate launch, or long-lived process management. Docs and diagrams distinguish structured launch observation from readiness confirmation/process lifecycle management. This was source review; tests and a port-conflict experiment were not rerun.
+
+### 第 16 轮 HR 复核
+### Iteration 16 recruiter re-review
+
+| 核心问题 | 复核结果 |
+|---|---|
+| 1. 3 分钟扫视后愿意继续看吗？ | **是，约 97%。** 系列与 Throne 案例页把 `HEALTHY`、`RUNNING` 的实际证据含义及未知项展示得更清楚。 |
+| 1. Would I continue after a three-minute scan? | **Yes, about 97%.** The series and Throne pages make the evidence meaning and unknowns behind `HEALTHY` and `RUNNING` clearer. |
+| 2. 5–7 分钟后档案是否足够吸引？ | **是，约 90%（愿意进一步技术沟通）。** 固定源码和测试能支撑启动生命周期讨论；但健康状态与进程归属未绑定，重复启动与长期进程治理未验证，且全量测试仍有失败。 |
+| 2. Is the portfolio compelling after 5–7 minutes? | **Yes, about 90% (would pursue technical discussion).** Pinned source and tests support discussion of launch lifecycle, but health is not bound to process identity, duplicate launches and long-lived process management are unverified, and the full suite still has failures. |
+| 3. FAQ 能否回答我想问的问题？ | **约 99% 的工程状态问题可由固定案例资料回答。** FAQ 已解释有界观察器的含义；候选人经历、个人交付和影响数据仍无法从项目状态推出。 |
+| 3. Can the FAQ answer my questions? | **About 99% of engineering-status questions are answerable from pinned case materials.** The FAQ explains the bounded observer; candidate history, personal deliverables, and impact cannot be inferred from project state. |
+| 4. 是否愿意跳过面试直接录用？ | **否，约 5%。** 新发现是系统级实现风险而非候选人能力正证据；尚无经独立核验的个人所有权/结果、岗位匹配、推荐、资格或身份确认。私有 Throne/CRI 源码也限制了外部招聘方自行复核。 |
+| 4. Would I hire without an interview? | **No, about 5%.** The new finding is a system-level implementation risk, not positive evidence of candidate capability. Independently verified ownership/outcomes, role fit, references, eligibility, and identity confirmation remain absent. Private Throne/CRI source also limits recruiters' independent review. |
+
+**迭代结论：继续。** 第 4 项低于 80%。下一轮优先找可核验的候选人级交付证据或外部独立技术复核；若继续做源码细读，则转向一个不同、具体的故障/授权/恢复边界，不重复扩写已记录的进程启动说明。
+**Iteration decision: continue.** Item 4 remains below 80%. The next round should prioritize auditable candidate-level deliverables or an external independent review. If source review continues, it should target a distinct failure, authorization, or recovery boundary rather than expanding the already documented launch behavior.
+
+## 第 16 轮：Throne 子产品健康归属与生命周期
+## Iteration 16: Throne subproject health attribution and lifecycle
+
+### 本轮改进
+### Changes this round
+
+基于 Throne 测试 payload `f297825536cb097379a1a74d2751e9dfc66dc21a` 细读 `Subprojects.Launch`、CRI 静态定义、Mobile Console 调用和 `SubprojectTests`。源码表明观察器默认 8 秒、移动入口 6 秒；进程退出/窗口检测优先，CRI 的超时后健康检查仅查看固定 loopback URL 是否 HTTP 2xx，不关联此次 PID；返回 `RUNNING` 不杀进程。测试覆盖缺失目录、0/非零退出码与运行中状态，但未覆盖健康响应的 PID 归属、重复启动或长进程治理。文档/流程图明确将“结构化启动观察”与“就绪确认/生命周期管理”区分。此为源码审阅，未重跑测试或进行端口冲突实验。
+Reviewed `Subprojects.Launch`, CRI's static definition, the Mobile Console call, and `SubprojectTests` at Throne payload `f297825536cb097379a1a74d2751e9dfc66dc21a`. Source shows an 8-second default observation and 6 seconds from the mobile entry; process exit/window detection takes priority, while CRI's post-timeout health check only checks whether a fixed loopback URL returns HTTP 2xx and is not tied to this invocation's PID; `RUNNING` does not kill the process. Tests cover a missing directory, zero/nonzero exit codes, and an ongoing process, but not health/PID attribution, duplicate launch, or long-lived process management. Docs and flow diagrams distinguish structured launch observation from readiness confirmation/process lifecycle management. This was source review; tests and a port-conflict experiment were not rerun.
+
+### 第 16 轮 HR 复核
+### Iteration 16 recruiter re-review
+
+| 核心问题 | 复核结果 |
+|---|---|
+| 1. 3 分钟扫视后愿意继续看吗？ | **是，约 97%。** 系列与 Throne 案例页把 `HEALTHY`、`RUNNING` 的实际证据含义及未知项展示得更清楚。 |
+| 1. Would I continue after a three-minute scan? | **Yes, about 97%.** The series and Throne pages make the evidence meaning and unknowns behind `HEALTHY` and `RUNNING` clearer. |
+| 2. 5–7 分钟后档案是否足够吸引？ | **是，约 90%（愿意进一步技术沟通）。** 固定源码和测试能支撑启动生命周期讨论；但健康状态与进程归属未绑定，重复启动与长期进程治理未验证，且全量测试仍有失败。 |
+| 2. Is the portfolio compelling after 5–7 minutes? | **Yes, about 90% (would pursue technical discussion).** Pinned source and tests support discussion of launch lifecycle, but health is not bound to process identity, duplicate launches and long-lived process management are unverified, and the full suite still has failures. |
+| 3. FAQ 能否回答我想问的问题？ | **约 99% 的工程状态问题可由固定案例资料回答。** FAQ 已解释有界观察器的含义；候选人经历、个人交付和影响数据仍无法从项目状态推出。 |
+| 3. Can the FAQ answer my questions? | **About 99% of engineering-status questions are answerable from pinned case materials.** The FAQ explains the bounded observer; candidate history, personal deliverables, and impact cannot be inferred from project state. |
+| 4. 是否愿意跳过面试直接录用？ | **否，约 5%。** 新发现是系统级实现风险而非候选人能力正证据；尚无经独立核验的个人所有权/结果、岗位匹配、推荐、资格或身份确认。私有 Throne/CRI 源码也限制了外部招聘方自行复核。 |
+| 4. Would I hire without an interview? | **No, about 5%.** The new finding is a system-level implementation risk, not positive evidence of candidate capability. Independently verified ownership/outcomes, role fit, references, eligibility, and identity confirmation remain absent. Private Throne/CRI source also limits recruiters' independent review. |
+
+**迭代结论：继续。** 第 4 项低于 80%。下一轮优先找可核验的候选人级交付证据或外部独立技术复核；若继续做源码细读，则转向一个不同、具体的故障/授权/恢复边界，不重复扩写已记录的进程启动说明。
+**Iteration decision: continue.** Item 4 remains below 80%. The next round should prioritize auditable candidate-level deliverables or an external independent review. If source review continues, it should target a distinct failure, authorization, or recovery boundary rather than expanding the already documented launch behavior.

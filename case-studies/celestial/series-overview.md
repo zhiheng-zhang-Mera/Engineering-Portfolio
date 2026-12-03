@@ -47,6 +47,8 @@ Evidence establishes install discovery, actual separate-process launch, and a lo
   **Visible failures and bounded claims:** Throne retains two full-suite failures, CRI health is degraded, and Drug Simulator explicitly lacks clinical validity. These negative results are part of the maturity assessment.
 - **模型输出与证据采样边界：** Drug Simulator 的合成暴露核用有限几何级数处理 `kτ ≤ t` 的给药事件；2048 点上限触发的抽样可能漏掉给药时刻，不能当峰值分析。该限制只属于 Drug Simulator 的计算/展示路径，不是 CRI 或 Throne 的共享数据契约。
   **Model-output and evidence-sampling boundaries:** The Drug Simulator's synthetic exposure kernel uses a finite geometric sum over dose events with `kτ ≤ t`; sampling above the 2048-point cap may omit dose times and is not peak analysis. This limitation belongs to the Drug Simulator's calculation/display path, not a shared data contract with CRI or Throne.
+- **进程启动的健康归属与生命周期：** Throne 对 CRI 使用固定 loopback 健康 URL，HTTP 成功不与新启动 PID 关联；观察超时返回 `RUNNING` 时不终止产品进程。该启动观察器不是共享健康协议、单实例门或子进程 supervisor。
+  **Health attribution and process lifecycle:** Throne uses a fixed loopback health URL for CRI, and HTTP success is not tied to the newly started PID; returning `RUNNING` after an observation timeout does not terminate the product process. This launch observer is not a shared health protocol, single-instance gate, or child-process supervisor.
 
 ## 贡献与系列归属
 ## Contribution and series attribution
