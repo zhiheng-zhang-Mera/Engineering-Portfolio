@@ -31,5 +31,5 @@ Project statements, AI authorization boundaries, historical discrepancies, exter
 ## 履历资料边界
 ## Resume information boundary
 
-当前公开材料未给出姓名/称谓、工作或实习经历、毕业/学习日期、目标岗位、所在地区与工作资格、联系方式，也没有经过核验的个人成果量化数据。此页只陈述可由现有作品集支持的教育背景和项目主题，不将缺失信息补写成事实。
-The current public material does not provide a name/pronouns, employment or internship history, graduation/study dates, target role, location/work eligibility, contact details, or verified quantitative personal outcomes. This page states only the educational background and project themes supported by the available portfolio; missing information is not filled in as fact.
+当前公开材料未给出姓名/称谓、工作或实习经历、毕业/学习日期、目标岗位、所在地区与工作资格、个人邮箱/电话，也没有经过核验的个人成果量化数据。仓库链接的公开 GitHub 账号 [@zhiheng-zhang-Mera](https://github.com/zhiheng-zhang-Mera) 可用于定位公开账号和浏览项目；该账号入口不构成法律身份核验，也不保证可直接私信。此页只陈述可由现有作品集支持的教育背景和项目主题，不将缺失信息补写成事实。
+The public materials do not provide a name/pronouns, employment or internship history, graduation/study dates, target role, location/work eligibility, personal email/phone, or verified quantitative outcomes. The public GitHub account linked to the repositories, [@zhiheng-zhang-Mera](https://github.com/zhiheng-zhang-Mera), can be used to locate the public account and browse projects; it is not legal-identity verification and does not guarantee direct messaging. This page states only educational background and project themes supported by the portfolio; missing information is not invented.

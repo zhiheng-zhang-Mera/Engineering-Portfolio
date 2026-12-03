@@ -126,3 +126,11 @@
 - The design-decision page records the observable effects and trade-offs of this permission boundary and notes that the source does not state its original rationale, avoiding presentation of review inference as author intent.
 - 第十三轮 HR 自审：扫读 97%、深入沟通 92%、FAQ 99%、免面试录用 8%（否）；案例安全模型解释更具体，独立技术审阅和候选人级个人成果仍缺。
 - Thirteenth recruiter self-review: 97% quick-scan continuation, 92% deeper-discussion interest, 99% FAQ coverage, and 8% interview-free hire intent (no); the case's security model is clearer, while independent review and candidate-level outcomes remain missing.
+
+## v1.4 — 公开账号联系入口与招聘判断拆分
+## v1.4 — Public account discovery and separate hiring decisions
+
+- 核验公开 GitHub profile `@zhiheng-zhang-Mera` 后，在 Profile、首页与 FAQ 增加账号入口；明确它可用于定位公开账号，但不等于身份核验，也不保证可私信。未公开连接器返回的私密邮箱。
+- After checking the public GitHub profile `@zhiheng-zhang-Mera`, added an account link to the Profile, home page, and FAQ. Clarified that it locates the public account but does not verify identity or guarantee messaging. The connector-returned private email was not published.
+- 第十四轮 HR 自审将“愿意进一步联系评估”与“跳过面试直接录用”分开回答；后者仍为 8%，低于 80% 门槛。
+- The fourteenth recruiter review separates willingness to contact for further assessment from willingness to hire without an interview; the latter remains 8%, below the 80% threshold.

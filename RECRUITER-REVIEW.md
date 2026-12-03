@@ -4,8 +4,8 @@ Recruiter-View Self-Review
 ## 评审方法
 ## Method
 
-这是基于公开作品集材料的桌面模拟阅读，不代表真实招聘方反馈或实际计时研究。判断“是否愿意深入阅读/联系”的评分是本轮编辑者的主观估计，不是候选人通过率或录用概率。第 4 项按用户设定的严格口径：愿意跳过面试直接录用；必须达到 80% 才停止迭代。
-This is a simulated desk review of the public portfolio, not feedback from an actual recruiter or a timed study. Scores for deeper-reading/contact intent are the editor's subjective estimates, not candidate pass rates or hiring probabilities. Item 4 follows the user's strict criterion: willingness to hire without interviews; iteration stops only at 80% or higher.
+这是基于公开作品集材料的模拟阅读，不代表真实招聘方反馈或实际计时研究。评分是编辑者的主观评估，不是候选人通过率或录用概率。第 4 项的 80% 门槛只适用于“跳过面试直接录用”；是否联系候选人做后续评估另行说明，不把联系意愿等同录用意愿。
+This is a simulated review of the public portfolio, not actual recruiter feedback or a timed study. Scores are the editor's subjective assessment, not candidate pass rates or hiring probabilities. The 80% threshold for item 4 applies only to hiring without an interview; willingness to contact the candidate for further assessment is reported separately and is not treated as hiring intent.
 
 ## 第 1 轮：作品集入口与双语整理
 ## Iteration 1: portfolio entry point and bilingual organization
@@ -307,3 +307,29 @@ Reviewed `DeviceAuthMiddleware`, Host listener composition, `ApiEndpoints`, and 
 
 **迭代结论：继续。** 第 4 项低于 80%。下一轮优先寻求授权的真实配对设备权限测试或项目负责人提供可核验的候选人级交付/影响记录，同时继续补齐系列其他实际集成边界。
 **Iteration decision: continue.** Item 4 remains below 80%. The next round should prioritize an authorized real paired-device permission test or project-owner-confirmed candidate-level deliverables/impact, while continuing to close other real integration-boundary gaps in the series.
+
+## 第 14 轮：公开候选人账号入口与联系/录用判断拆分
+## Iteration 14: public candidate-account path and separating contact from hiring
+
+### 本轮改进
+### Changes this round
+
+核对公开 GitHub profile `@zhiheng-zhang-Mera`，确认其与作品集链接的公开源仓库 owner/author handle 一致。Profile、首页和 FAQ 现在链接该公开账号，帮助招聘方定位公开项目；同时明确该账号链接不验证法律身份，不保证私信可用，个人邮箱和电话仍未公开。FAQ 也保留缺失的岗位、工作经历、可审计个人交付、业务影响、推荐和工作资格等信息，不把账号提交数换算成个人成果。
+Checked the public GitHub profile `@zhiheng-zhang-Mera` and confirmed it matches the owner/author handle on the public source repositories linked by the portfolio. The Profile, home page, and FAQ now link the account so recruiters can locate the public projects. They also state that the link does not verify legal identity or guarantee direct messaging; personal email and phone remain unpublished. The FAQ continues to identify missing role, employment history, auditable personal deliverables, business impact, references, and work eligibility; commit counts are not converted into personal outcomes.
+
+### 第 14 轮 HR 复核
+### Iteration 14 recruiter re-review
+
+| 核心问题 | 复核结果 |
+|---|---|
+| 1. 3 分钟扫视后愿意继续看吗？ | **是，约 97%。** 首页可进入案例、履历边界、FAQ 和公开账号，信息入口直接。 |
+| 1. Would I continue after a three-minute scan? | **Yes, about 97%.** The home page connects to cases, resume boundaries, FAQ, and the public account with clear navigation. |
+| 2. 5–7 分钟后档案是否足够吸引？ | **是，约 92%（愿意联系做进一步评估）。** 公开账号可用于定位项目所有者并发起后续核对，但无法代替职位匹配和个人成果证据。 |
+| 2. Is the portfolio compelling after 5–7 minutes? | **Yes, about 92% (would pursue further assessment).** The public account helps locate the project owner for follow-up, but does not replace role-fit or personal-outcome evidence. |
+| 3. FAQ 能否回答我想问的问题？ | **工程与联系边界约 99% 可答。** FAQ 已说明公开账号入口及其限制；候选人具体经历、岗位、影响、身份/资格仍需本人确认。 |
+| 3. Can the FAQ answer my questions? | **About 99% of engineering and contact-boundary questions are answerable.** It explains the public-account path and its limits; personal history, role, impact, identity, and eligibility still require candidate confirmation. |
+| 4. 是否愿意联系候选人并跳过面试直接录用？ | **会尝试通过公开 GitHub 账号联系其进行后续评估；但不愿跳过面试直接录用，意愿约 8%。** 联系入口只定位公开账号，不能确认身份、职位匹配、独立交付、业务结果或资格；工程案例也仍有测试/安全及独立审阅缺口。 |
+| 4. Would I contact the candidate and hire without an interview? | **I would try to reach the public GitHub account for further assessment, but would not hire without an interview; intent is about 8%.** The link only locates a public account and does not verify identity, role fit, independent deliverables, business outcomes, or eligibility. Engineering cases also retain test/security gaps and lack independent review. |
+
+**迭代结论：继续。** 第 4 项中的免面试录用意愿为 8%，远低于 80%。下一轮需要候选人确认的职位与经历、任务级个人归属、可核验影响指标、身份/资格与独立推荐材料；不再从公开 GitHub 活动推导这些事实。
+**Iteration decision: continue.** Interview-free hire intent is 8%, well below 80%. The next round needs candidate-confirmed role and experience, task-level personal attribution, auditable impact metrics, identity/eligibility, and independent references; these facts will not be inferred from public GitHub activity.

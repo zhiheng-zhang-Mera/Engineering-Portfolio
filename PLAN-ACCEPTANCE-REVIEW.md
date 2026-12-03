@@ -38,6 +38,8 @@ This conclusion applies to the default dependency wiring. It does not mean Execu
 - Authorization/session records for historical Boss and DS-Hns Agent acceptance responsibilities, or confirmation from the project owner that they cannot be supplied.
 - 候选人级岗位目标、可核验个人交付与业务/用户影响数据；当前仓库没有足够材料推断这些信息。
 - Candidate-level target roles, auditable personal deliverables, and business/user impact; the current repositories do not provide enough evidence to infer them.
+- 候选人确认的职业联系信息。现已提供公开 GitHub 账号入口以定位账号，但没有公开邮箱/电话或保证可用的直接私信渠道。
+- Candidate-confirmed professional contact details. A public GitHub account link is now available for account discovery, but no email/phone or guaranteed direct-messaging channel is published.
 - 对所有架构图进行渲染、链接和披露边界的独立终检。
 - Independent final check of diagram rendering, links, and disclosure boundaries across all cases.
 

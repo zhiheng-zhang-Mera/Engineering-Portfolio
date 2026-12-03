@@ -59,8 +59,8 @@ These are existing records at each case's pinned revision, not claims about the 
 ## 评审范围
 ## Review scope
 
-作品集不提供候选人的工作经历年限、正式雇佣记录、目标职位、所在地/工作授权或直接联系渠道；这些信息不能从项目仓库推断。AI agent 仅限编码、可行选择枚举和自动化测试，方案决策由人工完成。请先阅读 [FAQ](FAQ.md) 与 [各案例贡献记录](PROJECT-INDEX.md)；作品集证据不替代身份、推荐人或雇佣资格核验。
-This portfolio does not provide years of employment, formal employment history, a target role, location/work authorization, or a direct contact channel; these cannot be inferred from repositories. AI agents are limited to coding, enumerating feasible options, and automated testing; humans make solution decisions. Start with the [FAQ](FAQ.md) and [case contribution records](PROJECT-INDEX.md); portfolio evidence does not replace identity, reference, or employment-eligibility checks.
+作品集不提供候选人的工作经历年限、正式雇佣记录、目标职位、所在地/工作资格、个人邮箱或电话。可通过公开 [GitHub 账号 @zhiheng-zhang-Mera](https://github.com/zhiheng-zhang-Mera) 定位仓库关联账号，但账号链接不等于身份核验或可用的私信渠道。AI agent 仅限编码、可行选择枚举和自动化测试，方案决策由人工完成。请先阅读 [FAQ](FAQ.md) 与 [各案例贡献记录](PROJECT-INDEX.md)；作品集证据不替代身份、推荐人或雇佣资格核验。
+This portfolio does not provide years of employment, formal employment history, a target role, location/work eligibility, or personal email/phone. The public [GitHub account @zhiheng-zhang-Mera](https://github.com/zhiheng-zhang-Mera) helps locate the account associated with the repositories, but the link is not identity verification or a guaranteed private-messaging channel. AI agents are limited to coding, enumerating feasible options, and automated testing; humans make solution decisions. Start with the [FAQ](FAQ.md) and [case contribution records](PROJECT-INDEX.md); portfolio evidence does not replace identity, references, or employment-eligibility checks.
 
 **源码可访问性：** 核查于 2026-12-03，Celestial Throne 与 CRI 原始仓库为私有，Drug Simulator 为公开。前两案源码复核需仓库所有者授权；公开作品集中的架构、截图和结果摘要不含原始日志。
 **Source accessibility:** As checked on 2026-12-03, the original Celestial Throne and CRI repositories are private, while Drug Simulator is public. Source review for the first two cases requires owner-granted access; the public portfolio's architecture, screenshots, and result summaries do not include raw logs.

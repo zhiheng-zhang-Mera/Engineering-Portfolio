@@ -61,11 +61,11 @@ No. As checked on 2026-12-03, the Celestial Throne and CRI source repositories a
 ## 作品集是否足以支持跳过面试直接录用？
 ## Is the portfolio sufficient to support a direct hire without interviews?
 
-否。资料缺少目标职位、相关正式工作经历、经审计的个人交付归属、可量化业务成果、推荐人/身份核验信息、工作资格和联系方式；作品集本身也记录若干未解决测试/安全问题。它可以支持是否邀请候选人进入进一步评估的判断，不能独立支撑跳过面试录用。
-No. The materials lack a target role, relevant formal employment history, audited individual attribution, quantified business outcomes, references/identity verification, work eligibility, and contact details; the portfolio also records unresolved test/security issues. It can inform whether to invite the candidate to further evaluation, but cannot independently support a hire that skips interviews.
+否。资料缺少目标职位、相关正式工作经历、经审计的个人交付归属、可量化业务成果、推荐人/身份核验信息和工作资格；作品集本身也记录若干未解决测试/安全问题。仓库关联一个公开 GitHub 账号，但没有个人邮箱/电话或保证可用的私信渠道。它可以支持是否邀请候选人进入进一步评估的判断，不能独立支撑跳过面试录用。
+No. The materials lack a target role, relevant formal employment history, audited individual attribution, quantified business outcomes, references/identity verification, and work eligibility; the portfolio also records unresolved test/security issues. A public GitHub account is linked to the repositories, but no personal email/phone or guaranteed private-messaging channel is provided. The portfolio can inform whether to invite the candidate to further evaluation, but cannot independently support a hire that skips interviews.
 
 ## 如何联系候选人或索取补充材料？
 ## How can I contact the candidate or request additional material?
 
-本公开仓库没有个人联系渠道。请由仓库所有者在发布前补充经本人确认的职业联系信息；不要尝试从项目元数据推断个人邮箱、身份或所在地。
-This public repository does not include a personal contact channel. The repository owner should add contact information they have verified and chosen to publish; do not infer an email, identity, or location from project metadata.
+可以先查看公开 [GitHub 账号 @zhiheng-zhang-Mera](https://github.com/zhiheng-zhang-Mera) 及其公开项目。该账号与本作品集链接的源仓库 owner/author handle 相符，可用于找到公开账号，但本身不是法律身份核验，也不保证 GitHub 私信可用。个人邮箱、电话和候选人确认的职业联系方式仍未提供；不要从提交元数据推断这些信息。
+You can start from the public [GitHub account @zhiheng-zhang-Mera](https://github.com/zhiheng-zhang-Mera) and its public projects. The account matches the owner/author handle of the source repositories linked here and can locate the public account, but it is not legal-identity verification and does not guarantee GitHub direct messaging. A personal email, phone number, or candidate-confirmed professional contact remains unavailable; do not infer such details from commit metadata.
