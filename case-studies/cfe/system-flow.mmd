@@ -1,0 +1,20 @@
+sequenceDiagram
+  participant U as 用户 / User
+  participant UI as Electron UI
+  participant S as Python 服务 / Python service
+  participant DB as 本地 SQLite / Local SQLite
+  participant R as Research runner
+  participant V as 验证 / Validation
+  U->>UI: 选择已标记来源的数据 / Select data with source labels
+  UI->>S: 受限 IPC/stdio 请求 / Bounded IPC/stdio request
+  S->>DB: 查询价格、因子、证券和快照 / Query prices, factors, instruments, snapshots
+  S->>R: 建立 Panel 并请求策略运行 / Build panel and request strategy run
+  R->>DB: 登记试验和代码/数据指纹 / Register trial and code/data fingerprints
+  R->>V: 训练期滚动切分及成本回测 / Training-period rolling splits and cost-aware backtest
+  opt 明确理由的一次性留出访问 / One-time holdout access with explicit reason
+    R->>DB: 登记授权；拒绝重复解锁 / Record authorization; refuse repeated unlock
+    R->>V: 运行留出期 / Run holdout
+  end
+  V-->>R: 充分度、稳健性和结论原因 / Sufficiency, robustness, and verdict reasons
+  R->>DB: 保存试验结论和报告索引 / Save trial verdict and report index
+  R-->>UI: JSON/CSV/HTML/Markdown 结果 / Results

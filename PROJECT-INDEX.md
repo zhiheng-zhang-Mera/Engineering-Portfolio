@@ -38,8 +38,8 @@ For shared patterns, verification maturity, accessibility, and attribution limit
 | GDPR / Privacy Lens | Privacy engineering |
 | Harness Mega / Alien | 工具集成 |
 | Harness Mega / Alien | Tool integration |
-| Celestial Finance / CFE / Stock Cash Logic | 金融软件 |
-| Celestial Finance / CFE / Stock Cash Logic | Financial software |
+| [Celestial Finance Engine（CFE）](case-studies/cfe/README.md) | 金融数据与研究工作流；源码私有，证据为脱敏摘要 |
+| [Celestial Finance Engine (CFE)](case-studies/cfe/README.md) | Financial data and research workflows; private source, redacted evidence summary |
 | General Logic Engine / Repo Navigator | 开发者工具 |
 | General Logic Engine / Repo Navigator | Developer tooling |
 | CKC / CKF | 知识组织 |

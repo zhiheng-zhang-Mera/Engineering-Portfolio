@@ -521,3 +521,28 @@ Reviewed Throne source HEAD `77306834c6f2b7f0d20febf4b6e57d1753341289`. On Windo
 
 **迭代结论：** 免面试 offer 意愿达到 50% 以上，培养路径 offer 意愿仍为 100%。全量测试结果只对当前测试配置和平台成立；作品集未声称源代码竞态已修复，也未将测试通过等同跨平台可靠性或候选人协作能力。
 **Iteration decision:** Interview-free offer willingness is now above 50%, while training-path offer willingness remains 100%. The full-suite results apply only to the current test configuration and platform; the portfolio does not claim the source races are fixed or equate passing tests with cross-platform reliability or collaboration ability.
+
+## 第 22 轮：金融数据与研究工作流证据复核
+## Iteration 22: financial-data and research-workflow evidence review
+
+本轮新增 CFE 固定版本案例：本机全量 Python 测试 505 项通过，JavaScript 测试 47 项通过；页面记录研究试验/留出期设计、全 A 因子快照及其非 PIT、未做多重检验校正等限制。它补充了可讨论的数据与研究工程材料，但 CFE 原仓库为私有，原始日志和数据不能由公开读者独立复查；本轮没有重跑 12.9M bars 因子研究，也没有证明预测收益或外部使用结果。该案例以通用金融软件和证据流程呈现，不指定求职方向。
+This round adds a pinned CFE case: 505 local Python tests and 47 JavaScript tests passed. The page records trial/holdout design, a full-universe factor snapshot, and caveats including non-PIT data and no multiple-testing correction. It adds material for discussing data and research engineering, but the source repository is private, so public readers cannot independently inspect raw logs or data; the 12.9M-bar factor study was not rerun, and no predictive return or external-use result is established. The case is presented as general financial software and evidence workflow, without naming a job target.
+
+### 第 22 轮复核
+### Iteration 22 review
+
+| 核心问题 | 本轮判断 |
+|---|---|
+| 1. 3 分钟扫视后愿意继续看吗？ | **是，约 98%。** 增加了本机金融研究系统的架构、测试和研究结果边界；重要限制同时可见。 |
+| 1. Would I continue after a three-minute scan? | **Yes, about 98%.** The portfolio now adds architecture, tests, and research-result boundaries for a local financial research system, with material limitations visible alongside them. |
+| 2. 5–7 分钟后档案是否足够吸引？ | **是，约 95%（愿意继续沟通）。** 505/47 项本机测试及明确的非 PIT/未校正限制，增强了跨领域工程讨论材料；私有源码降低了外部复核强度。 |
+| 2. Is the portfolio compelling after 5–7 minutes? | **Yes, about 95% (would continue the discussion).** The 505/47 local test results and explicit non-PIT/unadjusted limitations add cross-domain engineering discussion material; private source reduces independent review strength. |
+| 3. FAQ 能否回答我会问的问题？ | **约 99%。** 新增页面可回答研究入口、试验登记、运行计数、结果边界和项目关联；数据复现与个人任务归属仍缺外部证据。 |
+| 3. Can the FAQ answer my questions? | **About 99%.** New case material explains the research entry point, trial registration, run counts, result boundaries, and cross-project links; data reproduction and personal task attribution still lack external evidence. |
+| 4A. 是否愿意跳过面试直接发 offer？ | **是，约 54% 的主观意愿。** 新的全量测试复跑和可解释的研究工程案例提供小幅增量，但源码私有、因子记录没有 PIT/多重检验校正、个人模块归属未审计，因此只比上一轮增加 2 个百分点。常规资格核验、协作沟通与职责匹配仍未验证。 |
+| 4A. Would I make an offer without an interview? | **Yes, about 54% subjective willingness.** The new full-suite rerun and explainable research-engineering case add modest evidence, but the private source, non-PIT/uncorrected factor record, and unaudited module attribution limit the increase to two points. Routine eligibility, collaboration, and responsibility-fit checks remain unverified. |
+| 4B. 是否愿意在无需预先岗位专精的前提下按培养路径发 offer？ | **是，100% 主观意愿，保持不变。** CFE 增加了可培养的数据与研究系统工程素材；它不取代双方确认岗位内容和培养安排。 |
+| 4B. Would I make a training-oriented offer without prior specialization? | **Yes, 100% subjective willingness, unchanged.** CFE adds trainable data and research-systems material; it does not replace mutual agreement on role responsibilities and development. |
+
+**迭代结论：** 通用型免面试主观意愿从 52% 小幅调整至 54%，培养路径意愿维持 100%。增加来自可复跑工程证据而非研究收益；由于 CFE 私有，公开摘要不能视为第三方复核。内部推荐不计入评估标准。
+**Iteration decision:** General interview-free subjective willingness moves modestly from 52% to 54%; training-path willingness remains 100%. The increase comes from repeatable engineering evidence, not research returns. Because CFE is private, the public summary is not third-party verification. Internal referral is not part of the evaluation.

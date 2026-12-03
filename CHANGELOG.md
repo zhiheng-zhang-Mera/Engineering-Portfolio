@@ -1,6 +1,18 @@
 # 修订历史
 # Changelog
 
+## v2.2 — CFE 研究工作流与跨项目证据
+## v2.2 — CFE research workflow and cross-project evidence
+
+- 新增固定版本 CFE 案例页，补充架构/研究流程图、真实因子 IC 快照及限制、2026-12-03 本机 Python/JS 测试复跑、界面截图和贡献边界；清楚标注 CFE 源码仓库为私有。
+- Added a pinned-revision CFE case with architecture/research-flow diagrams, the observed factor-IC snapshot and caveats, 2026-12-03 local Python/JS test reruns, a UI screenshot, and contribution boundaries; the private source repository is clearly identified.
+- 在跨项目分析中加入 CFE 与 CRI、Drug Simulator 的研究证据主题对照，明确它们没有已验证的共享数据流、代码复用或统一审计链。
+- Added a comparison of research-evidence themes across CFE, CRI, and Drug Simulator, explicitly stating that no shared data flow, code reuse, or unified audit chain has been verified.
+- 保持作品集通用定位；本轮没有将金融软件材料包装为任何岗位专精或求职意向。
+- Kept the portfolio general-purpose; this round does not frame the financial-software material as a role specialization or job-seeking intent.
+- 综合新增证据，将免面试意愿的主观模拟从 52% 小幅调整为 54%；培养路径意愿保持 100%，并说明 CFE 私有仓库降低独立复核强度。
+- Based on the added evidence, modestly adjusted simulated interview-free willingness from 52% to 54%; training-path willingness remains 100%, and CFE's private source is stated to reduce independent review strength.
+
 ## v2.1 — Throne 当前源码全量复跑证据
 ## v2.1 — Throne current-source full-suite rerun evidence
 

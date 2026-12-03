@@ -101,6 +101,18 @@ These differences show the design space covered by the cases, not a candidate le
 | Source inspectability | Boss, DS-Hns, Drug Simulator, Utopia repositories are public | CRI and Throne are private; summaries do not replace source/log audit |
 | Personal attribution | Each case has a role statement and boundary | No task-level owners, time/deliverable audit, independent references, or personal quantified outcomes; Throne also has an unresolved author-label discrepancy |
 
+## 补充案例：本地金融研究工作流
+## Supplementary case: local financial research workflow
+
+[CFE 案例页](case-studies/cfe/README.md)补充了金融数据与本地研究工程证据，但不纳入上方六个重点案例的测试总览或成熟度比较。它的源码仓库为私有，故公开材料只能展示脱敏架构、固定版本结果和本机复跑摘要。
+The [CFE case page](case-studies/cfe/README.md) adds evidence about financial data and local research engineering, but is not included in the six featured cases' test overview or maturity comparison above. Its source repository is private, so the public material is limited to redacted architecture, pinned-revision results, and local rerun summaries.
+
+关联主题是“研究结果如何带着证据边界交付”：CFE 的试验登记、数据/代码摘要、时间切分与结论门控，和 [CRI](case-studies/cri/README.md) 的隐私/Provider 资格筛选、研究产物审计，以及 [Drug Simulator](case-studies/drug-simulator/README.md) 的来源适用性/不确定性表达，可以并排讨论数据来源、失败状态与结果可追溯性。它们采用不同领域模型；没有已验证的代码复用、共享数据或统一审计链。
+The connecting theme is “delivering research results with their evidence boundaries”: CFE's trial registration, data/code digests, temporal splits, and verdict gates; [CRI](case-studies/cri/README.md)'s privacy/provider-eligibility screening and artifact audit; and [Drug Simulator](case-studies/drug-simulator/README.md)'s source-applicability and uncertainty handling can be compared around data provenance, failure states, and result traceability. They use different domain models; no verified code reuse, shared data, or unified audit chain is claimed.
+
+这组材料提高了跨领域技术讨论的具体性，但仍没有替代外部复现、公开源代码访问、逐项个人归属审计或真实用户影响测量。
+This material makes cross-domain technical discussion more concrete, but does not replace external reproduction, public source access, itemized personal-attribution review, or real user-impact measurement.
+
 ## 招聘方应如何解读
 ## How recruiters should interpret this portfolio
 

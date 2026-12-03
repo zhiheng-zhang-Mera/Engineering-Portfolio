@@ -1,0 +1,42 @@
+{
+  "recorded_on": "2026-12-03",
+  "repository": "zhiheng-zhang-Mera/Celestial-Finance-Engine-CFE",
+  "visibility_checked": "private",
+  "revision": "6718ac45c202b9e5d4aa918f2563085a1c435cfb",
+  "branch": "main",
+  "working_tree": "clean",
+  "environment": {
+    "os_family": "Windows",
+    "python": "3.14.3",
+    "pytest": "8.3.5",
+    "node": "24.14.0"
+  },
+  "python_tests": {
+    "command": "PYTHONPATH=src python -m pytest tests -q --basetemp=.evidence/portfolio-20261203",
+    "passed": 505,
+    "failed": 0,
+    "skipped": 0,
+    "warnings": 1594,
+    "warning_class": "DeprecationWarning",
+    "warning_detail": "Backtrader uses datetime.datetime.utcnow(); scheduled for deprecation",
+    "duration_seconds": 36.52
+  },
+  "javascript_tests": {
+    "command": "node --test apps/finance-ui/test/*.test.cjs",
+    "passed": 47,
+    "failed": 0,
+    "skipped": 0,
+    "duration_ms": 185.95
+  },
+  "ui_screenshot": {
+    "path": "screenshot-research.png",
+    "sha256": "b7f983f72349e3c13a5f52a884c5b9a9b6927ba8c857473fe8c04a2e2e1b5547",
+    "source": "_evidence/round2/ui/backtests-narrow.png",
+    "scope": "existing narrow viewport capture; not captured during the 2026-12-03 test rerun"
+  },
+  "limits": [
+    "Source repository and raw logs are private; this public record is a redacted summary.",
+    "The 12,881,071-bar factor research script was not rerun on 2026-12-03.",
+    "No independent reproduction, clean-host test, second operating system, broker connection, or live order was performed."
+  ]
+}

@@ -16,8 +16,8 @@ The candidate states that they personally own and delivered every repository and
 作品集中的源码阅读、技术解释、图表、测试摘要整理和招聘方模拟审阅属于当前文档维护，不计入原产品开发贡献。仓库 author 字段、提交量、测试数或代码行数都不能替代任务级所有权、劳动投入和结果影响审计。
 Source reading, technical explanation, diagrams, test-summary curation, and simulated recruiter review in this portfolio are current documentation maintenance, not original product-development contribution. Git author fields, commit/test counts, and lines of code do not replace an audit of task ownership, effort, and outcome impact.
 
-## 六案职责与未知项
-## Roles and unknowns across six projects
+## 六个重点案例与 CFE 补充案例
+## Six featured cases and the supplementary CFE case
 
 | 项目 | 人工负责/决定（项目资料陈述） | Agent 活动（声明及授权状态） | 人工审阅/验收 | 外部贡献/依赖 | 尚未知或冲突 |
 |---|---|---|---|---|---|
@@ -27,6 +27,7 @@ Source reading, technical explanation, diagrams, test-summary curation, and simu
 | [Utopia](case-studies/utopia/contribution.md) | 目标/约束、选项选择、审核与发布授权是当前协作说明；历史架构负责人及各模块所有者未逐项建立。 | 产品历史 agent 归属不从当前约定反推；当前作品集维护含源码审阅/测试/文档，单列而不计入原项目。 | 现有材料不足以审计产品开发中的逐项人工验收。 | Node/Android/Web 生态、依赖、协议/工具基础；特定外部作者贡献与适用许可应按仓库记录核对。 | 作者历史、模块所有权、完整团队角色和个人结果未核；不声称一个人主导全部架构。 |
 | [CRI](case-studies/cri/contribution.md) | 产品方向、系统取舍、功能优先级和最终选择由人工负责（项目说明）。 | 项目资料限定为编码、可行选项枚举、自动化测试。 | 人工最终决策为 owner statement；独立验收记录不完整。 | 本地/外部模型、第三方 provider、依赖及引用研究来源；具体实现/研究数据许可需源仓库授权后逐项审核。 | 源仓库私有；提交作者映射、模块负责人、工时、外部协作者和业务影响未审计。 |
 | [Celestial Throne](case-studies/celestial/contribution.md) | 产品方向、需求边界、架构/UI 取舍、优先级、最终选择和验收由人工负责（项目说明）。 | 当前声明为编码、枚举可行选项、自动化测试；Git 历史另有一条 `Celestial Agent` author 标签文档提交，与该边界表面不一致。 | 历史审批/选择记录缺失；标签是否对应 AI、是否人工批准未核实。 | 项目含 CRI/Butler/Finance/CFE/Drug Simulator 等独立产品及第三方依赖；不由此推断同一作者完成所有产品。 | 169 条 author-field 计数不等于个人工作量；私有源令公开招聘方无法核对完整 diff；模块/业务影响未知。 |
+| [Celestial Finance Engine（CFE）](case-studies/cfe/contribution.md) | 候选人账号级所有权/交付自述；项目内决策职责未逐项记录。 | 当前通用授权边界：编码、枚举可行选择和自动化测试；历史 session 归属不可用。 | 审阅材料没有逐项人工 review 或验收记录。 | 使用 Backtrader、Electron、Python/JS 软件包，以及公开/用户声明数据；本页未复核逐包/数据许可与归属。 | 仓库私有；无 CFE 专属任务/模块归属、工时、review 记录、作者映射或影响指标；不推算贡献比例。 |
 
 | Project | Human-owned decisions (project statement) | Agent activity (stated and authorization status) | Human review/acceptance | External contributions/dependencies | Unknowns/conflicts |
 |---|---|---|---|---|---|
@@ -36,6 +37,7 @@ Source reading, technical explanation, diagrams, test-summary curation, and simu
 | [Utopia](case-studies/utopia/contribution.md) | Goals/constraints, option selection, review, and release authorization are the current collaboration statement; historical architecture/module owners are not itemized. | Product-history Agent ownership is not inferred from the current agreement; portfolio maintenance (source review/tests/docs) is recorded separately from product work. | Available materials do not audit item-level human acceptance during product development. | Node/Android/Web ecosystems, dependencies, protocols/tools; exact external-author contributions and licenses need repository-level review. | Authorship history, module ownership, full team roles, and individual outcomes are unverified; no claim that one person led all architecture. |
 | [CRI](case-studies/cri/contribution.md) | Product direction, system trade-offs, feature priority, and final choices are human-owned (project statement). | Project materials limit Agent work to coding, feasible-option enumeration, and automated testing. | Human final decision is an owner statement; independent acceptance records are incomplete. | Local/external models, third-party providers, dependencies, cited research; implementation/research-data licensing needs authorized source review. | Source is private; commit-author mapping, module leads, effort, external collaborators, and business impact are unaudited. |
 | [Celestial Throne](case-studies/celestial/contribution.md) | Product direction, requirements, architecture/UI trade-offs, priorities, final choices, and acceptance are human-owned (project statement). | Current statement allows coding, feasible-option enumeration, and automated testing; Git history has one `Celestial Agent` documentation commit that appears inconsistent. | Historical approval/selection records are missing; label-to-AI mapping and human approval are unverified. | Product includes independent CRI/Butler/Finance/CFE/Drug Simulator projects and third-party dependencies; this does not prove one author implemented all products. | 169 author-field counts do not equal individual effort; private source prevents public review of full diffs; module/outcome ownership unknown. |
+| [Celestial Finance Engine (CFE)](case-studies/cfe/contribution.md) | Candidate-level account ownership/delivery statement; project-specific decision ownership is not itemized. | Current general authorization: coding, feasible-option enumeration, and automated testing only; historical session attribution is unavailable. | No itemized human review or acceptance log is available in the reviewed materials. | Uses Backtrader, Electron, Python/JS packages, and public/user-declared data; package/data attribution and license review are not reproduced here. | Repository private; no CFE-specific task/module ownership, effort, review log, author mapping, or outcome metrics; no contribution percentage inferred. |
 
 ## 归属证据提升路径
 ## How to improve attribution evidence

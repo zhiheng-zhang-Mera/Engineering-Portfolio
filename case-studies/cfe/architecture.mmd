@@ -1,0 +1,12 @@
+flowchart LR
+  UI[Electron 本地 UI / local UI] -->|受限 IPC、stdio / bounded IPC, stdio| SVC[Python 应用服务 / Python application services]
+  SVC --> ACCT[账户、现金、持仓 / accounts, cash, holdings]
+  SVC --> RSRCH[研究作业 / research jobs]
+  DB[(SQLite 本地研究与账本 / local research and ledger)] --> RSRCH
+  INPUT[公开价格、导入数据、用户声明数据 / public prices, imports, user-declared data] --> DB
+  RSRCH --> PANEL[Panel：时序/截面 / time-series and cross-section]
+  PANEL --> BT[策略、成本、组合回测 / strategy, costs, portfolio backtest]
+  BT --> VALID[试验登记、purged splits、holdout、PBO/DSR]
+  VALID --> VERDICT[SUPPORTED / NOT_SUPPORTED / INSUFFICIENT_TRIALS]
+  VERDICT --> EXPORT[JSON / CSV / HTML / Markdown]
+  EXPORT --> UI
