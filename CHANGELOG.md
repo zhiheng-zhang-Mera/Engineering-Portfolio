@@ -114,3 +114,15 @@
 - Added a ten-item plan acceptance tracker distinguishing criteria met at the documentation level, partial criteria, the missing independent review, and evidence needed from the candidate/project owner.
 - 第十二轮 HR 自审：扫读 97%、深入沟通 91%、FAQ 98%、免面试录用 8%（否）；证据边界更精确，但独立技术审阅与候选人级交付影响证据仍缺。
 - Twelfth recruiter self-review: 97% quick-scan continuation, 91% deeper-discussion interest, 98% FAQ coverage, and 8% interview-free hire intent (no); evidence boundaries are more precise, while independent review and candidate-level deliverable/impact evidence remain missing.
+
+## v1.3 — CRI 本机信任域与健康信息披露
+## v1.3 — CRI loopback trust domain and health metadata disclosure
+
+- 按固定私有源码 SHA 读取 CRI Host API、DeviceAuthMiddleware、listener composition 与 HealthReport。记录 loopback 直接获得本机身份及全部权限；配对设备需要 Bearer token；`/api/health` 无路由级权限元数据并返回状态路径、实例与运行元数据。
+- Read the CRI Host API, DeviceAuthMiddleware, listener composition, and HealthReport at the pinned private-source SHA. Documented that loopback receives the local identity and all permissions, paired devices require bearer tokens, and `/api/health` has no route-level permission metadata while returning state-path, instance, and runtime metadata.
+- CRI 架构图增加授权中间件；补充安全边界、README、证据登记、技术问答第 13 题及 Celestial 系列对 loopback 信任语义差异的比较。远端调用/渗透行为仍未实测。
+- Added the authorization middleware to the CRI architecture diagram and updated security boundaries, README, evidence register, thirteenth technical Q&A item, and the Celestial comparison of loopback trust models. Remote-call/penetration behavior remains untested.
+- 关键决策页记录该权限边界的可观察效果及权衡，并标明源码没有给出原始设计理由，避免把审阅推断写成作者意图。
+- The design-decision page records the observable effects and trade-offs of this permission boundary and notes that the source does not state its original rationale, avoiding presentation of review inference as author intent.
+- 第十三轮 HR 自审：扫读 97%、深入沟通 92%、FAQ 99%、免面试录用 8%（否）；案例安全模型解释更具体，独立技术审阅和候选人级个人成果仍缺。
+- Thirteenth recruiter self-review: 97% quick-scan continuation, 92% deeper-discussion interest, 99% FAQ coverage, and 8% interview-free hire intent (no); the case's security model is clearer, while independent review and candidate-level outcomes remain missing.

@@ -1,5 +1,8 @@
 flowchart LR
-  Client[浏览器 / 授权客户端<br/>Browser / authorized client] -->|HTTP + SSE| Host[Celestial.CRI.Host 本机权威服务<br/>Celestial.CRI.Host local authority]
+  Client[浏览器 / 授权客户端<br/>Browser / authorized client] -->|HTTP + SSE| Auth[设备授权中间件 / DeviceAuthMiddleware<br/>回环视为本机信任；peer 校验令牌与声明的路由权限<br/>Loopback is local trust; peers need a token and declared route permissions]
+  Auth -->|回环：local-host 身份 + 全部权限<br/>Loopback: local-host identity + all permissions| Host[Celestial.CRI.Host 本机权威服务<br/>Celestial.CRI.Host local authority]
+  Auth -->|非回环：Bearer；路由声明权限时再检查<br/>Non-loopback: Bearer; check permission when declared by route| Host
+  Host --> Health[GET /api/health<br/>版本 / stateRoot / 实例 / 引擎状态与计数<br/>version / stateRoot / instance / engine status and counts]
   Host --> Workspace[ResearchWorkspaceService<br/>会话 / 运行 / 事件 / 产物<br/>conversations / runs / events / artifacts]
   Host --> Orch[ResearchOrchestrator<br/>研究编排器]
   Orch --> Local[本地模型<br/>Local model<br/>原问题 / 拆解 / 重构<br/>original question / decomposition / reconstruction]

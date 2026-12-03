@@ -41,6 +41,8 @@ Evidence establishes install discovery, actual separate-process launch, and a lo
   **Separate permissions and capabilities:** Throne's process-launch registry, CRI's deterministic privacy/provider eligibility policy, and Drug Simulator's evidence gate live at different boundaries; a shared Celestial name does not imply a unified policy implementation.
 - **本机优先但不等于离线全面验证：** Throne/CRI 的本地状态、Drug Simulator 的本地研究资料可缩小外发面，但本轮未验证全部网络、模型或科学场景。
   **Local-first does not mean fully offline-validated:** local state in Throne/CRI and local research data in Drug Simulator can reduce data egress, but this round did not verify every network, model, or scientific scenario.
+- **Loopback 不是统一的权限语义：** CRI 把 loopback 进程置于本机信任域并授予完整设备权限；远端配对客户端需 Bearer 令牌，若路由声明了 `RequiredPermission` 再做细分检查。Throne 的 Android Console 则通过 `adb reverse` 访问回环服务，验证本身不代表 LAN 能力。相同的“本机优先”标签背后仍需分别审阅调用者信任模型。
+  **Loopback does not imply a shared permission model:** CRI places loopback callers in the local trust domain with all device permissions. Paired remote clients need bearer tokens, with additional checks when a route declares `RequiredPermission`. Throne's Android Console reaches its loopback service through `adb reverse`, which does not establish LAN capability. The same “local-first” label still requires reviewing each caller trust model separately.
 - **失败可见、结论有限：** Throne 留有两项全量测试失败，CRI 健康为 degraded，Drug Simulator 明示不具临床效度。阅读者应将这些负面结果视为成熟度判断的一部分。
   **Visible failures and bounded claims:** Throne retains two full-suite failures, CRI health is degraded, and Drug Simulator explicitly lacks clinical validity. These negative results are part of the maturity assessment.
 

@@ -281,3 +281,29 @@ Pinned-source review distinguishes the inventory's `mapped` designation from run
 
 **迭代结论：继续。** 第 4 项远低于 80%。下一轮应优先补候选人确认的任务归属、可核验影响、历史 Agent 授权记录及外部独立技术审阅；不以增加文案或提高主观评分替代这些材料。
 **Iteration decision: continue.** Item 4 remains far below 80%. The next round should prioritize candidate-confirmed task ownership, auditable impact, historical Agent authorization records, and external independent technical review rather than adding prose or raising subjective scores.
+
+## 第 13 轮：CRI loopback 信任边界与健康路由权限
+## Iteration 13: CRI loopback trust boundary and health-route permission
+
+### 本轮改进
+### Changes this round
+
+读取 CRI 固定私有提交中的 `DeviceAuthMiddleware`、Host listener composition、`ApiEndpoints` 和 `HealthReport`。发现本机 loopback 被赋予 `local-host` 与全部权限，非回环访问需令牌；`/api/health` 没有单独的 route permission，且健康报告暴露 state root、实例/引擎状态与运行计数。此为源码行为审阅，不是远程攻击验证。CRI 架构图增加认证中间件，说明同步到 README、安全、设计决策、证据页、技术问答与 Celestial 系列比较。
+Reviewed `DeviceAuthMiddleware`, Host listener composition, `ApiEndpoints`, and `HealthReport` at the pinned private CRI revision. Loopback receives `local-host` and all permissions; non-loopback access needs a token. `/api/health` has no route-specific permission and the report includes state root, instance/engine status, and run counts. This is source behavior review, not remote attack validation. The CRI architecture diagram now includes the authorization middleware, and the finding appears in the README, security and design-decision pages, evidence register, technical Q&A, and Celestial series comparison.
+
+### 第 13 轮 HR 复核
+### Iteration 13 recruiter re-review
+
+| 核心问题 | 复核结果 |
+|---|---|
+| 1. 3 分钟扫视后愿意继续看吗？ | **是，约 97%。** 系列图表与案例摘要增加清晰的信任边界提示。 |
+| 1. Would I continue after a three-minute scan? | **Yes, about 97%.** The series overview and case summary now surface the trust boundary clearly. |
+| 2. 5–7 分钟后档案是否足够吸引？ | **是，约 92%（愿意进一步技术沟通）。** 权限决策的实际代码路径与健康元数据暴露范围可以直接讨论，且与未实测项分开。 |
+| 2. Is the portfolio compelling after 5–7 minutes? | **Yes, about 92% (would pursue technical discussion).** The actual authorization path and health-metadata exposure can be discussed directly and are distinguished from untested behavior. |
+| 3. FAQ 能否回答我想问的问题？ | **工程证据问题约 99% 可答。** 新增问答解释本机与配对访问差异；远端实测和候选人履历/影响资料仍缺。 |
+| 3. Can the FAQ answer my questions? | **About 99% of engineering-evidence questions are answerable.** The new answer explains local versus paired access; remote runtime testing and candidate history/impact remain missing. |
+| 4. 是否愿意跳过面试直接录用？ | **否，约 8%。** 更明确的代码审阅不能替代候选人个人交付和量化业务结果，也没有独立评审。 |
+| 4. Would I hire without an interview? | **No, about 8%.** A clearer source review does not replace personal-deliverable and quantified-outcome evidence or independent review. |
+
+**迭代结论：继续。** 第 4 项低于 80%。下一轮优先寻求授权的真实配对设备权限测试或项目负责人提供可核验的候选人级交付/影响记录，同时继续补齐系列其他实际集成边界。
+**Iteration decision: continue.** Item 4 remains below 80%. The next round should prioritize an authorized real paired-device permission test or project-owner-confirmed candidate-level deliverables/impact, while continuing to close other real integration-boundary gaps in the series.

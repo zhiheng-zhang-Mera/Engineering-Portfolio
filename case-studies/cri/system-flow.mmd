@@ -1,11 +1,14 @@
 sequenceDiagram
   participant U as 用户客户端 / User client
+  participant A as DeviceAuthMiddleware / 设备授权中间件
   participant H as 本机 Host / Local Host
   participant W as 工作区存储 / Workspace store
   participant P as 隐私与资格策略 / Privacy and eligibility policy
   participant D as 决策器 / Decision component
   participant X as 外部 Worker / 服务 / External worker / service
-  U->>H: 提交研究请求 / Submit research request
+  U->>A: 提交研究请求 / POST research request
+  A->>A: 回环赋本机全部权限；peer 校验 Bearer，路由声明权限时再检查 / Grant all local permissions to loopback; validate peer Bearer and check route permission when declared
+  A->>H: 放行到对应 API 路由 / Forward to the API route
   H->>W: 创建 Run、事件与幂等记录 / Create run, event, and idempotency records
   H->>P: 解析数据级别、偏好与残留敏感项 / Resolve data class, preferences, and residual sensitive content
   P-->>H: 阻断或产出受限脱敏子任务 / Block or produce a restricted sanitized subtask
